@@ -6,13 +6,14 @@
 <title>Chapitres — TechnoC203</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Audiowide&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="assets/css/style.css?v=20261128070810">
-<script src="assets/js/site.js?v=20261128070810"></script>
-<script src="assets/js/data/connaissances.js?v=20261128070810"></script>
-<script src="assets/js/data/chapitres/liste.js?v=20261128070810"></script>
-<script src="assets/js/data/visibilite.js?v=20261128070810"></script>
-<script src="assets/js/verrou.js?v=20261128070810"></script>
-<script src="assets/js/data/corrections.js?v=20261128070810"></script>
+<link rel="stylesheet" href="assets/css/style.css?v=20261129062225">
+<script src="assets/js/site.js?v=20261129062225"></script>
+<script src="assets/js/data/connaissances.js?v=20261129062225"></script>
+<script src="assets/js/data/chapitres/liste.js?v=20261129062225"></script>
+<script src="assets/js/data/visibilite.js?v=20261129062225"></script>
+<script src="assets/js/verrou.js?v=20261129062225"></script>
+<script src="assets/js/data/corrections.js?v=20261129062225"></script>
+<script src="assets/js/data/dnb.js?v=20261129062225"></script>
 <style>
   .prob{--k:var(--accent); border:1px solid color-mix(in srgb, var(--k) 40%, transparent); background:color-mix(in srgb, var(--k) 8%, var(--surface)); border-radius:14px; padding:16px 20px; margin:18px 0 6px; font-size:18px; font-family:var(--f-display); font-weight:500}
   .prob small{display:block; font-family:var(--f-mono); font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--k); margin-bottom:4px}
@@ -58,6 +59,25 @@
   .klist label{display:flex; gap:10px; align-items:flex-start; cursor:pointer; padding:9px 12px; border-radius:9px; background:var(--surface); border:1px solid var(--line)}
   .klist input{accent-color:var(--ok); margin-top:4px}
   .klist small{display:block; color:var(--muted); font-family:var(--f-mono); font-size:11.5px}
+  .kfold{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:0}
+  .kfold > summary{cursor:pointer; list-style:none; display:flex; align-items:center; gap:12px; padding:14px 18px; font-family:var(--f-display); font-weight:600; font-size:18px}
+  .kfold > summary::-webkit-details-marker{display:none}
+  .kfold > summary::before{content:"›"; font-family:var(--f-mono); color:var(--k); font-size:22px; line-height:1; transition:transform .15s}
+  .kfold[open] > summary::before{transform:rotate(90deg)}
+  .kfold > summary:hover{background:var(--surface-2); border-radius:14px}
+  .kf-compte{margin-left:auto; font:500 12.5px var(--f-mono); color:var(--muted); padding:4px 10px; border-radius:999px; border:1px solid var(--line-2); white-space:nowrap}
+  .kfold > :not(summary){margin-left:18px; margin-right:18px}
+  .kf-aide{color:var(--muted); font-size:15px; margin-top:2px}
+  .kf-partie{font:500 12px var(--f-mono); letter-spacing:.08em; text-transform:uppercase; color:var(--k); margin:16px 0 6px}
+  .kfold .klist:last-child{margin-bottom:18px}
+  .dnb-cartes{display:flex; flex-wrap:wrap; gap:10px; margin-top:12px}
+  .dnb-carte{display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:10px 14px; border-radius:12px; background:var(--surface); border:1px solid var(--line); border-left:4px solid var(--c)}
+  .dc-titre{font-family:var(--f-display); font-weight:600; text-decoration:none; color:var(--ink)}
+  .dc-titre:hover{color:var(--c)}
+  .dc-source{font:500 11.5px var(--f-mono); color:var(--muted)}
+  .dc-q{display:flex; gap:5px}
+  .dc-pastille{font:600 12.5px var(--f-mono); text-decoration:none; padding:3px 9px; border-radius:999px; color:var(--c); border:1px solid color-mix(in srgb, var(--c) 50%, transparent); background:color-mix(in srgb, var(--c) 10%, transparent)}
+  .dc-pastille:hover{background:var(--c); color:var(--bg, #fff)}
   .words{display:flex; flex-wrap:wrap; gap:6px}
   .words a{font-family:var(--f-mono); font-size:12.5px; text-decoration:none; color:var(--ink); padding:4px 10px; border-radius:6px; border:1px solid var(--line-2); background:var(--surface)}
   .words a:hover{border-color:var(--accent); color:var(--accent)}
@@ -126,6 +146,18 @@
     }));
     return out;
   }
+  const nAcquises = (conn, known) => conn.filter(c => known[c.id]).length;
+  // regroupe les connaissances par partie du programme (la partie n'est écrite qu'une fois)
+  function groupes(conn){
+    const out = [];
+    conn.forEach(c => { let g = out.find(x => x.partie === c.partie); if (!g) out.push(g = { partie:c.partie, items:[] }); g.items.push(c); });
+    return out;
+  }
+  // entraînement : uniquement des sujets du DNB présents dans dnb.js
+  function entrainementDe(ch){
+    const S = window.SUJETS_DNB || [];
+    return (ch.entrainement || []).map(e => ({ s: S.find(x => x.id === e.sujet), questions: e.questions || [] })).filter(e => e.s);
+  }
   // activités visibles, avec leur position d'origine (sert à mémoriser « faite »)
   const visibles = ch => ch.activites.map((act, i) => ({ act, i })).filter(({ act }) => act._ouvert || APERCU);
   function avancement(ch){
@@ -163,6 +195,7 @@
     const idx = C.indexOf(ch), k = U.themeColor(ch.theme);
     const done = store(ACT), known = store(KNOW);
     const conn = connaissancesDe(ch);
+    const entr = entrainementDe(ch);
     const a = avancement(ch);
     const parts = ch.parties ? ch.parties.map((p, pi) => ({ p, pi, n: visibles(ch).filter(v => v.act._partie === pi).length })).filter(x => x.n) : [];
 
@@ -186,7 +219,7 @@
       <nav class="jump chips no-print">
         <a class="chip" href="#activites">Activités</a>
         ${conn.length ? `<a class="chip" href="#connaissances">Connaissances</a>` : ""}<a class="chip" href="#vocabulaire">Vocabulaire</a>
-        ${ch.entrainement?.length ? `<a class="chip" href="#entrainement">S'entraîner</a>` : ""}
+        ${entr.length ? `<a class="chip" href="#entrainement">S'entraîner</a>` : ""}
       </nav>
 
       ${ch.logiciels?.length ? `<section class="soft-bar" id="logiciels" style="--k:${k}">
@@ -236,19 +269,26 @@
         </article>`).join("")}
       </section>
 
-      ${conn.length ? `<section class="section" id="connaissances" style="scroll-margin-top:90px">
-        <h2>Les connaissances du programme</h2>
-        <p class="lead" style="font-size:16px">Ce que tu dois maîtriser à la fin du chapitre. Coche quand c'est acquis : c'est enregistré aussi dans la page <a href="connaissances.html">Connaissances</a>.</p>
-        <ul class="klist">${conn.map(c => `<li><label><input type="checkbox" data-k="${c.id}"${known[c.id] ? " checked" : ""}><span>${U.esc(c.k)}<small>${U.esc(c.partie)}</small></span></label></li>`).join("")}</ul>
-      </section>` : ""}
+      ${conn.length ? `<details class="section kfold" id="connaissances" style="scroll-margin-top:90px; --k:${k}">
+        <summary><span class="kf-titre">Les connaissances du programme</span><span class="kf-compte" id="kCompte">${nAcquises(conn, known)}/${conn.length} acquises</span></summary>
+        <p class="kf-aide">Ce que tu dois maîtriser à la fin du chapitre. Coche quand c'est acquis : c'est enregistré aussi dans la page <a href="connaissances.html">Connaissances</a>.</p>
+        ${groupes(conn).map(g => `<h3 class="kf-partie">${U.esc(g.partie)}</h3>
+        <ul class="klist">${g.items.map(c => `<li><label><input type="checkbox" data-k="${c.id}"${known[c.id] ? " checked" : ""}><span>${U.esc(c.k)}</span></label></li>`).join("")}</ul>`).join("")}
+      </details>` : ""}
 
       <section class="section" id="vocabulaire" style="scroll-margin-top:90px">
         <h2>Le vocabulaire du chapitre</h2>
         <div class="words">${ch.mots.map(m => `<a href="glossaire.html?q=${encodeURIComponent(m)}">${U.esc(m)}</a>`).join("")}</div>
       </section>
 
-      ${ch.entrainement?.length ? `<section class="section" id="entrainement" style="scroll-margin-top:90px">
-        <h2>S'entraîner</h2><div class="btns">${ch.entrainement.map(e => btn(e, "btn")).join("")}</div></section>` : ""}
+      ${entr.length ? `<section class="section" id="entrainement" style="scroll-margin-top:90px">
+        <h2>S'entraîner sur des sujets du DNB</h2>
+        <div class="dnb-cartes">${entr.map(e => `<div class="dnb-carte" style="--c:${U.themeColor(e.s.theme)}">
+          <a class="dc-titre" href="dnb.html#${U.esc(e.s.id)}">${U.esc(e.s.titre)}</a>
+          ${e.s.source ? `<span class="dc-source">${U.esc(e.s.source.split(" · ")[0])}</span>` : ""}
+          <div class="dc-q">${e.questions.map(q => `<a class="dc-pastille" href="dnb.html#${U.esc(e.s.id)}/q${q.n}" title="Question ${q.n} : ${U.esc(q.label)}" aria-label="Question ${q.n} : ${U.esc(q.label)}">Q${q.n}</a>`).join("")}</div>
+        </div>`).join("")}</div>
+      </section>` : ""}
 
       <nav class="pager no-print">
         ${idx > 0 ? `<a class="btn ghost" href="chapitre.html?c=${C[idx - 1].id}">← ${U.esc(C[idx - 1].num)}</a>` : "<span></span>"}
@@ -262,7 +302,10 @@
         t.closest(".act").classList.toggle("done", t.checked);
         const a = avancement(ch); U.$("#chapProg").style.width = a.pct + "%"; U.$("#chapTxt").textContent = `${a.n}/${a.total} activités`;
       }
-      if (t.dataset.k){ const d = store(KNOW); d[t.dataset.k] = t.checked; save(KNOW, d); }
+      if (t.dataset.k){
+        const d = store(KNOW); d[t.dataset.k] = t.checked; save(KNOW, d);
+        const kc = U.$("#kCompte"); if (kc) kc.textContent = `${nAcquises(conn, d)}/${conn.length} acquises`;
+      }
       if (t.dataset.act){
         compterParties();
         // activité terminée : on la replie et on ouvre la suivante
@@ -292,6 +335,7 @@
       });
     }
     U.$("#app").addEventListener("click", e => {
+      if (e.target.closest('a[href="#connaissances"]')) U.$("#connaissances")?.setAttribute("open", "");
       const tab = e.target.closest(".ptabs-chap [data-partie]");
       if (tab){ montrerPartie(tab.dataset.partie, true); return; }
       const head = e.target.closest(".act-head");
@@ -349,6 +393,7 @@
   else if (TOUS.some(x => x.id === id)) U.$("#app").innerHTML = `<header class="page-head"><span class="eyebrow">Chapitres</span><h1>Ce chapitre n'est pas encore ouvert</h1>
     <p class="lead">Ton professeur l'ouvrira quand vous commencerez à le travailler en classe.</p></header><a class="btn" href="chapitre.html">Voir les chapitres ouverts</a>`;
   else renderListe();
+  if (location.hash === "#connaissances") U.$("#connaissances")?.setAttribute("open", "");
   if (ch && location.hash && !/^#(a|partie)\d+$/.test(location.hash)) setTimeout(() => document.getElementById(location.hash.slice(1))?.scrollIntoView(), 50);
 </script>
 </body>

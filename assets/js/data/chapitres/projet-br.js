@@ -278,10 +278,7 @@ CHAPITRES.push({
   mots: ["Algorithme", "Programme", "Programmation par blocs", "Capteur", "Actionneur", "Capteur à ultrasons", "Suiveur de ligne", "Microcontrôleur", "Boucle", "Condition", "Variable", "Chaîne d'information", "Chaîne d'énergie", "Sous-programme (fonction)", "Revue de projet", "Cahier des charges", "Exigence", "Diagramme des exigences"],
 
   entrainement: [
-    { label:"Défis du concours Blaise Robotics", url:"concours.html#epreuves" },
-    { label:"DNB Tapis de course — question 3 : compléter la chaîne d'énergie", url:"dnb.html#tapis-de-course/q3" },
-    { label:"DNB Tapis de course — question 5 : compléter le programme", url:"dnb.html#tapis-de-course/q5" },
-    { label:"DNB Échographe — question 1 : flux d'énergie et d'information", url:"dnb.html#echographe/q1" },
-    { label:"DNB Échographe — question 4 : compléter le programme de la LED", url:"dnb.html#echographe/q4" },
+    { sujet:"tapis-de-course", questions:[{ n:3, label:"compléter la chaîne d'énergie" }, { n:5, label:"compléter le programme" }] },
+    { sujet:"echographe", questions:[{ n:1, label:"flux d'énergie et d'information" }, { n:4, label:"compléter le programme de la LED" }] },
   ],
 });

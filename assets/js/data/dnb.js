@@ -13,7 +13,7 @@
    docs : documents utilisés par la question (index à partir de 0), pour le lien
           direct vers une question : dnb.html#tapis-de-course/q4
    Documents : { titre, html }   (on peut y mettre un tableau ou un algorithme)
-   Ce sont des sujets d'entraînement, pas des sujets officiels.
+   Uniquement des sujets officiels du DNB (adaptés en version interactive).
    ========================================================== */
 window.SUJETS_DNB = [
   {
@@ -191,106 +191,6 @@ window.SUJETS_DNB = [
           { repere:"G", label:"Case G", options:["Vrai","Faux"], reponse:"Vrai" },
         ],
         explication:"Répéter indéfiniment : si charge en cours = Vrai, alors si batterie chargée = Vrai → LED verte, sinon la LED clignote en orange (allumer orange, attendre 1 s, éteindre, attendre 1 s). Sinon (pas en charge) : si batterie déchargée = Vrai → LED rouge, sinon LED verte." },
-    ],
-  },
-
-  {
-    id: "velo-electrique",
-    titre: "Le vélo à assistance électrique",
-    theme: "energie",
-    duree: "25 min",
-    contexte: "Pour se rendre au collège, Léa souhaite remplacer le bus par un vélo à assistance électrique (VAE). Le moteur ne fonctionne que lorsque Léa pédale et s'arrête au-delà de 25 km/h.",
-    documents: [
-      { titre: "Document 1 — Caractéristiques du VAE", html: `
-        <table>
-          <tr><th>Élément</th><th>Caractéristique</th></tr>
-          <tr><td>Batterie lithium-ion</td><td>36 V — capacité 400 Wh</td></tr>
-          <tr><td>Moteur dans le moyeu arrière</td><td>Puissance 250 W</td></tr>
-          <tr><td>Capteur de pédalage</td><td>Détecte la rotation du pédalier</td></tr>
-          <tr><td>Capteur de vitesse</td><td>Aimant sur la roue + capteur sur le cadre</td></tr>
-          <tr><td>Contrôleur</td><td>Microcontrôleur qui gère l'assistance</td></tr>
-          <tr><td>Écran au guidon</td><td>Affiche vitesse et niveau de batterie</td></tr>
-        </table>` },
-      { titre: "Document 2 — Algorithme de l'assistance", html: `<div class="algo">Répéter indéfiniment
-  Si (pédalage détecté) ET (vitesse &lt; 25 km/h) alors
-      Alimenter le moteur
-  Sinon
-      Couper le moteur
-  Afficher vitesse sur l'écran</div>` },
-    ],
-    questions: [
-      { type:"qcm", pts:2, enonce:"Quel est le besoin auquel répond le VAE de Léa ?",
-        choix:["Faire du sport intensif","Se déplacer en fournissant moins d'effort","Transporter des marchandises lourdes","Remplacer une voiture sur autoroute"],
-        bonne:1, explication:"Le VAE aide la personne à se déplacer : le moteur complète l'effort de pédalage." },
-      { type:"associer", pts:3, enonce:"Associe chaque élément du VAE à sa fonction dans la chaîne d'information ou d'énergie.",
-        paires:[
-          { gauche:"Batterie", droite:"Alimenter / stocker" },
-          { gauche:"Capteur de pédalage", droite:"Acquérir" },
-          { gauche:"Contrôleur", droite:"Traiter" },
-          { gauche:"Écran au guidon", droite:"Communiquer" },
-          { gauche:"Moteur", droite:"Convertir" },
-        ] },
-      { type:"qcm", pts:2, enonce:"Le moteur convertit l'énergie…",
-        choix:["mécanique en énergie électrique","chimique en énergie électrique","électrique en énergie mécanique","thermique en énergie mécanique"],
-        bonne:2, explication:"Le moteur reçoit de l'énergie électrique (de la batterie) et produit un mouvement de rotation : énergie mécanique." },
-      { type:"vf", pts:3, enonce:"D'après l'algorithme (document 2), indique si chaque situation est vraie ou fausse.",
-        affirmations:[
-          { texte:"Léa pédale à 18 km/h : le moteur est alimenté.", vrai:true },
-          { texte:"Léa ne pédale pas et descend une côte à 20 km/h : le moteur est alimenté.", vrai:false },
-          { texte:"Léa pédale à 27 km/h : le moteur est coupé.", vrai:true },
-        ],
-        explication:"Le moteur n'est alimenté que si les DEUX conditions sont vraies : pédalage détecté ET vitesse inférieure à 25 km/h." },
-      { type:"ouvert", pts:3, enonce:"Le trajet aller-retour de Léa demande 40 Wh par jour. Combien de jours peut-elle rouler avec une batterie pleine (400 Wh) ? Détaille ton calcul.",
-        correction:"Nombre de jours = 400 Wh ÷ 40 Wh = <b>10 jours</b>. (Dans la réalité, un peu moins : la batterie perd en capacité avec le froid et le vieillissement.)" },
-      { type:"ouvert", pts:3, enonce:"Donne un avantage et un inconvénient environnemental du VAE par rapport au bus.",
-        correction:"<b>Avantage</b> : aucune émission de gaz à effet de serre pendant l'utilisation, faible consommation d'énergie.<br><b>Inconvénient</b> : la fabrication et le recyclage de la batterie lithium-ion ont un impact (extraction de métaux, fin de vie). Un bus plein transporte aussi beaucoup de personnes à la fois." },
-    ],
-  },
-
-  {
-    id: "serre-connectee",
-    titre: "La serre connectée du collège",
-    theme: "info",
-    duree: "25 min",
-    contexte: "Le club jardin du collège installe une petite serre. Pour arroser les plantes pendant les vacances, la classe de 3e conçoit un système d'arrosage automatique piloté par une carte programmable et consultable à distance.",
-    documents: [
-      { titre: "Document 1 — Fonctionnement", html: `
-        <p>Un capteur d'humidité est planté dans la terre. Il renvoie une valeur entre 0 (terre sèche) et 100 (terre détrempée). Une pompe alimentée en 5 V puise l'eau d'un réservoir. Une carte Wi-Fi envoie chaque heure les mesures vers un serveur ; les élèves les consultent sur un site web.</p>` },
-      { titre: "Document 2 — Programme", html: `<div class="algo">Quand la carte démarre
-  Répéter indéfiniment
-      humidite ← lire capteur d'humidité
-      Si humidite &lt; 30 alors
-          Allumer la pompe
-          Attendre 5 secondes
-          Éteindre la pompe
-      Envoyer humidite au serveur
-      Attendre 1 heure</div>` },
-    ],
-    questions: [
-      { type:"qcm", pts:2, enonce:"Dans ce programme, « humidite » est…",
-        choix:["une boucle","une variable","un capteur","un événement"],
-        bonne:1, explication:"« humidite » est une variable : elle stocke la valeur lue par le capteur, qui change à chaque mesure." },
-      { type:"qcm", pts:2, enonce:"Le capteur mesure 45. Que se passe-t-il ?",
-        choix:["La pompe s'allume 5 secondes","La pompe reste éteinte et la valeur est envoyée au serveur","Le programme s'arrête","La pompe s'allume en continu"],
-        bonne:1, explication:"45 n'est pas inférieur à 30 : la condition est fausse, la pompe ne s'allume pas. La mesure est quand même envoyée." },
-      { type:"associer", pts:3, enonce:"Associe chaque élément à son rôle.",
-        paires:[
-          { gauche:"Capteur d'humidité", droite:"Capteur" },
-          { gauche:"Pompe", droite:"Actionneur" },
-          { gauche:"Carte programmable", droite:"Unité de traitement" },
-          { gauche:"Serveur", droite:"Stocke les mesures sur le réseau" },
-        ] },
-      { type:"vf", pts:3, enonce:"Vrai ou faux ?",
-        affirmations:[
-          { texte:"La boucle « Répéter indéfiniment » permet au système de fonctionner pendant toutes les vacances.", vrai:true },
-          { texte:"Le serveur reçoit une mesure toutes les 5 secondes.", vrai:false },
-          { texte:"Pour consulter le site web, l'ordinateur des élèves doit être connecté à Internet.", vrai:true },
-        ],
-        explication:"L'envoi a lieu une fois par tour de boucle, et chaque tour se termine par « Attendre 1 heure »." },
-      { type:"ouvert", pts:3, enonce:"Le réservoir peut se vider pendant les vacances. Propose une amélioration du système (capteur ajouté et modification du programme).",
-        correction:"Ajouter un <b>capteur de niveau d'eau</b> dans le réservoir. Dans le programme : <i>si niveau trop bas alors</i> ne pas allumer la pompe (pour ne pas l'abîmer) et <i>envoyer une alerte</i> au serveur ou par message aux élèves." },
-      { type:"ouvert", pts:2, enonce:"Les données sont publiées sur un site web. Pourquoi faut-il protéger l'accès à la commande de la pompe par un mot de passe robuste ?",
-        correction:"Sans protection, n'importe qui pourrait <b>prendre le contrôle</b> de la pompe (vider le réservoir, inonder la serre). Un mot de passe robuste, long et unique, rend l'accès non autorisé beaucoup plus difficile." },
     ],
   },
 ];

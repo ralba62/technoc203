@@ -85,7 +85,5 @@ CHAPITRES.push({
 
   mots: ["Cyberespace", "Cybersécurité", "Cyberattaque", "Malware", "Ransomware (rançongiciel)", "Hameçonnage (phishing)", "Pharming", "VPN", "Donnée personnelle", "Cookie (témoin de connexion)", "Mot de passe robuste", "Attaque par force brute", "Attaque par dictionnaire", "Effet domino", "Double authentification", "Gestionnaire de mots de passe", "Antivirus", "Pare-feu", "Trace numérique", "RGPD", "HTTPS", "Cyberviolence", "3018"],
 
-  entrainement: [
-    { label:"Cybermalveillance.gouv.fr : les bons réflexes", url:"https://www.cybermalveillance.gouv.fr" },
-  ],
+  entrainement: [],
 });

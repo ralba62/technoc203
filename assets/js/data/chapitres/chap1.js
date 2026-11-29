@@ -13,7 +13,8 @@
        retenir   : le bilan (affiché après l'activité)
        corrections: [{ label, url }] facultatif — affichées en fin d'activité, repliées
    mots       : mots du glossaire du chapitre
-   entrainement : liens pour s'entraîner [{ label, url }]
+   entrainement : questions de sujets officiels du DNB (dnb.js) liées au chapitre
+                  [{ sujet:"tapis-de-course", questions:[{ n:4, label:"…" }] }]
    ========================================================== */
 CHAPITRES.push({
   id: "chap1",
@@ -106,7 +107,7 @@ CHAPITRES.push({
   mots: ["Réseau informatique", "Internet", "Adresse IP", "Adresse IP privée / publique", "Routeur", "Table de routage", "Commutateur (switch)", "Serveur", "Débit", "Protocole", "Simulation"],
 
   entrainement: [
-    { label:"DNB Tapis de course — question 4 : mettre les tapis en réseau", url:"dnb.html#tapis-de-course/q4" },
-    { label:"DNB Échographe — question 2 : choisir une transmission sans fil selon le débit", url:"dnb.html#echographe/q2" },
+    { sujet:"tapis-de-course", questions:[{ n:4, label:"mettre les tapis en réseau" }] },
+    { sujet:"echographe", questions:[{ n:2, label:"choisir une transmission sans fil selon le débit" }] },
   ],
 });
