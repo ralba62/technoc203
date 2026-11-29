@@ -15,11 +15,11 @@ CHAPITRES.push({
   illusProbleme: { src:"assets/img/br/mbot.png", alt:"Le robot mBot, à programmer et à équiper pour le concours." },
 
   logiciels: [
-    { nom:"Vittascience — mBot", logo:"https://fr.vittascience.com/favicon.ico", icone:"code", url:"https://fr.vittascience.com/mBot/",
+    { nom:"Vittascience — mBot", logo:"assets/img/logos/vittascience-74308.ico", icone:"code", url:"https://fr.vittascience.com/mBot/",
       note:"Programmer le mBot en blocs dans le navigateur, sans installation ni compte obligatoire." },
-    { nom:"mBlock en ligne", logo:"https://ide.mblock.cc/favicon.ico", icone:"code", url:"https://ide.mblock.cc/",
+    { nom:"mBlock en ligne", logo:"assets/img/logos/ide-bc911-96.png", icone:"code", url:"https://ide.mblock.cc/",
       note:"La version web de mBlock 5, le logiciel utilisé en classe." },
-    { nom:"mBlock 5 (à installer)", logo:"https://mblock.cc/cdn/shop/files/favicon_32x32.png?v=1716790211", icone:"terminal", url:"https://mblock.cc",
+    { nom:"mBlock 5 (à installer)", logo:"assets/img/logos/mblock-fb3e5.png", icone:"terminal", url:"https://mblock.cc",
       note:"Le logiciel conseillé par le règlement du concours (Windows, Mac)." },
     { nom:"Du règlement au cahier des charges", icone:"doc", url:"https://ralba62.github.io/blaise-robotics-cdc/",
       note:"L'appli de l'activité 2.1 : trier le règlement, faire la carte mentale et le diagramme des exigences, puis imprimer le cahier des charges." },

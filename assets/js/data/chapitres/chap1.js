@@ -34,9 +34,9 @@ CHAPITRES.push({
   illusProbleme: { src:"assets/img/cahier/ch1-situation-lea.jpg", alt:"Le PC de Léa envoie des paquets vers le serveur Pronote : plusieurs chemins sont possibles à travers Internet, l'un est bloqué." },
 
   logiciels: [
-    { nom:"Filius", logo:"https://lernsoftware-filius.de/.cm4all/sysdb/favicon/icon-180x180_dc632e2.png", icone:"network", url:"https://lernsoftware-filius.de/Herunterladen",
+    { nom:"Filius", logo:"assets/img/logos/lernsoftware-filius-9805d-96.png", icone:"network", url:"https://lernsoftware-filius.de/Herunterladen",
       note:"Simulateur de réseau gratuit. Sous Windows, prends l'installateur « with JRE » (Java inclus). Sur Mac, il faut d'abord installer Java." },
-    { nom:"Filius II en ligne (bêta)", logo:"https://filius-ii.net/icons/filius-180.png", icone:"network", url:"https://filius-ii.net",
+    { nom:"Filius II en ligne (bêta)", logo:"assets/img/logos/filius-ii-a083e-96.png", icone:"network", url:"https://filius-ii.net",
       note:"Version en ligne de Filius, sans installation. Encore en test : si elle ne marche pas, utilise Filius." },
     { nom:"Réseau virtuel du cours", icone:"signal", url:"applis/reseau-virtuel-routage-complet.html",
       note:"La simulation utilisée en classe pour l'activité 3, directement dans le navigateur." },
