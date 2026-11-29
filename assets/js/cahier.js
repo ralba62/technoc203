@@ -360,22 +360,9 @@
   U.$("#pdfTout").onclick = () => imprimer("tout");
 
   /* ---------- sauvegarde dans un fichier / reprise / effacement ---------- */
-  U.$("#exporter").onclick = () => {
-    const blob = new Blob([JSON.stringify({ cahier:"TechnoC203", date:new Date().toISOString(), reponses:rep }, null, 1)], { type:"application/json" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob); a.download = "mon-cahier-techno.json"; a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-    U.$(".more").open = false;
-  };
-  U.$("#importer").onchange = e => {
-    const f = e.target.files[0]; if (!f) return;
-    f.text().then(t => {
-      const d = JSON.parse(t);
-      if (!d || typeof d.reponses !== "object") throw new Error("format");
-      if (!confirm("Remplacer les réponses de cet appareil par celles du fichier ?")) return;
-      rep = d.reponses; localStorage.setItem(CLE, JSON.stringify(rep)); location.reload();
-    }).catch(() => alert("Ce fichier n'est pas une sauvegarde du cahier."));
-  };
+  // sauvegarde commune à tout le site (voir U.progression dans site.js) : le cahier et le reste de la progression
+  U.$("#exporter").onclick = () => { U.progression.exporter(); U.$(".more").open = false; };
+  U.$("#importer").onchange = e => { const f = e.target.files[0]; if (f) U.progression.importer(f); e.target.value = ""; };
   U.$("#effacer").onclick = () => {
     if (!confirm("Effacer toutes tes réponses du cahier sur cet appareil ? Cette action est définitive.")) return;
     rep = {}; try { localStorage.removeItem(CLE); } catch(e){}

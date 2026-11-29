@@ -128,8 +128,19 @@ function buildChrome(){
       <span class="triad-dots" title="Matière · Énergie · Information"><i style="background:var(--matiere)"></i><i style="background:var(--energie)"></i><i style="background:var(--information)"></i>&nbsp; ${U.esc(SITE.titre)} · ${U.esc(SITE.enseignant)} · ${U.esc(SITE.etablissement)}</span>
       <a class="ia-badge" href="https://claude.ai" target="_blank" rel="noopener" title="Ce site a été conçu avec l'aide de Claude, une intelligence artificielle d'Anthropic">${ICONS.ia} Site réalisé avec l'aide de Claude ↗</a>
       <span>année ${U.esc(SITE.anneeScolaire)}</span>
+    </div>
+    <div class="bar progression-bar">
+      <span>💾 Ma progression est enregistrée sur cet appareil.</span>
+      <button type="button" class="lien-btn" data-progression="exporter">Sauvegarder dans un fichier</button>
+      <label class="lien-btn">Reprendre une sauvegarde<input type="file" accept=".json,application/json" data-progression="importer" hidden></label>
+    </div>
+    <div class="bar legal-bar">
+      <a href="${location.pathname.includes("/applis/") ? "../" : ""}mentions-legales.html">Mentions légales</a>
+      <a href="${location.pathname.includes("/applis/") ? "../" : ""}mentions-legales.html#donnees">Données personnelles : aucune collecte</a>
     </div>`;
   document.body.append(footer);
+  footer.addEventListener("click", e => { if (e.target.closest('[data-progression="exporter"]')) U.progression.exporter(); });
+  footer.addEventListener("change", e => { const i = e.target.closest('[data-progression="importer"]'); if (i?.files[0]) U.progression.importer(i.files[0]); i.value = ""; });
 
   if (U.apercuProf()){
     const bar = document.createElement("div");
@@ -196,6 +207,43 @@ U.estOuvert = valeur => {
   }
   return false;
 };
+/* ---------- Ma progression : une seule sauvegarde pour tout le site ----------
+   Seules ces clés partent dans le fichier (jamais les réglages enseignant). */
+U.progression = {
+  cles: {
+    "activites-faites":   "activités faites",
+    "connaissances-3e":   "connaissances cochées",
+    "codes-corrections":  "corrections débloquées",
+    "cahier-reponses-v1": "réponses du cahier",
+    "mission-mdp-v1":     "Mission mot de passe",
+    "theme":              "thème clair ou sombre",
+  },
+  exporter(){
+    const donnees = {};
+    Object.keys(this.cles).forEach(k => { try { const v = localStorage.getItem(k); if (v !== null) donnees[k] = v; } catch(e){} });
+    const fichier = { site:"TechnoC203", type:"progression", version:1, date:new Date().toISOString(), donnees };
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(fichier, null, 1)], { type:"application/json" }));
+    a.download = `ma-progression-techno-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  },
+  async importer(f){
+    let d;
+    try { d = JSON.parse(await f.text()); } catch(e){ alert("Ce fichier n'est pas une sauvegarde TechnoC203."); return; }
+    let donnees = null;
+    if (d?.site === "TechnoC203" && d.donnees && typeof d.donnees === "object") donnees = d.donnees;
+    else if (d?.cahier === "TechnoC203" && typeof d.reponses === "object") donnees = { "cahier-reponses-v1": JSON.stringify(d.reponses) };   // ancienne sauvegarde du cahier
+    if (!donnees){ alert("Ce fichier n'est pas une sauvegarde TechnoC203."); return; }
+    const presentes = Object.keys(donnees).filter(k => k in this.cles && typeof donnees[k] === "string");
+    if (!presentes.length){ alert("Cette sauvegarde est vide."); return; }
+    const date = d.date ? ` du ${new Date(d.date).toLocaleDateString("fr-FR")}` : "";
+    if (!confirm(`Reprendre la sauvegarde${date} ?\n\nElle contient : ${presentes.map(k => this.cles[k]).join(", ")}.\nCela remplace ces données sur cet appareil.`)) return;
+    presentes.forEach(k => { try { localStorage.setItem(k, donnees[k]); } catch(e){} });
+    location.reload();
+  },
+};
+
 U.apercuProf = () => { try { return sessionStorage.getItem("apercu-prof") === "1"; } catch(e){ return false; } };
 
 U.prepChapitres = () => {
