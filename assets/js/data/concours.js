@@ -78,6 +78,7 @@ window.CONCOURS = {
 
   ressources: [
     { label:"Appli : du règlement au cahier des charges", url:"https://ralba62.github.io/blaise-robotics-cdc/" },
+    { label:"Appli : notre équipe", url:"https://ralba62.github.io/blaise-robotics-equipe/" },
     { label:"Site officiel du concours", url:"https://pedagogie.ac-lille.fr/blaiserobotics/" },
     { label:"Ressources de programmation mBot", url:"https://pedagogie.ac-lille.fr/blaiserobotics/ressources/ressources-programmation-mbot/" },
     { label:"Modèles 3D du mBot (CAO)", url:"https://pedagogie.ac-lille.fr/blaiserobotics/ressources/modeles-3d/" },
@@ -85,12 +86,5 @@ window.CONCOURS = {
 
   equipes: [
     // ✎ { nom:"Les Robotix", classe:"3eC" }  — nom d'équipe uniquement, pas de noms d'élèves
-  ],
-
-  editions: [
-    { annee:"2025", titre:"Blaise Robotics 3.0", texte:"110 collégiens de 11 établissements et 27 lycéens : défis, SUMO, vitesse et revue de projet.", url:"https://pedagogie.ac-lille.fr/blaiserobotics/blaise-robotics-3-0-2025/" },
-    { annee:"2024", titre:"Blaise Robotics 2.0", texte:"Parcours chronométrés, énigmes à résoudre et duels de robots.", url:"https://pedagogie.ac-lille.fr/blaiserobotics/blaise-robotics-1-1-2023-2/" },
-    { annee:"2023", titre:"Blaise Robotics 1.1", texte:"Près d'une centaine de collégiens accueillis au lycée Blaise Pascal.", url:"https://pedagogie.ac-lille.fr/blaiserobotics/blaise-robotics-1-1-2023/" },
-    { annee:"2022", titre:"Blaise Robotics 1.0", texte:"La première édition du concours.", url:"https://pedagogie.ac-lille.fr/blaiserobotics/blaise-robotics-1-0/" },
   ],
 };

@@ -6,9 +6,9 @@
 <title>Blaise Robotics — TechnoC203</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Audiowide&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="assets/css/style.css?v=20261129074312">
-<script src="assets/js/site.js?v=20261129074312"></script>
-<script src="assets/js/data/concours.js?v=20261129074312"></script>
+<link rel="stylesheet" href="assets/css/style.css?v=20261129082727">
+<script src="assets/js/site.js?v=20261129082727"></script>
+<script src="assets/js/data/concours.js?v=20261129082727"></script>
 </head>
 <body>
 <main id="app"></main>
@@ -87,12 +87,7 @@
     </section>
 
     ${K.equipes.length ? `<section class="section"><h2>Nos équipes</h2><table class="data"><thead><tr><th>Équipe</th><th>Classe</th></tr></thead><tbody>
-      ${K.equipes.map(e => `<tr><td><strong>${U.esc(e.nom)}</strong></td><td>${U.esc(e.classe)}</td></tr>`).join("")}</tbody></table></section>` : ""}
-
-    <section class="section">
-      <h2>Éditions précédentes</h2>
-      <ul class="news">${K.editions.map(e => `<li><time>${U.esc(e.annee)}</time><div><strong>${U.esc(e.titre)}</strong> <span style="color:var(--muted)">— ${U.esc(e.texte)}</span> <a href="${U.esc(e.url)}" target="_blank" rel="noopener">lire ↗</a></div></li>`).join("")}</ul>
-    </section>`;
+      ${K.equipes.map(e => `<tr><td><strong>${U.esc(e.nom)}</strong></td><td>${U.esc(e.classe)}</td></tr>`).join("")}</tbody></table></section>` : ""}`;
 
   // Compte à rebours
   if (hasDate){
