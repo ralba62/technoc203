@@ -8,7 +8,9 @@ CHAPITRES.push({
   statut: "en-cours",
   programme: "Chapitre 2",
   situation: "Un matin, en arrivant au collège, les élèves découvrent que le site web de l'établissement ne fonctionne plus et que plusieurs comptes ENT d'élèves et de professeurs ont été piratés. Le collège a été la cible d'une cyberattaque. Le professeur de technologie sollicite les élèves de 3e pour comprendre ce qui s'est passé et proposer des solutions.",
+  illustration: { src:"assets/img/ch2/situation-cyberattaque.svg", alt:"Le site du collège est indisponible et plusieurs comptes ENT d'élèves et de professeurs sont piratés : c'est une cyberattaque." },
   problematique: "Quelles sont les menaces dans le cyberespace et comment se protéger ?",
+  illusProbleme: { src:"assets/img/ch2/probleme-menaces.svg", alt:"Un bouclier protège des menaces : hameçonnage, rançongiciel, virus, usurpation d'identité." },
 
   logiciels: [
     { nom:"Mission mot de passe", icone:"lock", url:"applis/mission-mot-de-passe.html",
@@ -21,6 +23,7 @@ CHAPITRES.push({
     {
       titre: "Les menaces dans le cyberespace",
       objectif: "Connaître le vocabulaire de la cybersécurité et les principales cyberattaques.",
+      illustration: { src:"assets/img/cahier/ch2-schema-pharming.jpg", alt:"Schéma d'une attaque par pharming : l'utilisateur est redirigé vers un faux site." },
       docs: [{ label:"Fiche de l'activité 1", url:"docs/ch2/activite1-menaces-cyberespace.pdf" }],
       outils: [
         { label:"Fiche : cybersécurité et données personnelles", url:"docs/OST1l-Cybersecurite-protection-des-donnees-personnelles-traces-numeriques-identification-authentification-respect-de-la-propriete-intellectuelle.pdf" },
@@ -45,6 +48,7 @@ CHAPITRES.push({
     {
       titre: "Mission mot de passe",
       objectif: "Comprendre ce qui rend un mot de passe robuste et savoir en créer un.",
+      illustration: { src:"assets/img/ch2/activite2-mot-de-passe.svg", alt:"Le mot de passe « azerty » est faible, trouvé en moins d'une seconde ; une phrase secrète longue avec majuscules, chiffres et symboles est robuste. La double authentification ajoute une protection." },
       docs: [{ label:"Fiche de l'activité 2", url:"docs/ch2/activite2-mission-mot-de-passe.pdf" }],
       outils: [{ label:"Lancer Mission mot de passe", url:"applis/mission-mot-de-passe.html" }],
       chezMoi: [
@@ -63,6 +67,7 @@ CHAPITRES.push({
     {
       titre: "48 h après l'attaque",
       objectif: "Mener l'enquête après le piratage du collège et retenir les bons réflexes face aux risques du quotidien.",
+      illustration: { src:"assets/img/ch2/activite3-enquete-48h.svg", alt:"Une horloge de 48 heures et le carnet d'enquête où l'on note les informations et les clés." },
       docs: [{ label:"Carnet d'enquête (fiche de l'activité 3)", url:"docs/ch2/activite3-carnet-enquete-48h.pdf" }],
       outils: [{ label:"Lancer l'appli « 48 h après l'attaque »", url:"https://ralba62.github.io/cyber-48h/" }],
       chezMoi: [

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" font-family="Inter, Arial, sans-serif">
+<defs><marker id="fl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker></defs>
+<rect width="600" height="360" rx="20" fill="#f6f9fe"/>
+<rect x="220" y="120" width="160" height="110" rx="16" fill="#0f172a" stroke="#0f172a" stroke-width="2"/><text x="300" y="166" text-anchor="middle" font-size="18" font-weight="700" fill="#fff" >Carte mCore</text><text x="300" y="194" text-anchor="middle" font-size="15" font-weight="700" fill="#93c5fd" font-family="JetBrains Mono, monospace">TRAITER</text>
+<text x="105" y="42" text-anchor="middle" font-size="20" font-weight="700" fill="#7c3aed" >Capteurs</text><text x="105" y="64" text-anchor="middle" font-size="15" font-weight="600" fill="#7c3aed" font-family="JetBrains Mono, monospace">acquérir</text>
+<rect x="20" y="84" width="170" height="46" rx="12" fill="#f5f3ff" stroke="#a78bfa" stroke-width="2"/><text x="105" y="114" text-anchor="middle" font-size="16" font-weight="600" fill="#4c1d95" >Ultrasons</text>
+<line x1="192" y1="107" x2="216" y2="175" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#fl)"/>
+<rect x="20" y="146" width="170" height="46" rx="12" fill="#f5f3ff" stroke="#a78bfa" stroke-width="2"/><text x="105" y="176" text-anchor="middle" font-size="16" font-weight="600" fill="#4c1d95" >Suiveur de ligne</text>
+<line x1="192" y1="169" x2="216" y2="175" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#fl)"/>
+<rect x="20" y="208" width="170" height="46" rx="12" fill="#f5f3ff" stroke="#a78bfa" stroke-width="2"/><text x="105" y="238" text-anchor="middle" font-size="16" font-weight="600" fill="#4c1d95" >Bouton</text>
+<line x1="192" y1="231" x2="216" y2="175" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#fl)"/>
+<rect x="20" y="270" width="170" height="46" rx="12" fill="#f5f3ff" stroke="#a78bfa" stroke-width="2"/><text x="105" y="300" text-anchor="middle" font-size="16" font-weight="600" fill="#4c1d95" >Luminosité</text>
+<line x1="192" y1="293" x2="216" y2="175" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#fl)"/>
+<text x="495" y="42" text-anchor="middle" font-size="20" font-weight="700" fill="#ea580c" >Actionneurs</text><text x="495" y="64" text-anchor="middle" font-size="15" font-weight="600" fill="#ea580c" font-family="JetBrains Mono, monospace">agir</text>
+<rect x="410" y="100" width="170" height="50" rx="12" fill="#fff7ed" stroke="#fdba74" stroke-width="2"/><text x="495" y="132" text-anchor="middle" font-size="17" font-weight="600" fill="#9a3412" >Moteurs</text>
+<line x1="382" y1="175" x2="406" y2="125" stroke="#ea580c" stroke-width="2.5" marker-end="url(#fl)"/>
+<rect x="410" y="172" width="170" height="50" rx="12" fill="#fff7ed" stroke="#fdba74" stroke-width="2"/><text x="495" y="204" text-anchor="middle" font-size="17" font-weight="600" fill="#9a3412" >LED</text>
+<line x1="382" y1="175" x2="406" y2="197" stroke="#ea580c" stroke-width="2.5" marker-end="url(#fl)"/>
+<rect x="410" y="244" width="170" height="50" rx="12" fill="#fff7ed" stroke="#fdba74" stroke-width="2"/><text x="495" y="276" text-anchor="middle" font-size="17" font-weight="600" fill="#9a3412" >Buzzer</text>
+<line x1="382" y1="175" x2="406" y2="269" stroke="#ea580c" stroke-width="2.5" marker-end="url(#fl)"/>
+</svg>

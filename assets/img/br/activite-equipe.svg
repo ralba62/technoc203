@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" font-family="Inter, Arial, sans-serif">
+<defs><marker id="fl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker></defs>
+<rect width="600" height="360" rx="20" fill="#f6f9fe"/>
+<text x="300" y="44" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a" >Une équipe, des rôles</text>
+<circle cx="66" cy="140" r="26" fill="#dc2626"/><path d="M26 220a40 36 0 0 1 80 0z" fill="#dc2626"/>
+<rect x="10" y="236" width="112" height="40" rx="20" fill="#fff" stroke="#dc2626" stroke-width="2"/><text x="66" y="262" text-anchor="middle" font-size="13.5" font-weight="700" fill="#dc2626" >Responsable</text>
+<circle cx="183" cy="140" r="26" fill="#2563eb"/><path d="M143 220a40 36 0 0 1 80 0z" fill="#2563eb"/>
+<rect x="127" y="236" width="112" height="40" rx="20" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="183" y="262" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2563eb" >Programmation</text>
+<circle cx="300" cy="140" r="26" fill="#ea580c"/><path d="M260 220a40 36 0 0 1 80 0z" fill="#ea580c"/>
+<rect x="244" y="236" width="112" height="40" rx="20" fill="#fff" stroke="#ea580c" stroke-width="2"/><text x="300" y="262" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ea580c" >SUMO / CAO</text>
+<circle cx="417" cy="140" r="26" fill="#16a34a"/><path d="M377 220a40 36 0 0 1 80 0z" fill="#16a34a"/>
+<rect x="361" y="236" width="112" height="40" rx="20" fill="#fff" stroke="#16a34a" stroke-width="2"/><text x="417" y="262" text-anchor="middle" font-size="13.5" font-weight="700" fill="#16a34a" >Diaporama</text>
+<circle cx="534" cy="140" r="26" fill="#7c3aed"/><path d="M494 220a40 36 0 0 1 80 0z" fill="#7c3aed"/>
+<rect x="478" y="236" width="112" height="40" rx="20" fill="#fff" stroke="#7c3aed" stroke-width="2"/><text x="534" y="262" text-anchor="middle" font-size="13.5" font-weight="700" fill="#7c3aed" >Oral</text>
+<rect x="140" y="300" width="320" height="42" rx="21" fill="#0f172a" stroke="#0f172a" stroke-width="2"/><text x="300" y="328" text-anchor="middle" font-size="17" font-weight="700" fill="#fff" >5 élèves max · équipe mixte</text>
+</svg>

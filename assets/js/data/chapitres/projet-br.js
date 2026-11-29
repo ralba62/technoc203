@@ -10,7 +10,9 @@ CHAPITRES.push({
   statut: "en-cours",
   programme: "Projet Blaise Robotics",
   situation: "La classe participe au concours Blaise Robotics : par équipes, il faut programmer le robot mBot pour une course de vitesse et des défis, concevoir un dispositif pour l'épreuve du SUMO et présenter son projet devant un jury. Le projet se déroule en trois parties : programmation du mBot, découverte du concours et organisation de l'équipe, puis préparation des épreuves.",
+  illustration: { src:"assets/img/br/situation-4-epreuves.svg", alt:"La rencontre inter-collèges comporte 4 épreuves : vitesse, défis, SUMO et revue de projet, pour des équipes de 5 élèves maximum, sur 80 points." },
   problematique: "Comment programmer et équiper le robot mBot pour relever les épreuves du concours ?",
+  illusProbleme: { src:"assets/img/br/mbot.png", alt:"Le robot mBot, à programmer et à équiper pour le concours." },
 
   logiciels: [
     { nom:"Vittascience — mBot", logo:"https://fr.vittascience.com/favicon.ico", icone:"code", url:"https://fr.vittascience.com/mBot/",
@@ -31,6 +33,7 @@ CHAPITRES.push({
     {
       titre: "Découvrir le mBot : capteurs et actionneurs",
       objectif: "Identifier les capteurs et les actionneurs du robot et leur rôle.",
+      illustration: { src:"assets/img/br/activite-capteurs-actionneurs.svg", alt:"Les capteurs du mBot (ultrasons, suiveur de ligne, bouton, luminosité) envoient des informations à la carte mCore, qui commande les actionneurs (moteurs, LED, buzzer)." },
       docs: [
         { label:"Les capteurs du mBot", url:"docs/br/capteurs-mbot.pdf" },
         { label:"Les actionneurs du mBot", url:"docs/br/actionneurs-mbot.pdf" },
@@ -49,6 +52,7 @@ CHAPITRES.push({
     {
       titre: "Algorithme et défi 1",
       objectif: "Écrire un algorithme précis puis le traduire en programme.",
+      illustration: { src:"assets/img/br/activite-algorithme.svg", alt:"L'algorithme écrit sur papier (attendre le bouton, avancer 5 s, s'arrêter) est traduit en blocs de programme." },
       docs: [{ label:"Fiche : qu'est-ce qu'un algorithme ?", url:"docs/br/algorithme.pdf" }],
       outils: [
         { label:"Vittascience — mBot", url:"https://fr.vittascience.com/mBot/" },
@@ -69,6 +73,7 @@ CHAPITRES.push({
     {
       titre: "Défis 2 et 3 : se déplacer avec une boucle",
       objectif: "Utiliser une boucle « répéter » pour enchaîner déplacements, virages et LED.",
+      illustration: { src:"assets/img/br/activite-boucle.svg", alt:"Le mBot répète 4 fois le même déplacement ; les LED indiquent la direction." },
       outils: [{ label:"Vittascience — mBot", url:"https://fr.vittascience.com/mBot/" }],
       chezMoi: [
         "<b>Défi 2</b> : après l'appui sur le bouton, le mBot fait 4 fois : avancer 2 s, tourner à gauche 0,5 s, avancer 2 s, tourner à droite 0,5 s (tous à 50 %).",
@@ -82,6 +87,7 @@ CHAPITRES.push({
     {
       titre: "Défi 4 : le capteur à ultrasons",
       objectif: "Faire réagir le robot à un obstacle.",
+      illustration: { src:"assets/img/cahier/br-ultrasons.png", alt:"Principe du capteur à ultrasons : l'émetteur envoie une onde qui rebondit sur l'obstacle et revient au récepteur." },
       docs: [{ label:"Fiche : le capteur à ultrasons", url:"docs/br/capteur-ultrasons.pdf" }],
       outils: [{ label:"Vittascience — mBot", url:"https://fr.vittascience.com/mBot/" }],
       chezMoi: [
@@ -97,6 +103,7 @@ CHAPITRES.push({
     {
       titre: "Défi 5 : le suiveur de ligne",
       objectif: "Utiliser le suiveur de ligne et une condition « si… alors… sinon ».",
+      illustration: { src:"assets/img/cahier/br-suiveur.png", alt:"Principe du suiveur de ligne : une LED éclaire le sol et un phototransistor mesure la lumière renvoyée (forte sur le blanc, faible sur le noir)." },
       docs: [{ label:"Fiche : le suiveur de ligne", url:"docs/br/suiveur-de-ligne.pdf" }],
       outils: [{ label:"Vittascience — mBot", url:"https://fr.vittascience.com/mBot/" }],
       chezMoi: [
@@ -112,6 +119,7 @@ CHAPITRES.push({
         {
           titre: "Les chaînes d'information et d'énergie du mBot",
           objectif: "Placer chaque élément du mBot dans la chaîne d'information ou dans la chaîne d'énergie.",
+          illustration: { src:"assets/img/br/activite-chaines.svg", alt:"Chaîne d'information : acquérir (capteurs), traiter (carte mCore), communiquer (câbles). La carte envoie un ordre à la chaîne d'énergie : alimenter (piles), distribuer (câbles), convertir (moteurs), transmettre (engrenages)." },
           docs: [
             { label:"Cours : chaînes d'information et d'énergie", url:"docs/br/chaines-info-energie.pdf" },
             { label:"Exercice papier : les chaînes du mBot", url:"docs/br/chaines-mbot-exercice.pdf" },
@@ -126,7 +134,7 @@ CHAPITRES.push({
             "Lis le <b>cours</b> sur les chaînes d'information et d'énergie.",
             "Ouvre l'<b>activité interactive</b> et fais les 4 étapes : capteur ou actionneur, chaîne d'information, chaîne d'énergie, questions.",
             "À chaque étape, clique sur <b>Vérifier</b> : les erreurs s'affichent en rouge avec la bonne case. Corrige-les avant de passer à la suite.",
-            "Complète ensuite l'<b>exercice papier</b> : découpe les <b>vignettes</b> et colle-les dans les bonnes cases. Recopie le bilan dans ton cahier.",
+            "Complète ensuite l'<b>exercice papier</b> : découpe les <b>vignettes</b> et colle-les dans les bonnes cases. Clique enfin sur <b>« J'ai fini l'activité »</b> et recopie l'encadré <b>« À recopier dans ton cahier »</b>.",
           ],
           retenir: [
             "Chaîne d'information : <b>ACQUÉRIR</b> (récepteur infrarouge, capteur de distance, détecteur de ligne) → <b>TRAITER</b> (carte microcontrôleur) → <b>COMMUNIQUER</b> (câbles / pistes de cuivre).",
@@ -144,6 +152,7 @@ CHAPITRES.push({
         {
           titre: "Découvrir le concours et analyser le règlement",
           objectif: "Comprendre les 4 épreuves, les contraintes et les critères de réussite.",
+          illustration: { src:"assets/img/br/activite-reglement-exigences.svg", alt:"Du règlement au diagramme des exigences : l'exigence « Concours » se décompose en exigences pour la vitesse, les défis, le SUMO et la revue de projet." },
           docs: [{ label:"Règlement (PDF)", url:"docs/reglement-blaise-robotics-2026-2027.pdf" }],
           outils: [
             { label:"Lancer l'appli « Du règlement au cahier des charges »", url:"https://ralba62.github.io/blaise-robotics-cdc/" },
@@ -167,6 +176,7 @@ CHAPITRES.push({
         {
           titre: "Constituer et organiser l'équipe",
           objectif: "Former l'équipe, choisir un nom et un logo, répartir les rôles.",
+          illustration: { src:"assets/img/br/activite-equipe.svg", alt:"Une équipe de 5 élèves maximum, mixte, avec des rôles : responsable, programmation, SUMO et CAO, diaporama, oral." },
           outils: [{ label:"Règlement : constitution des équipes", url:"concours.html#reglement" }],
           chezMoi: [
             "Rappel : 5 élèves maximum, équipe <b>mixte</b>, un nom et un logo en lien avec le concours.",
@@ -180,6 +190,7 @@ CHAPITRES.push({
         {
           titre: "Planifier le projet",
           objectif: "Découper le projet en tâches et les placer sur un planning.",
+          illustration: { src:"assets/img/br/activite-planning.svg", alt:"Un planning sur 6 semaines avec les tâches de chacun et des revues de projet pour faire le point." },
           outils: [{ label:"Les 4 étapes du projet", url:"concours.html" }],
           chezMoi: [
             "Liste les tâches du projet à partir des 4 étapes conseillées par le règlement.",
@@ -200,6 +211,7 @@ CHAPITRES.push({
         {
           titre: "Épreuve 1 : vitesse",
           objectif: "Programmer le mBot pour suivre la ligne, éviter les obstacles et s'arrêter seul, le plus vite possible.",
+          illustration: { src:"assets/img/br/activite-vitesse.svg", alt:"Le parcours de l'épreuve de vitesse : suivre la ligne, éviter l'obstacle et s'arrêter seul à l'arrivée, le plus vite possible." },
           outils: [
             { label:"Vittascience — mBot", url:"https://fr.vittascience.com/mBot/" },
             { label:"mBlock en ligne", url:"https://ide.mblock.cc/" },
@@ -217,6 +229,7 @@ CHAPITRES.push({
         {
           titre: "Épreuve 2 : défis",
           objectif: "S'entraîner aux défis de programmation de difficulté croissante.",
+          illustration: { src:"assets/img/br/activite-defis.svg", alt:"Des défis de plus en plus difficiles : déplacements, capteurs, puis capteur de lumière, LED et buzzer." },
           outils: [
             { label:"Ressources mBot du concours", url:"https://pedagogie.ac-lille.fr/blaiserobotics/ressources/ressources-programmation-mbot/" },
             { label:"Vittascience — mBot", url:"https://fr.vittascience.com/mBot/" },
@@ -229,6 +242,7 @@ CHAPITRES.push({
         {
           titre: "Épreuve 3 : SUMO",
           objectif: "Concevoir, modéliser et fabriquer un dispositif pour pousser le robot adverse.",
+          illustration: { src:"assets/img/br/activite-sumo.svg", alt:"Le mBot équipé de son dispositif pousse le robot adverse hors de l'arène. Le dispositif est conçu par les élèves, amovible, non motorisé, tient dans une boîte A4 et respecte une démarche durable." },
           outils: [
             { label:"Modèles 3D du mBot", url:"https://pedagogie.ac-lille.fr/blaiserobotics/ressources/modeles-3d/" },
             { label:"Tinkercad", url:"https://www.tinkercad.com" },
@@ -247,6 +261,7 @@ CHAPITRES.push({
         {
           titre: "Épreuve 4 : revue de projet (oral)",
           objectif: "Préparer un diaporama et une présentation orale de 5 minutes, puis 10 minutes de questions.",
+          illustration: { src:"assets/img/br/activite-revue.svg", alt:"La revue de projet : 5 minutes d'oral avec un diaporama, puis 10 minutes de questions. La présentation est apportée en PDF sur clé USB, sans Internet." },
           docs: [
             { label:"Cours : chaînes d'information et d'énergie", url:"docs/br/chaines-info-energie.pdf" },
             { label:"Exercice : les chaînes du mBot", url:"docs/br/chaines-mbot-exercice.pdf" },

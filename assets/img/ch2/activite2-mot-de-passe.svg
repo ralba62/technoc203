@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" font-family="Inter, Arial, sans-serif">
+<defs><marker id="fl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker></defs>
+<rect width="600" height="360" rx="20" fill="#f6f9fe"/>
+<text x="300" y="46" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a" >Mot de passe faible ou robuste ?</text>
+<rect x="60" y="80" width="480" height="52" rx="12" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+<rect x="78" y="96" width="16" height="20" rx="3" fill="none" stroke="#64748b" stroke-width="2.5"/><path d="M80 96v-5a6 6 0 0 1 12 0v5" fill="none" stroke="#64748b" stroke-width="2.5"/>
+<text x="110" y="114" text-anchor="start" font-size="20" font-weight="600" fill="#0f172a" font-family="JetBrains Mono, monospace">azerty</text>
+<rect x="60" y="142" width="480" height="10" rx="5" fill="#e2e8f0"/><rect x="60" y="142" width="70" height="10" rx="5" fill="#dc2626"/>
+<text x="540" y="176" text-anchor="end" font-size="16" font-weight="700" fill="#dc2626" >faible : trouvé en moins d'1 s</text>
+<rect x="60" y="190" width="480" height="52" rx="12" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+<rect x="78" y="206" width="16" height="20" rx="3" fill="none" stroke="#64748b" stroke-width="2.5"/><path d="M80 206v-5a6 6 0 0 1 12 0v5" fill="none" stroke="#64748b" stroke-width="2.5"/>
+<text x="110" y="224" text-anchor="start" font-size="20" font-weight="600" fill="#0f172a" font-family="JetBrains Mono, monospace">J'aime2Tartes!auCDI</text>
+<rect x="60" y="252" width="480" height="10" rx="5" fill="#e2e8f0"/><rect x="60" y="252" width="420" height="10" rx="5" fill="#16a34a"/>
+<text x="540" y="286" text-anchor="end" font-size="16" font-weight="700" fill="#16a34a" >robuste : des siècles !</text>
+<rect x="60" y="300" width="480" height="44" rx="22" fill="#ecfdf5" stroke="#86efac" stroke-width="2"/><text x="300" y="328" text-anchor="middle" font-size="16" font-weight="600" fill="#15803d" >+ double authentification (code sur le téléphone)</text>
+</svg>
