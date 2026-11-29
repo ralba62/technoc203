@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chapitres — TechnoC203</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Audiowide&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="assets/css/style.css?v=20261129062225">
-<script src="assets/js/site.js?v=20261129062225"></script>
-<script src="assets/js/data/connaissances.js?v=20261129062225"></script>
-<script src="assets/js/data/chapitres/liste.js?v=20261129062225"></script>
-<script src="assets/js/data/visibilite.js?v=20261129062225"></script>
-<script src="assets/js/verrou.js?v=20261129062225"></script>
-<script src="assets/js/data/corrections.js?v=20261129062225"></script>
-<script src="assets/js/data/dnb.js?v=20261129062225"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Audiowide&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Patrick+Hand&display=swap">
+<link rel="stylesheet" href="assets/css/style.css?v=20261129073110">
+<script src="assets/js/site.js?v=20261129073110"></script>
+<script src="assets/js/data/connaissances.js?v=20261129073110"></script>
+<script src="assets/js/data/chapitres/liste.js?v=20261129073110"></script>
+<script src="assets/js/data/visibilite.js?v=20261129073110"></script>
+<script src="assets/js/verrou.js?v=20261129073110"></script>
+<script src="assets/js/data/corrections.js?v=20261129073110"></script>
+<script src="assets/js/data/dnb.js?v=20261129073110"></script>
 <style>
   .prob{--k:var(--accent); border:1px solid color-mix(in srgb, var(--k) 40%, transparent); background:color-mix(in srgb, var(--k) 8%, var(--surface)); border-radius:14px; padding:16px 20px; margin:18px 0 6px; font-size:18px; font-family:var(--f-display); font-weight:500}
   .prob small{display:block; font-family:var(--f-mono); font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--k); margin-bottom:4px}
@@ -120,6 +120,70 @@
   .ptabs-chap .pcount{font:500 11.5px var(--f-mono); font-style:normal; color:var(--muted)}
   .partie{margin:0 0 14px}
   @media print{ .act.closed .act-body{display:block} [data-p][hidden]{display:block !important} }
+  .fini[hidden], .recopier[hidden], .trace-act[hidden], .trace-verrou[hidden]{display:none !important}
+  /* ---------- blocs étiquetés ---------- */
+  .bloc{margin:18px 0 0; padding:20px 22px; border-radius:16px; background:var(--surface); border:1px solid var(--line)}
+  .bloc-etiq{display:inline-flex; align-items:center; gap:8px; margin:0 0 12px; font:600 12.5px var(--f-mono); letter-spacing:.1em; text-transform:uppercase; color:var(--k)}
+  .bloc-etiq .ico{width:17px; height:17px}
+  .be-num{display:grid; place-items:center; width:24px; height:24px; border-radius:50%; background:var(--k); color:var(--bg); font:700 12.5px var(--f-mono); letter-spacing:0}
+  .bloc-grid{display:grid; gap:20px; align-items:center}
+  .bloc-grid.avec-img{grid-template-columns:minmax(0, 1fr) minmax(0, 340px)}
+  .bloc-txt{margin:0; font-size:17.5px; line-height:1.6}
+  .bloc-situation{--k:var(--information)}
+  .bloc-prob{--k:var(--matiere); border:2px solid var(--k); background:color-mix(in srgb, var(--k) 9%, var(--surface))}
+  .prob-txt{margin:0; font:600 clamp(18px, 2vw, 21px)/1.4 var(--f-display)}
+  .bloc-prob{padding:16px 20px}
+  .bloc-prob .bloc-etiq{margin-bottom:8px}
+  .bloc-prob .bloc-grid.avec-img{grid-template-columns:minmax(0, 1fr) minmax(0, 230px)}
+  .illus{margin:0}
+  .illus a{display:block; border-radius:12px; overflow:hidden; border:1px solid var(--line-2); background:#fff; cursor:zoom-in}
+  .illus img{display:block; width:100%; height:auto}
+  .illus a:hover{border-color:var(--k)}
+  @media (max-width:760px){ .bloc-grid.avec-img, .act-zones.avec-img{grid-template-columns:1fr} .bloc{padding:16px} }
+  /* zones d'une activité */
+  .obj{font:600 11.5px var(--f-mono); letter-spacing:.08em; text-transform:uppercase; color:var(--k); margin-right:4px}
+  .act-zones{display:grid; gap:20px; align-items:start}
+  .act-zones.avec-img{grid-template-columns:minmax(0, 1.25fr) minmax(0, 1fr)}
+  .zone{margin:0 0 16px}
+  .zone-lbl{display:flex; align-items:center; gap:7px; margin:0 0 10px; padding-bottom:6px; border-bottom:1px solid var(--line); font:600 12px var(--f-mono); letter-spacing:.1em; text-transform:uppercase; color:var(--k)}
+  .zone-lbl .ico{width:15px; height:15px}
+  .zone .btns{margin-bottom:0}
+  .zone-retenir{margin:6px 0 0}
+  .btn.fini{width:100%; justify-content:center; background:transparent; color:var(--ink); border:2px dashed #e0a800; box-shadow:none; padding:14px}
+  .btn.fini:hover{background:color-mix(in srgb, #ffd84d 14%, transparent)}
+  .btn.fini .ico{width:18px; height:18px; color:#e0a800}
+  /* encadré « À recopier » : page de cahier */
+  .recopier, .trace-page{position:relative; color:#1f2a44; border-radius:12px; padding:16px 20px 16px 46px;
+    background:#fffbe6 repeating-linear-gradient(transparent 0 31px, #d9e3f5 31px 32px);
+    background-position:0 14px; border:1px solid #f0d878; box-shadow:0 2px 0 #f0d878}
+  .recopier::before, .trace-page::before{content:""; position:absolute; left:32px; top:0; bottom:0; width:2px; background:#f4a3a3}
+  .rc-lbl{display:flex; align-items:center; gap:8px; margin:0 0 4px; font:700 12.5px var(--f-mono); letter-spacing:.08em; text-transform:uppercase; color:#b45309}
+  .rc-lbl .ico{width:17px; height:17px}
+  .rc-titre, .ta-titre, .tp-titre{margin:0 0 2px; font:400 23px/32px "Patrick Hand", cursive; color:#1d4ed8; text-decoration:underline; text-decoration-color:#93c5fd; text-underline-offset:4px}
+  .recopier ul, .trace-act ul{margin:0; padding-left:20px; font:400 20px/32px "Patrick Hand", cursive}
+  .recopier li::marker, .trace-act li::marker{color:#b45309}
+  .recopier b, .trace-act b{color:#c2410c; font-weight:400; text-decoration:underline; text-decoration-color:#fdba74}
+  /* correction : à part, discrète */
+  .act details.corr{margin-top:16px; border:1px solid var(--line); border-radius:10px; padding:10px 14px; background:var(--bg-2)}
+  .act details.corr summary{color:var(--muted)}
+  /* trace écrite */
+  .bloc-trace{padding:22px; border-radius:16px; border:1px solid var(--line); background:var(--surface)}
+  .trace-tete{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap}
+  .trace-tete h2{margin:0}
+  .trace-aide{color:var(--muted); font-size:15px; margin:6px 0 14px}
+  .tp-titre{font-size:27px; text-align:center; text-decoration:none; color:#1f2a44; margin-bottom:8px}
+  .trace-act{margin-bottom:8px}
+  .trace-verrou{display:flex; align-items:center; gap:8px; margin:0 0 8px; font:500 13.5px/32px var(--f-mono); color:#8a7f5c}
+  .trace-verrou .ico{width:15px; height:15px}
+  .plus-loin{margin:52px 0 -24px; font:600 12.5px var(--f-mono); letter-spacing:.12em; text-transform:uppercase; color:var(--muted); display:flex; align-items:center; gap:12px}
+  .plus-loin::after{content:""; flex:1; height:1px; background:var(--line-2)}
+  @media print{
+    .recopier, .trace-page{box-shadow:none}
+    body.imprime-trace *{visibility:hidden}
+    body.imprime-trace #trace, body.imprime-trace #trace *{visibility:visible}
+    body.imprime-trace #trace{position:absolute; left:0; top:0; width:100%; border:0; padding:0}
+    body.imprime-trace #trace .bloc-etiq{display:none}
+  }
   .pager{display:flex; justify-content:space-between; gap:12px; margin-top:40px}
   .statut{font-family:var(--f-mono)}
 </style>
@@ -146,6 +210,12 @@
     }));
     return out;
   }
+  const IC_Q = `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>`;
+  const IC_CRAYON = `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>`;
+  const IC_OK = `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`;
+  // illustration cliquable (ouvre l'image en grand)
+  const figure = ill => ill ? `<figure class="illus"><a href="${U.esc(ill.src)}" target="_blank" rel="noopener" title="Agrandir l'image"><img src="${U.esc(ill.src)}" alt="${U.esc(ill.alt || "")}" loading="lazy"></a></figure>` : "";
+  const numAct = (ch, act, i) => ch.parties ? `Activité ${act._partie + 1}.${act._num}` : `Activité ${i + 1}`;
   const nAcquises = (conn, known) => conn.filter(c => known[c.id]).length;
   // regroupe les connaissances par partie du programme (la partie n'est écrite qu'une fois)
   function groupes(conn){
@@ -196,6 +266,8 @@
     const done = store(ACT), known = store(KNOW);
     const conn = connaissancesDe(ch);
     const entr = entrainementDe(ch);
+    const traceActs = visibles(ch).filter(({ act }) => act.retenir?.length);
+    const voirRetenir = key => APERCU || !!done[key];
     const a = avancement(ch);
     const parts = ch.parties ? ch.parties.map((p, pi) => ({ p, pi, n: visibles(ch).filter(v => v.act._partie === pi).length })).filter(x => x.n) : [];
 
@@ -204,20 +276,35 @@
       <header class="page-head">
         <span class="eyebrow">${U.esc(ch.num)} ${statutTag(ch.statut)} ${ch._ouvert ? "" : badgeMasque()}</span>
         <div class="chap-titre${ch.logo ? " avec-logo" : ""}"><h1>${U.esc(ch.titre)}</h1>${ch.logo ? `<img class="chap-logo" src="${U.esc(ch.logo)}" alt="Logo du concours ${U.esc(ch.titre)}">` : ""}</div>
-        <p class="lead">${U.esc(ch.situation)}</p>
-        <div class="prob" style="--k:${k}"><small>Problématique</small>${U.esc(ch.problematique)}</div>
       </header>
+
+      <section class="bloc bloc-situation">
+        <p class="bloc-etiq"><span class="be-num">1</span>${ICONS.flag}Situation de départ</p>
+        <div class="bloc-grid${ch.illustration ? " avec-img" : ""}">
+          <p class="bloc-txt">${U.esc(ch.situation)}</p>
+          ${figure(ch.illustration)}
+        </div>
+      </section>
+
+      <section class="bloc bloc-prob">
+        <p class="bloc-etiq"><span class="be-num">2</span>${IC_Q}Problématique</p>
+        <div class="bloc-grid${ch.illusProbleme ? " avec-img" : ""}">
+          <p class="prob-txt">${U.esc(ch.problematique)}</p>
+          ${figure(ch.illusProbleme)}
+        </div>
+      </section>
 
       <section class="absent no-print">
         <div class="ico-big">${ICONS.book}</div>
         <div><strong>Absent ou en retard ? Fais le chapitre chez toi.</strong>
           <ol><li>Ouvre les logiciels du chapitre.</li><li>Pour chaque activité, télécharge la fiche et suis les étapes.</li>
-          <li>Lis le bilan « Je retiens » <em>après</em> avoir essayé, puis recopie-le.</li><li>Coche l'activité, puis les connaissances que tu maîtrises.</li></ol></div>
+          <li>Clique sur « J'ai fini l'activité », puis recopie l'encadré <b>« À recopier dans ton cahier »</b>.</li><li>À la fin, vérifie ton cahier avec <b>« Ma trace écrite »</b>.</li></ol></div>
         <div class="chap-progress">Mon avancement<div class="progress"><div id="chapProg" style="width:${a.pct}%"></div></div><span id="chapTxt">${a.n}/${a.total} activités</span></div>
       </section>
 
       <nav class="jump chips no-print">
         <a class="chip" href="#activites">Activités</a>
+        ${traceActs.length ? `<a class="chip" href="#trace">Ma trace écrite</a>` : ""}
         ${conn.length ? `<a class="chip" href="#connaissances">Connaissances</a>` : ""}<a class="chip" href="#vocabulaire">Vocabulaire</a>
         ${entr.length ? `<a class="chip" href="#entrainement">S'entraîner</a>` : ""}
       </nav>
@@ -235,6 +322,7 @@
       </section>` : ""}
 
       <section class="section" id="activites" style="scroll-margin-top:90px">
+        <p class="bloc-etiq" style="--k:${k}"><span class="be-num">3</span>${ICONS.wrench}Activités</p>
         <h2>${parts.length ? "Le projet en " + parts.length + " parties" : "Les activités"}</h2>
         ${visibles(ch).length ? "" : `<div class="empty">Les activités de ce chapitre seront bientôt ouvertes.</div>`}
         ${parts.length ? `<div class="ptabs-chap" role="tablist" style="--k:${k}">${parts.map(({ p, pi }) => {
@@ -246,15 +334,26 @@
         <article class="act closed${done[`${ch.id}.${i}`] ? " done" : ""}" id="a${i + 1}" style="--k:${k}"${parts.length ? ` data-p="${act._partie}"` : ""}>
           <div class="act-head">
             <span class="act-num">${ch.parties ? `${act._partie + 1}.${act._num}` : `A${i + 1}`}</span>
-            <div><h3>${U.esc(act.titre)} ${act._ouvert ? "" : badgeMasque()}</h3>${act.objectif ? `<p>${U.esc(act.objectif)}</p>` : ""}</div>
+            <div><h3>${U.esc(act.titre)} ${act._ouvert ? "" : badgeMasque()}</h3>${act.objectif ? `<p><b class="obj">Objectif</b> ${U.esc(act.objectif)}</p>` : ""}</div>
             <label class="act-done no-print"><input type="checkbox" data-act="${ch.id}.${i}"${done[`${ch.id}.${i}`] ? " checked" : ""}> faite</label>
             <button class="act-toggle no-print" type="button" aria-expanded="false" aria-label="Ouvrir ou fermer l'activité">${ICONS.arrow}</button>
           </div>
           <div class="act-body">
-            ${(act.docs?.length || act.outils?.length) ? `<div class="btns">${(act.docs || []).map(d => btn(d, "btn small")).join("")}${(act.outils || []).map(o => btn(o)).join("")}</div>` : ""}
-            ${act.chezMoi?.length ? `<p class="label">Faire l'activité étape par étape</p><ol class="steps">${act.chezMoi.map(s => `<li><span>${s}</span></li>`).join("")}</ol>` : ""}
-            ${act.retenir?.length ? `<details><summary>Je retiens — à lire après avoir fait l'activité</summary>
-              <div class="retenir" style="--k:${k}"><ul>${act.retenir.map(r => `<li>${r}</li>`).join("")}</ul></div></details>` : ""}
+            <div class="act-zones${act.illustration ? " avec-img" : ""}">
+              <div>
+                ${(act.docs?.length || act.outils?.length) ? `<div class="zone"><p class="zone-lbl">${ICONS.doc}Documents et outils</p><div class="btns">${(act.docs || []).map(d => btn(d, "btn small")).join("")}${(act.outils || []).map(o => btn(o)).join("")}</div></div>` : ""}
+                ${act.chezMoi?.length ? `<div class="zone"><p class="zone-lbl">${ICONS.play}Étapes</p><ol class="steps">${act.chezMoi.map(s => `<li><span>${s}</span></li>`).join("")}</ol></div>` : ""}
+              </div>
+              ${figure(act.illustration)}
+            </div>
+            ${act.retenir?.length ? `<div class="zone zone-retenir">
+              <button class="btn fini no-print" type="button" data-fini="${ch.id}.${i}"${voirRetenir(`${ch.id}.${i}`) ? " hidden" : ""}>${IC_OK} J'ai fini l'activité : voir ce que je dois recopier</button>
+              <div class="recopier" data-recopier="${ch.id}.${i}"${voirRetenir(`${ch.id}.${i}`) ? "" : " hidden"}>
+                <p class="rc-lbl">${IC_CRAYON} À recopier dans ton cahier</p>
+                <p class="rc-titre">${U.esc(numAct(ch, act, i))} — ${U.esc(act.titre)}</p>
+                <ul>${act.retenir.map(r => `<li>${r}</li>`).join("")}</ul>
+              </div>
+            </div>` : ""}
             ${(() => {
               const cleA = Verrou.cleActivite(ch.id, act.titre);
               if ((window.CORRECTIONS || {})[cleA]) return `<details class="corr"><summary>🔒 Correction — protégée par un code</summary>
@@ -268,6 +367,22 @@
           </div>
         </article>`).join("")}
       </section>
+
+      ${traceActs.length ? `<section class="section bloc-trace" id="trace" style="scroll-margin-top:90px; --k:${k}">
+        <p class="bloc-etiq" style="--k:#e0a800"><span class="be-num">4</span>${IC_CRAYON}Bilan</p>
+        <div class="trace-tete"><h2>Ma trace écrite</h2>
+          <button class="btn small ghost no-print" type="button" id="imprTrace">${ICONS.doc} Imprimer / PDF</button></div>
+        <p class="trace-aide no-print">Tout ce que tu dois avoir recopié dans ton cahier pour ce chapitre. Un bilan apparaît quand tu as fini l'activité.</p>
+        <div class="trace-page">
+          <p class="tp-titre">${U.esc(ch.num)} — ${U.esc(ch.titre)}</p>
+          ${traceActs.map(({ act, i }) => `<div class="trace-act" data-trace="${ch.id}.${i}"${voirRetenir(`${ch.id}.${i}`) ? "" : " hidden"}>
+            <p class="ta-titre">${U.esc(numAct(ch, act, i))} — ${U.esc(act.titre)}</p>
+            <ul>${act.retenir.map(r => `<li>${r}</li>`).join("")}</ul></div>
+          <p class="trace-verrou no-print" data-verrou="${ch.id}.${i}"${voirRetenir(`${ch.id}.${i}`) ? " hidden" : ""}>${ICONS.lock} ${U.esc(numAct(ch, act, i))} : termine l'activité pour voir son bilan.</p>`).join("")}
+        </div>
+      </section>` : ""}
+
+      <p class="plus-loin" style="--k:${k}">Pour aller plus loin</p>
 
       ${conn.length ? `<details class="section kfold" id="connaissances" style="scroll-margin-top:90px; --k:${k}">
         <summary><span class="kf-titre">Les connaissances du programme</span><span class="kf-compte" id="kCompte">${nAcquises(conn, known)}/${conn.length} acquises</span></summary>
@@ -295,13 +410,20 @@
         ${idx < C.length - 1 ? `<a class="btn ghost" href="chapitre.html?c=${C[idx + 1].id}">${U.esc(C[idx + 1].num)} : ${U.esc(C[idx + 1].titre)} →</a>` : ""}
       </nav>`;
 
+    // activité faite : mémorise, met à jour l'avancement et affiche (ou masque) ce qu'il faut recopier
+    function marquer(key, val){
+      const d = store(ACT); d[key] = val; save(ACT, d);
+      const cb = U.$(`[data-act="${key}"]`); if (cb) cb.checked = val;
+      cb?.closest(".act").classList.toggle("done", val);
+      const a = avancement(ch); U.$("#chapProg").style.width = a.pct + "%"; U.$("#chapTxt").textContent = `${a.n}/${a.total} activités`;
+      const voir = APERCU || val;
+      U.$$(`[data-recopier="${key}"], [data-trace="${key}"]`).forEach(el => el.hidden = !voir);
+      U.$$(`[data-verrou="${key}"], [data-fini="${key}"]`).forEach(el => el.hidden = voir);
+    }
+
     U.$("#app").addEventListener("change", e => {
       const t = e.target;
-      if (t.dataset.act){
-        const d = store(ACT); d[t.dataset.act] = t.checked; save(ACT, d);
-        t.closest(".act").classList.toggle("done", t.checked);
-        const a = avancement(ch); U.$("#chapProg").style.width = a.pct + "%"; U.$("#chapTxt").textContent = `${a.n}/${a.total} activités`;
-      }
+      if (t.dataset.act) marquer(t.dataset.act, t.checked);
       if (t.dataset.k){
         const d = store(KNOW); d[t.dataset.k] = t.checked; save(KNOW, d);
         const kc = U.$("#kCompte"); if (kc) kc.textContent = `${nAcquises(conn, d)}/${conn.length} acquises`;
@@ -335,6 +457,9 @@
       });
     }
     U.$("#app").addEventListener("click", e => {
+      const fini = e.target.closest("[data-fini]");
+      if (fini){ const key = fini.dataset.fini; marquer(key, true); compterParties(); U.$(`[data-recopier="${key}"]`)?.scrollIntoView({ behavior:"smooth", block:"nearest" }); return; }
+      if (e.target.closest("#imprTrace")){ document.body.classList.add("imprime-trace"); window.print(); return; }
       if (e.target.closest('a[href="#connaissances"]')) U.$("#connaissances")?.setAttribute("open", "");
       const tab = e.target.closest(".ptabs-chap [data-partie]");
       if (tab){ montrerPartie(tab.dataset.partie, true); return; }
@@ -393,6 +518,7 @@
   else if (TOUS.some(x => x.id === id)) U.$("#app").innerHTML = `<header class="page-head"><span class="eyebrow">Chapitres</span><h1>Ce chapitre n'est pas encore ouvert</h1>
     <p class="lead">Ton professeur l'ouvrira quand vous commencerez à le travailler en classe.</p></header><a class="btn" href="chapitre.html">Voir les chapitres ouverts</a>`;
   else renderListe();
+  window.addEventListener("afterprint", () => document.body.classList.remove("imprime-trace"));
   if (location.hash === "#connaissances") U.$("#connaissances")?.setAttribute("open", "");
   if (ch && location.hash && !/^#(a|partie)\d+$/.test(location.hash)) setTimeout(() => document.getElementById(location.hash.slice(1))?.scrollIntoView(), 50);
 </script>

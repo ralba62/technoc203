@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 420" font-family="Inter, Arial, sans-serif">
+  <rect width="840" height="420" rx="22" fill="#f6f9fe"/>
+  <!-- liens -->
+  <g stroke-width="7" stroke-linecap="round" fill="none">
+    <path d="M150 210 L300 110 L540 110 L690 210" stroke="#16a34a"/>
+    <path d="M150 210 L420 210 L690 210" stroke="#ef4444" stroke-dasharray="2 14"/>
+    <path d="M150 210 L300 310 L540 310 L690 210" stroke="#cbd5e1"/>
+  </g>
+  <!-- débits -->
+  <g font-size="13" font-weight="700" font-family="JetBrains Mono, monospace">
+    <rect x="364" y="78" width="112" height="28" rx="14" fill="#dcfce7"/><text x="420" y="97" text-anchor="middle" fill="#15803d">1 Gbit/s</text>
+    <rect x="356" y="178" width="128" height="26" rx="13" fill="#fee2e2"/><text x="420" y="196" text-anchor="middle" fill="#b91c1c">10 Mbit/s</text>
+    <rect x="364" y="318" width="112" height="28" rx="14" fill="#f1f5f9"/><text x="420" y="337" text-anchor="middle" fill="#475569">100 Mbit/s</text>
+  </g>
+  <!-- routeurs -->
+  <g font-weight="700" font-size="14" text-anchor="middle">
+    <g><circle cx="300" cy="110" r="28" fill="#334155"/><text x="300" y="115" fill="#fff">R2</text></g>
+    <g><circle cx="540" cy="110" r="28" fill="#334155"/><text x="540" y="115" fill="#fff">R3</text></g>
+    <g><circle cx="420" cy="230" r="0"/></g>
+    <g><circle cx="300" cy="310" r="28" fill="#94a3b8"/><text x="300" y="315" fill="#fff">R4</text></g>
+    <g><circle cx="540" cy="310" r="28" fill="#94a3b8"/><text x="540" y="315" fill="#fff">R5</text></g>
+  </g>
+  <!-- R1 en panne -->
+  <g transform="translate(420 236)">
+    <circle r="26" fill="#fff" stroke="#ef4444" stroke-width="3"/><text y="5" text-anchor="middle" font-size="14" font-weight="700" fill="#ef4444">R1</text>
+    <text y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#ef4444">en panne ?</text>
+  </g>
+  <!-- départ / arrivée -->
+  <g>
+    <rect x="58" y="176" width="92" height="68" rx="14" fill="#2563eb"/>
+    <text x="104" y="206" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Léa</text>
+    <text x="104" y="226" text-anchor="middle" font-size="11" fill="#dbeafe">départ</text>
+    <rect x="690" y="176" width="100" height="68" rx="14" fill="#0f172a"/>
+    <text x="740" y="206" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Serveur</text>
+    <text x="740" y="226" text-anchor="middle" font-size="11" fill="#cbd5e1">arrivée</text>
+  </g>
+  <!-- légende -->
+  <g font-size="13" fill="#334155">
+    <rect x="58" y="368" width="724" height="36" rx="12" fill="#fff" stroke="#e2e8f0"/>
+    <line x1="76" y1="386" x2="106" y2="386" stroke="#16a34a" stroke-width="6" stroke-linecap="round"/><text x="114" y="391">chemin retenu : plus long mais meilleur débit</text>
+    <line x1="460" y1="386" x2="490" y2="386" stroke="#ef4444" stroke-width="6" stroke-dasharray="2 10" stroke-linecap="round"/><text x="498" y="391">le plus court n'est pas le plus rapide</text>
+  </g>
+  <text x="420" y="40" text-anchor="middle" font-size="16" font-weight="700" fill="#1e3a8a">Quel chemin pour les données ?</text>
+</svg>

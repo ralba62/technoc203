@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 420" font-family="Inter, Arial, sans-serif">
+  <defs>
+    <marker id="fl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker>
+  </defs>
+  <rect width="840" height="420" rx="22" fill="#f6f9fe"/>
+  <!-- réseau local -->
+  <rect x="24" y="40" width="300" height="300" rx="18" fill="#e8f1ff" stroke="#93b4ef" stroke-dasharray="7 6"/>
+  <text x="44" y="70" font-size="15" font-weight="700" fill="#1e3a8a">RÉSEAU LOCAL DU COLLÈGE</text>
+  <!-- PC -->
+  <rect x="58" y="120" width="96" height="66" rx="8" fill="#1e293b"/><rect x="66" y="128" width="80" height="50" rx="4" fill="#60a5fa"/>
+  <rect x="96" y="186" width="20" height="14" fill="#334155"/><rect x="78" y="200" width="56" height="7" rx="3" fill="#334155"/>
+  <text x="106" y="232" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">PC de Léa</text>
+  <rect x="44" y="244" width="124" height="44" rx="10" fill="#fff" stroke="#16a34a" stroke-width="2"/>
+  <text x="106" y="262" text-anchor="middle" font-size="11" font-weight="700" fill="#16a34a">IP PRIVÉE</text>
+  <text x="106" y="280" text-anchor="middle" font-size="14" font-family="JetBrains Mono, monospace" fill="#0f172a">192.168.1.25</text>
+  <!-- routeur -->
+  <rect x="214" y="150" width="90" height="40" rx="10" fill="#334155"/>
+  <circle cx="234" cy="170" r="5" fill="#4ade80"/><circle cx="252" cy="170" r="5" fill="#4ade80"/><circle cx="270" cy="170" r="5" fill="#facc15"/>
+  <line x1="228" y1="150" x2="220" y2="124" stroke="#334155" stroke-width="4" stroke-linecap="round"/><line x1="290" y1="150" x2="298" y2="124" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+  <text x="259" y="216" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">Routeur</text>
+  <line x1="156" y1="160" x2="208" y2="168" stroke="#2563eb" stroke-width="3" marker-end="url(#fl)"/>
+  <!-- table de routage -->
+  <rect x="190" y="232" width="124" height="92" rx="8" fill="#fff" stroke="#94a3b8"/>
+  <text x="252" y="250" text-anchor="middle" font-size="11" font-weight="700" fill="#7c3aed">TABLE DE ROUTAGE</text>
+  <line x1="198" y1="258" x2="306" y2="258" stroke="#e2e8f0"/>
+  <text x="200" y="276" font-size="11" font-family="JetBrains Mono, monospace" fill="#334155">203.0.113.x → R2</text>
+  <text x="200" y="294" font-size="11" font-family="JetBrains Mono, monospace" fill="#334155">192.168.1.x → local</text>
+  <text x="200" y="312" font-size="11" font-family="JetBrains Mono, monospace" fill="#334155">autre → box</text>
+  <!-- Internet -->
+  <path d="M420 230c-34 0-46-46-14-58c-6-40 46-58 70-30c18-36 84-30 92 10c40-6 58 40 32 62c20 26-6 58-34 50c-18 26-74 28-92 4c-26 16-62 0-54-38z" fill="#fff" stroke="#93b4ef" stroke-width="2"/>
+  <text x="500" y="205" text-anchor="middle" font-size="17" font-weight="700" fill="#1e3a8a">INTERNET</text>
+  <text x="500" y="228" text-anchor="middle" font-size="12" fill="#475569">de routeur en routeur</text>
+  <line x1="306" y1="170" x2="412" y2="200" stroke="#2563eb" stroke-width="3" marker-end="url(#fl)"/>
+  <!-- débit -->
+  <g transform="translate(372 300)">
+    <rect x="0" y="0" width="248" height="74" rx="14" fill="#fff" stroke="#f59e0b" stroke-width="2"/>
+    <text x="16" y="24" font-size="11" font-weight="700" fill="#b45309">DÉBIT = données par seconde</text>
+    <rect x="16" y="36" width="216" height="12" rx="6" fill="#fde68a"/><rect x="16" y="36" width="150" height="12" rx="6" fill="#f59e0b"/>
+    <text x="16" y="66" font-size="12" font-family="JetBrains Mono, monospace" fill="#334155">bit/s · Mbit/s · Gbit/s</text>
+  </g>
+  <!-- serveur -->
+  <line x1="630" y1="200" x2="676" y2="190" stroke="#2563eb" stroke-width="3" marker-end="url(#fl)"/>
+  <rect x="690" y="110" width="80" height="130" rx="10" fill="#1e293b"/>
+  <rect x="702" y="126" width="56" height="16" rx="4" fill="#475569"/><rect x="702" y="152" width="56" height="16" rx="4" fill="#475569"/><rect x="702" y="178" width="56" height="16" rx="4" fill="#475569"/>
+  <circle cx="748" cy="134" r="3" fill="#4ade80"/><circle cx="748" cy="160" r="3" fill="#4ade80"/><circle cx="748" cy="186" r="3" fill="#4ade80"/>
+  <text x="730" y="266" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">Serveur Pronote</text>
+  <rect x="666" y="280" width="128" height="44" rx="10" fill="#fff" stroke="#2563eb" stroke-width="2"/>
+  <text x="730" y="298" text-anchor="middle" font-size="11" font-weight="700" fill="#2563eb">IP PUBLIQUE</text>
+  <text x="730" y="316" text-anchor="middle" font-size="14" font-family="JetBrains Mono, monospace" fill="#0f172a">203.0.113.10</text>
+  <text x="420" y="396" text-anchor="middle" font-size="13" fill="#475569">Adresse IP = l'adresse de l'appareil · Table de routage = le GPS du routeur · Débit = la vitesse</text>
+</svg>

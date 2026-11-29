@@ -13,6 +13,9 @@
        retenir   : le bilan (affiché après l'activité)
        corrections: [{ label, url }] facultatif — affichées en fin d'activité, repliées
    mots       : mots du glossaire du chapitre
+   illustration  : image de la situation de départ { src, alt } (facultatif)
+   illusProbleme : image de la problématique { src, alt } (facultatif)
+   (chaque activité peut aussi avoir une illustration { src, alt })
    entrainement : questions de sujets officiels du DNB (dnb.js) liées au chapitre
                   [{ sujet:"tapis-de-course", questions:[{ n:4, label:"…" }] }]
    ========================================================== */
@@ -25,7 +28,10 @@ CHAPITRES.push({
   statut: "termine",
   programme: "Chapitre 1",
   situation: "Un collège vient de recevoir une nouvelle salle informatique et tous les ordinateurs sont bien reliés au réseau. Pourtant, certains élèves arrivent à ouvrir Pronote, leur espace de travail ou le serveur vidéo, alors que d'autres obtiennent un message d'erreur. Parfois, Internet fonctionne mais les pages mettent beaucoup de temps à s'afficher. Le chef d'établissement demande au professeur de Technologie et à ses élèves de comprendre pourquoi.",
+  illustration: { src:"assets/img/cahier/ch1-situation-college.jpg", alt:"Le réseau du collège : salle informatique, CDI, administration et salle de classe reliés à Internet. Certaines données passent, d'autres sont bloquées." },
   problematique: "Comment une information circule-t-elle dans un réseau, et comment se déterminent le chemin et la vitesse de son trajet ?",
+
+  illusProbleme: { src:"assets/img/cahier/ch1-situation-lea.jpg", alt:"Le PC de Léa envoie des paquets vers le serveur Pronote : plusieurs chemins sont possibles à travers Internet, l'un est bloqué." },
 
   logiciels: [
     { nom:"Filius", logo:"https://lernsoftware-filius.de/.cm4all/sysdb/favicon/icon-180x180_dc632e2.png", icone:"network", url:"https://lernsoftware-filius.de/Herunterladen",
@@ -40,6 +46,7 @@ CHAPITRES.push({
     {
       titre: "Adresse IP, débit et table de routage",
       objectif: "Identifier les éléments qui permettent à une information de circuler dans un réseau.",
+      illustration: { src:"assets/img/ch1/activite1-ip-debit-routage.svg", alt:"Le PC de Léa (adresse IP privée 192.168.1.25) passe par le routeur et sa table de routage, puis par Internet, jusqu'au serveur Pronote (adresse IP publique 203.0.113.10). Le débit mesure la quantité de données par seconde." },
       docs: [{ label:"Fiche de l'activité 1", url:"docs/ch1/activite1-chemins-info.pdf" }],
       outils: [
         { label:"Aide : réseau, routage, débit", url:"applis/aide-reseau-routage-debit.html" },
@@ -51,7 +58,7 @@ CHAPITRES.push({
         "Regarde les <b>vidéos ressources</b> dans l'application <b>ELEA</b> de l'ENT.",
         "Réponds aux questions 1.a à 1.d : adresse IP, table de routage, unités de débit.",
         "Réponds aux questions 2.a à 2.c en t'aidant de l'<b>aide réseau</b> et des deux fiches de connaissances.",
-        "Lis le bilan « Je retiens » ci-dessous et recopie-le dans ton cahier.",
+        "Clique sur <b>« J'ai fini l'activité »</b> et recopie l'encadré <b>« À recopier dans ton cahier »</b>.",
       ],
       retenir: [
         "Une <b>adresse IP</b> identifie un appareil sur un réseau, comme une adresse postale. <b>Privée</b> dans un réseau local (192.168.1.25), <b>publique</b> sur Internet (203.0.113.10).",
@@ -62,6 +69,7 @@ CHAPITRES.push({
     {
       titre: "Configurer un réseau avec Filius",
       objectif: "Créer, configurer et tester un réseau pour observer comment une information y circule.",
+      illustration: { src:"assets/img/cahier/ch1-reseau-filius.png", alt:"Le réseau de la salle de technologie à reproduire dans Filius." },
       docs: [
         { label:"Fiche de l'activité 2", url:"docs/ch1/activite2-filius.pdf" },
       ],
@@ -82,6 +90,7 @@ CHAPITRES.push({
     {
       titre: "Lire et comprendre le choix d'un chemin",
       objectif: "Analyser comment le routage choisit un chemin et lire une table de routage.",
+      illustration: { src:"assets/img/ch1/activite3-choix-chemin.svg", alt:"Trois chemins entre Léa et le serveur : le plus court a un faible débit et son routeur R1 peut tomber en panne, le chemin retenu est plus long mais a un meilleur débit." },
       docs: [{ label:"Fiche de l'activité 3", url:"docs/ch1/activite3-routage.pdf" }],
       outils: [
         { label:"Réseau virtuel (complet)", url:"applis/reseau-virtuel-routage-complet.html" },
