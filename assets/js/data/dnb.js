@@ -51,7 +51,7 @@ window.SUJETS_DNB = [
       { titre: "Document 5 — Programme des modes « débutant » et « endurance »", html: `
         <p>Le sportif peut choisir sur la console différents modes de fonctionnement. Mode « débutant » : le moteur tourne à la vitesse 2 pendant 3 minutes, puis à la vitesse 3 pendant 10 minutes. Mode « endurance » : le moteur tourne à la vitesse 5 pendant 4 minutes, puis à la vitesse 7 pendant 20 minutes.</p>
         <figure class="fig" style="max-width:520px"><div class="markers">
-          <img src="assets/img/dnb/doc5-programme.png" alt="Programme par blocs avec six cases vides repérées de A à F">
+          <img src="assets/img/dnb/doc5-programme.jpg" alt="Programme par blocs avec six cases vides repérées de A à F">
           <span class="mk" style="left:70.8%; top:19.8%">A</span><span class="mk" style="left:92.5%; top:26.4%">B</span><span class="mk" style="left:92.5%; top:38.2%">C</span>
           <span class="mk" style="left:39.7%; top:44%">D</span><span class="mk" style="left:92.4%; top:54.9%">E</span><span class="mk" style="left:92.4%; top:66.7%">F</span>
         </div></figure>` },
@@ -180,7 +180,7 @@ window.SUJETS_DNB = [
 
       { type:"saisie", pts:8, docs:[3], enonce:"Question 4 — À l'aide du document 4, complète les cases A à G du programme de gestion du voyant d'alimentation.",
         html:`<figure class="fig" style="max-width:560px"><div class="markers">
-          <img src="assets/img/dnb/echo-q4-programme.png" alt="Programme par blocs à compléter, cases A à G : A devant « indéfiniment », B condition « = Vrai », C après « Batterie chargée = », D couleur de la LED, E action sur la LED, F bloc vide entre les deux parties, G après « Batterie déchargée = ».">
+          <img src="assets/img/dnb/echo-q4-programme.jpg" alt="Programme par blocs à compléter, cases A à G : A devant « indéfiniment », B condition « = Vrai », C après « Batterie chargée = », D couleur de la LED, E action sur la LED, F bloc vide entre les deux parties, G après « Batterie déchargée = ».">
           <span class="mk" style="left:11.3%; top:5.3%">A</span><span class="mk" style="left:33.3%; top:12.1%">B</span><span class="mk" style="left:62.9%; top:19.4%">C</span>
           <span class="mk" style="left:90.3%; top:35.6%">D</span><span class="mk" style="left:22.5%; top:46.8%">E</span><span class="mk" style="left:16.3%; top:61%">F</span><span class="mk" style="left:67.6%; top:67.3%">G</span>
         </div></figure>`,
