@@ -23,6 +23,8 @@ CHAPITRES.push({
       note:"Le logiciel conseillé par le règlement du concours (Windows, Mac)." },
     { nom:"Du règlement au cahier des charges", icone:"doc", url:"https://ralba62.github.io/blaise-robotics-cdc/",
       note:"L'appli de l'activité 2.1 : trier le règlement, faire la carte mentale et le diagramme des exigences, puis imprimer le cahier des charges." },
+    { nom:"Notre équipe", icone:"robot", url:"https://ralba62.github.io/blaise-robotics-equipe/",
+      note:"L'appli de l'activité 2.2 : présenter les membres, choisir le nom, la devise et le chef d'équipe, répartir les rôles, créer le logo, puis faire le bilan." },
   ],
 
   parties: [
@@ -177,10 +179,14 @@ CHAPITRES.push({
           titre: "Constituer et organiser l'équipe",
           objectif: "Former l'équipe, choisir un nom et un logo, répartir les rôles.",
           illustration: { src:"assets/img/br/activite-equipe.svg", alt:"Une équipe de 5 élèves maximum, mixte, avec des rôles : responsable, programmation, SUMO et CAO, diaporama, oral." },
-          outils: [{ label:"Règlement : constitution des équipes", url:"concours.html#reglement" }],
+          outils: [
+            { label:"Lancer l'appli « Notre équipe »", url:"https://ralba62.github.io/blaise-robotics-equipe/" },
+            { label:"Règlement : constitution des équipes", url:"concours.html#reglement" },
+          ],
           chezMoi: [
             "Rappel : 5 élèves maximum, équipe <b>mixte</b>, un nom et un logo en lien avec le concours.",
-            "Désignez un <b>responsable d'équipe</b> et répartissez les rôles (programmation, conception SUMO, CAO, diaporama, oral…).",
+            "Ouvrez l'appli <b>« Notre équipe »</b> sur un seul ordinateur pour toute l'équipe et suivez les étapes : les <b>membres</b>, le <b>nom et la devise</b>, le <b>chef d'équipe</b>, les <b>rôles</b> (avec un quiz pour chacun), le <b>logo</b>, puis le <b>bilan</b>.",
+            "Le travail est enregistré sur l'ordinateur utilisé : pour le reprendre ailleurs, exportez-le puis rouvrez-le avec <b>📂 Ouvrir</b>.",
             "Si tu étais absent : demande à ton équipe quel rôle t'a été confié et note-le.",
           ],
           retenir: [

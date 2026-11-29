@@ -464,7 +464,8 @@ window.CAHIER = {
           titre: "Constituer et organiser l'équipe",
           blocs: [
             { t:"p", html:"Rappel : <b>5 élèves maximum</b>, équipe <b>mixte</b>, un nom et un logo en lien avec le concours." },
-            { t:"q", id:"br22-1", num:"1", html:"", rep:{ type:"champs", items:["Nom de l'équipe", "Responsable d'équipe"] } },
+            { t:"consigne", icone:"appli", html:"En équipe, utilisez l'appli <b>« Notre équipe »</b> (lien sur la page du projet) : membres, nom et devise, chef d'équipe, rôles, logo et bilan. Reportez ensuite vos choix ici." },
+            { t:"q", id:"br22-1", num:"1", html:"", rep:{ type:"champs", items:["Nom de l'équipe", "Responsable d'équipe", "Devise de l'équipe"] } },
             { t:"q", id:"br22-2", num:"2", html:"Répartissez les rôles (programmation, conception SUMO, CAO, diaporama, oral…).",
               rep:{ type:"tableau", entetes:["Membre de l'équipe", "Rôle"], lignes:[[null, null], [null, null], [null, null], [null, null], [null, null]] } },
             { t:"q", id:"br22-3", num:"3", html:"Décris votre idée de logo.", rep:{ type:"lignes", n:2 } },
