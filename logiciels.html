@@ -6,9 +6,18 @@
 <title>Logiciels — TechnoC203</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Audiowide&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="assets/css/style.css?v=20261129083703">
-<script src="assets/js/site.js?v=20261129083703"></script>
-<script src="assets/js/data/logiciels.js?v=20261129083703"></script>
+<link rel="stylesheet" href="assets/css/style.css?v=20261129084144">
+<script src="assets/js/site.js?v=20261129084144"></script>
+<script src="assets/js/data/logiciels.js?v=20261129084144"></script>
+<style>
+  .mon-pc{display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin:0 0 14px; padding:14px 18px; border-radius:14px; border:1px solid color-mix(in srgb, var(--accent) 45%, transparent); background:color-mix(in srgb, var(--accent) 10%, var(--surface))}
+  .mon-pc > div{flex:1 1 260px; font-size:15.5px}
+  .mp-ico{display:grid; place-items:center; width:40px; height:40px; border-radius:11px; color:var(--accent); background:color-mix(in srgb, var(--accent) 16%, transparent)}
+  .mp-ico .ico{width:22px; height:22px}
+  .install{margin:2px 0 12px; border:1px dashed var(--line-2); border-radius:10px; padding:8px 12px; background:var(--bg-2)}
+  .install summary{cursor:pointer; font:600 13px var(--f-mono); color:var(--accent)}
+  .install ol{margin:8px 0 2px; padding-left:20px; font-size:14.5px; display:grid; gap:5px}
+</style>
 </head>
 <body>
 <main>
@@ -24,6 +33,7 @@
     <div class="chips" id="plats" aria-label="Filtrer par système"></div>
   </div>
   <div class="chips" id="cats" style="margin:-8px 0 18px" aria-label="Filtrer par catégorie"></div>
+  <div class="mon-pc" id="monPc" hidden></div>
   <p class="count" id="count"></p>
   <div id="list"></div>
 </main>
@@ -31,6 +41,31 @@
 <script>
   const L = window.LOGICIELS, C = window.CATS_LOGICIELS, P = window.PLATEFORMES;
   const state = { q:"", cat:"", plat:"" };
+
+  // ---- quel ordinateur ? (Windows, Mac, Linux, Chromebook ou tablette/téléphone)
+  function systeme(){
+    const ua = navigator.userAgent, pf = (navigator.userAgentData?.platform || navigator.platform || "");
+    if (/CrOS/.test(ua)) return { cle:"web", nom:"un Chromebook", seulEnLigne:true };
+    if (/Android|iPhone|iPad|iPod/.test(ua) || (/Mac/.test(pf) && navigator.maxTouchPoints > 1)) return { cle:"web", nom:"une tablette ou un téléphone", seulEnLigne:true };
+    if (/Win/.test(pf) || /Windows/.test(ua)) return { cle:"win", nom:"Windows" };
+    if (/Mac/.test(pf) || /Mac OS X/.test(ua)) return { cle:"mac", nom:"un Mac" };
+    if (/Linux/.test(pf) || /Linux/.test(ua)) return { cle:"linux", nom:"Linux" };
+    return null;
+  }
+  const SYS = systeme();
+  if (SYS) state.plat = SYS.cle;
+  function bandeauPc(){
+    const el = U.$("#monPc");
+    if (!SYS){ el.hidden = true; return; }
+    el.hidden = false;
+    const actif = state.plat === SYS.cle;
+    el.innerHTML = `<span class="mp-ico">${U.icon("chip")}</span>
+      <div><b>Tu sembles utiliser ${U.esc(SYS.nom)}.</b>
+      ${SYS.seulEnLigne ? "La plupart de ces logiciels ne s'installent pas dessus : voici les outils <b>en ligne</b>, qui marchent dans le navigateur." : actif ? "On t'affiche les logiciels qui fonctionnent dessus." : "Tu regardes une autre sélection."}</div>
+      ${actif ? `<button class="btn small ghost" type="button" id="voirTout">Voir tous les logiciels</button>` : `<button class="btn small ghost" type="button" id="voirMoi">Revenir à mon ordinateur</button>`}`;
+    U.$("#voirTout")?.addEventListener("click", () => { state.plat = ""; chips(U.$("#plats"), Object.entries(P), "plat", "Tous les systèmes"); render(); });
+    U.$("#voirMoi")?.addEventListener("click", () => { state.plat = SYS.cle; chips(U.$("#plats"), Object.entries(P), "plat", "Tous les systèmes"); render(); });
+  }
 
   function chips(el, entries, key, all){
     el.innerHTML = [["", all], ...entries].map(([v, l]) => `<button class="chip" data-v="${v}" aria-pressed="${state[key] === v}">${l}</button>`).join("");
@@ -43,6 +78,7 @@
   const card = l => `<article class="card hoverable">
     <div class="card-title">${U.logo(l.logo, C[l.cat]?.icone)}<h3>${U.highlight(l.nom, state.q)}</h3></div>
     <p>${U.highlight(l.desc, state.q)}</p>
+    ${l.install?.length ? `<details class="install"><summary>${l.plateformes.length === 1 && l.plateformes[0] === "web" ? "Comment l'utiliser ?" : "Comment l'installer ?"}</summary><ol>${l.install.map(e => `<li>${e}</li>`).join("")}</ol></details>` : ""}
     <div class="card-foot">
       ${l.plateformes.map(p => `<span class="tag">${P[p]}</span>`).join("")}
       ${l.libre ? `<span class="tag t5">libre</span>` : `<span class="tag t3">gratuit</span>`}
@@ -50,6 +86,7 @@
     </div></article>`;
 
   function render(){
+    bandeauPc();
     const nq = U.norm(state.q);
     const items = L.filter(l => (!state.cat || l.cat === state.cat)
       && (!state.plat || l.plateformes.includes(state.plat) || (state.plat !== "web" && l.plateformes.includes("web")))
