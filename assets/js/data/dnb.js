@@ -9,6 +9,7 @@
      saisie   : champs[{ repere:"A", label, options:[…] ou accept:[expressions], differentDe:"B", reponse }]
      multi    : choix[], bonnes:[index] (cases à cocher)
    html : (facultatif) image ou schéma affiché sous l'énoncé (repères : <span class="mk">A</span>)
+   image: (facultatif) image du système étudié, affichée sur la carte
    pdf  : (facultatif) sujet papier à télécharger, ex. "docs/dnb/mon-sujet.pdf"
    docs : documents utilisés par la question (index à partir de 0), pour le lien
           direct vers une question : dnb.html#tapis-de-course/q4
@@ -18,6 +19,7 @@
 window.SUJETS_DNB = [
   {
     id: "tapis-de-course",
+    image: "assets/img/dnb/doc1-tapis.png",   // image du système, affichée sur la carte du sujet
     titre: "Le tapis de course",
     source: "DNB 2022 · Sciences · partie Technologie",
     pdf: "docs/dnb/dnb-2022-tapis-de-course-technologie.pdf",   // sujet papier à télécharger
@@ -112,6 +114,7 @@ window.SUJETS_DNB = [
 
   {
     id: "echographe",
+    image: "assets/img/dnb/echo-appareil.png",
     titre: "L'échographe portable",
     source: "DNB 2018 · Sciences · partie Technologie",
     pdf: "docs/dnb/dnb-2018-echographe-technologie.pdf",
