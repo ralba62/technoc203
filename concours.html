@@ -6,9 +6,88 @@
 <title>Blaise Robotics — TechnoC203</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Audiowide&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="assets/css/style.css?v=20261129082727">
-<script src="assets/js/site.js?v=20261129082727"></script>
-<script src="assets/js/data/concours.js?v=20261129082727"></script>
+<link rel="stylesheet" href="assets/css/style.css?v=20261129083320">
+<script src="assets/js/site.js?v=20261129083320"></script>
+<script src="assets/js/data/concours.js?v=20261129083320"></script>
+<style>
+  /* ---------- bandeau : piste animée ---------- */
+  .contest-hero{padding-bottom:128px}
+  .piste{position:absolute; left:0; right:0; bottom:4px; width:100%; height:auto; pointer-events:none}
+  .p-ligne{stroke:color-mix(in srgb, var(--ink) 85%, transparent); stroke-width:9; stroke-linecap:round}
+  .p-pointille{stroke:color-mix(in srgb, var(--accent) 70%, transparent); stroke-width:2; stroke-dasharray:2 14}
+  .p-obstacle{fill:#F59E0B; stroke:#B45309; stroke-width:2}
+  .p-arrivee line{stroke:var(--muted); stroke-width:3}
+  .p-arrivee rect{fill:#fff}
+  .p-arrivee .damier{fill:#0B1220}
+  .r-corps{fill:#3B82F6} .r-yeux{fill:#CBD5E1} .r-roue{fill:#0B1220; stroke:#64748B; stroke-width:2}
+
+  /* ---------- cartes des épreuves ---------- */
+  .epreuves{display:grid; gap:18px; grid-template-columns:repeat(auto-fill, minmax(min(100%, 440px), 1fr))}
+  .ep{position:relative; display:flex; flex-direction:column; border-radius:20px; padding:0 0 18px; overflow:hidden; background:var(--surface); border:2px solid color-mix(in srgb, var(--c) 55%, transparent)}
+  .ep-tete{display:flex; gap:14px; align-items:flex-start; padding:18px 20px 14px; background:linear-gradient(135deg, color-mix(in srgb, var(--c) 30%, transparent), transparent 75%)}
+  .ep-num{flex:none; display:grid; place-items:center; width:52px; height:52px; border-radius:14px; background:var(--c); color:#fff; font:700 20px var(--f-mono)}
+  .ep-tete h3{margin:0 0 4px; font-size:21px}
+  .ep-tete p{margin:0; color:var(--muted); font-size:15px}
+  .ep-img{margin:4px 20px 12px; border-radius:14px; overflow:hidden; background:#fff; border:1px solid var(--line)}
+  .ep-img img{display:block; width:100%; height:170px; object-fit:contain}
+  .ep-liste{list-style:none; margin:0 20px; padding:0; display:grid; gap:7px; font-size:14.5px}
+  .ep-liste li{position:relative; padding-left:24px}
+  .ep-liste li::before{content:"✓"; position:absolute; left:0; top:0; color:var(--c); font-weight:700}
+  .ep-lbl{margin:14px 20px 6px; font:600 11.5px var(--f-mono); letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
+  .ep-modules{display:flex; flex-wrap:wrap; gap:6px; margin:0 20px}
+  .ep-modules span{font:500 12.5px var(--f-mono); padding:4px 10px; border-radius:999px; border:1px solid color-mix(in srgb, var(--c) 45%, transparent); background:color-mix(in srgb, var(--c) 10%, transparent)}
+  .ep-prix{margin:16px 20px 0; margin-top:auto; padding-top:16px; display:flex; align-items:center; gap:10px; font:700 15px var(--f-display); color:#B7791F}
+  .ep-prix span{padding:6px 14px; border-radius:999px; background:linear-gradient(135deg, #FDE68A, #F59E0B); color:#422006}
+  .ep-prix .ico{width:26px; height:26px; color:#F59E0B}
+
+  /* ---------- podium ---------- */
+  .podium-zone{display:grid; grid-template-columns:minmax(0, 360px) 1fr; gap:30px; align-items:end}
+  .podium{display:flex; align-items:flex-end; justify-content:center; gap:8px; height:230px}
+  .marche{flex:1; display:flex; flex-direction:column; align-items:center; gap:8px}
+  .coupe .ico{width:40px; height:40px}
+  .m1 .coupe .ico{width:56px; height:56px; color:#F5B301} .m2 .coupe .ico{color:#A8B3C2} .m3 .coupe .ico{color:#C9773A}
+  .bloc-m{width:100%; display:grid; place-items:center; border-radius:12px 12px 4px 4px; font:700 22px var(--f-display); color:#fff}
+  .m1 .bloc-m{height:130px; background:linear-gradient(#F5B301, #C98A00)}
+  .m2 .bloc-m{height:96px; background:linear-gradient(#A8B3C2, #7B8796)}
+  .m3 .bloc-m{height:70px; background:linear-gradient(#D98D4E, #A4592A)}
+  .pt-titre{margin:0 0 12px; font:600 21px var(--f-display)}
+  .prix-liste{display:flex; flex-wrap:wrap; gap:8px}
+  .prix-liste span{display:inline-flex; align-items:center; gap:7px; padding:7px 14px; border-radius:999px; font:600 14.5px var(--f-display); border:2px solid var(--c); background:color-mix(in srgb, var(--c) 12%, transparent)}
+  .prix-liste .ico{width:17px; height:17px; color:var(--c)}
+  .pt-note{color:var(--muted); font-size:15px; margin:14px 0 0}
+  .grand-prix{margin-top:22px; display:flex; align-items:center; gap:20px; padding:22px 26px; border-radius:20px; color:#422006;
+    background:linear-gradient(120deg, #FEF3C7, #FCD34D 45%, #F59E0B); box-shadow:0 18px 40px -22px #F59E0B}
+  .gp-coupe .ico{width:64px; height:64px; color:#92400E}
+  .gp-titre{margin:0 0 4px; font:800 clamp(20px, 2.6vw, 28px) var(--f-display); text-transform:uppercase; letter-spacing:.02em}
+  .grand-prix p{margin:0}
+  .gp-points{margin-left:auto; text-align:center; font:600 13px var(--f-mono); text-transform:uppercase}
+  .gp-points b{display:block; font:800 42px/1 var(--f-display)}
+  @media (max-width:760px){ .podium-zone{grid-template-columns:1fr} .grand-prix{flex-wrap:wrap} .gp-points{margin-left:0} }
+
+  /* ---------- ambiance « arène » : sombre et néons ---------- */
+  .amb-arene .ep{box-shadow:0 0 0 1px color-mix(in srgb, var(--c) 25%, transparent), 0 0 34px -12px var(--c)}
+  .amb-arene .ep-num{box-shadow:0 0 22px -2px var(--c)}
+  .amb-arene .ep-tete h3{text-shadow:0 0 18px color-mix(in srgb, var(--c) 60%, transparent)}
+  .amb-arene .contest-hero{box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--accent) 25%, transparent), 0 0 60px -30px var(--accent)}
+
+  /* ---------- ambiance « affiche » : couleurs franches ---------- */
+  .amb-affiche .contest-hero{background:linear-gradient(135deg, #1D4ED8, #2563EB 55%, #7C3AED); border:0; color:#fff}
+  .amb-affiche .contest-hero p, .amb-affiche .contest-hero .eyebrow{color:#DBEAFE}
+  .amb-affiche .contest-hero h1, .amb-affiche .contest-hero h1 .grad{color:#fff; -webkit-text-fill-color:#fff; background:none}
+  .amb-affiche .contest-hero .countdown div{background:rgba(255,255,255,.14); border-color:rgba(255,255,255,.3)}
+  .amb-affiche .contest-hero .countdown b{color:#FDE047; text-shadow:none}
+  .amb-affiche .contest-hero .countdown span{color:#DBEAFE}
+  .amb-affiche .contest-hero .btn.ghost{color:#fff; border-color:rgba(255,255,255,.6)}
+  .amb-affiche .p-pointille{stroke:#FDE047}
+  .amb-affiche .r-corps{fill:#FACC15}
+  .amb-affiche .ep{border:0; background:color-mix(in srgb, var(--c) 16%, var(--surface))}
+  .amb-affiche .ep-tete{background:var(--c); color:#fff}
+  .amb-affiche .ep-tete p{color:rgba(255,255,255,.88)}
+  .amb-affiche .ep-num{background:#fff; color:var(--c)}
+  .amb-affiche .stats{background:linear-gradient(90deg, #FDE047, #FB923C); border:0; color:#1F2937}
+  .amb-affiche .stats span{color:#7C2D12}
+  .amb-affiche .stats div{border-color:rgba(0,0,0,.12)}
+</style>
 </head>
 <body>
 <main id="app"></main>
@@ -16,6 +95,22 @@
 <script>
   const K = window.CONCOURS;
   const hasDate = !!K.dateFinale;
+  const COULEURS = ["#3B82F6", "#A855F7", "#F43F5E", "#22C55E"];   // vitesse, défis, SUMO, revue
+  // ambiance de la page : réglée dans concours.js (l'adresse ?ambiance=… sert seulement à comparer en local)
+  const AMB = (["localhost", "127.0.0.1"].includes(location.hostname) && new URLSearchParams(location.search).get("ambiance")) || K.ambiance || "arene";
+  document.body.classList.add("amb-" + AMB);
+
+  // piste animée du bandeau : la ligne noire, un obstacle, l'arrivée et un mBot qui roule
+  const PISTE = `<svg class="piste" viewBox="0 0 1200 120" aria-hidden="true">
+    <path id="trace" d="M-40 92 C 120 92 160 38 300 38 S 470 98 600 92 S 760 30 900 40 S 1080 96 1240 88" fill="none" class="p-ligne"/>
+    <path d="M-40 92 C 120 92 160 38 300 38 S 470 98 600 92 S 760 30 900 40 S 1080 96 1240 88" fill="none" class="p-pointille"/>
+    <rect x="585" y="64" width="26" height="18" rx="3" class="p-obstacle"/>
+    <g class="p-arrivee" transform="translate(1120 34)"><line x1="0" y1="0" x2="0" y2="52"/><rect x="0" y="0" width="30" height="20"/><path d="M0 0h7.5v5h-7.5zM15 0h7.5v5h-7.5zM7.5 5h7.5v5h-7.5zM22.5 5h7.5v5h-7.5zM0 10h7.5v5h-7.5zM15 10h7.5v5h-7.5zM7.5 15h7.5v5h-7.5zM22.5 15h7.5v5h-7.5z" class="damier"/></g>
+    <g class="p-robot">
+      <g transform="translate(-22 -26)"><rect x="4" y="6" width="38" height="18" rx="5" class="r-corps"/><circle cx="15" cy="2" r="5" class="r-yeux"/><circle cx="31" cy="2" r="5" class="r-yeux"/><circle cx="11" cy="26" r="6" class="r-roue"/><circle cx="35" cy="26" r="6" class="r-roue"/></g>
+      <animateMotion dur="11s" repeatCount="indefinite" rotate="auto"><mpath href="#trace"/></animateMotion>
+    </g>
+  </svg>`;
 
   U.$("#app").innerHTML = `
     <section class="contest-hero">
@@ -29,6 +124,7 @@
         <div class="hero-actions"><a class="btn" href="#epreuves">Voir les épreuves</a><a class="btn ghost" href="${U.esc(K.siteOfficiel)}" target="_blank" rel="noopener">Site officiel ↗</a></div>
       </div>
       <div class="contest-logo"><img src="${U.esc(K.logo)}" alt="Logo du concours Blaise Robotics, lycée Blaise Pascal de Longuenesse"></div>
+      ${PISTE}
     </section>
 
     <section class="section" style="margin-top:0">
@@ -40,14 +136,35 @@
 
     <section class="section">
       <h2 id="epreuves" style="scroll-margin-top:90px">Les 4 épreuves</h2>
-      <div class="grid" style="grid-template-columns:repeat(auto-fill, minmax(min(100%, 420px), 1fr))">${K.epreuves.map((e, i) => `<article class="card hoverable" style="--c:${["var(--information)","var(--energie)","var(--t3)","var(--matiere)"][i % 4]}">
-        <span class="card-num">E${i + 1}</span>
-        <div class="card-icon">${U.icon(e.icone)}</div>
-        <h3>${U.esc(e.nom)}</h3><p>${U.esc(e.desc)}</p>
-        <ul style="margin:12px 0 0; padding-left:18px; font-size:14.5px; color:var(--muted)">${e.details.map(d => `<li>${U.esc(d)}</li>`).join("")}</ul>
-        <div class="card-foot">${(e.modules || []).map(m => `<span class="tag">${U.esc(m)}</span>`).join("")}<span class="tag t2" style="margin-left:auto">${U.esc(e.prix)}</span></div>
+      <div class="epreuves">${K.epreuves.map((e, i) => `<article class="ep" style="--c:${COULEURS[i % 4]}">
+        <header class="ep-tete">
+          <span class="ep-num">E${i + 1}</span>
+          <div><h3>${U.esc(e.nom)}</h3><p>${U.esc(e.desc)}</p></div>
+        </header>
+        ${e.image ? `<div class="ep-img"><img src="${U.esc(e.image)}" alt="" loading="lazy"></div>` : ""}
+        <ul class="ep-liste">${e.details.map(d => `<li>${U.esc(d)}</li>`).join("")}</ul>
+        ${e.modules?.length ? `<p class="ep-lbl">Ce qu'il faut programmer</p><div class="ep-modules">${e.modules.map(m => `<span>${U.esc(m)}</span>`).join("")}</div>` : ""}
+        <div class="ep-prix">${ICONS.trophy}<span>${U.esc(e.prix)}</span></div>
       </article>`).join("")}</div>
-      <p class="lead" style="margin-top:18px; font-size:16px">${U.esc(K.recompenses)}</p>
+    </section>
+
+    <section class="section recompenses">
+      <h2>Les récompenses</h2>
+      <div class="podium-zone">
+        <div class="podium" aria-label="Les trois premiers de chaque épreuve sont récompensés">
+          ${[[2, "2e"], [1, "1er"], [3, "3e"]].map(([n, l]) => `<div class="marche m${n}"><span class="coupe">${ICONS.trophy}</span><div class="bloc-m"><b>${l}</b></div></div>`).join("")}
+        </div>
+        <div class="podium-txt">
+          <p class="pt-titre">Les 3 premiers de chaque épreuve</p>
+          <div class="prix-liste">${K.epreuves.map((e, i) => `<span style="--c:${COULEURS[i % 4]}">${ICONS.trophy}${U.esc(e.prix)}</span>`).join("")}</div>
+          <p class="pt-note">Chaque épreuve rapporte des points selon le classement. Une équipe ne peut être récompensée qu'une seule fois.</p>
+        </div>
+      </div>
+      <div class="grand-prix">
+        <span class="gp-coupe">${ICONS.trophy}</span>
+        <div><p class="gp-titre">Grand Prix Blaise Robotics</p><p>Pour l'équipe qui obtient le <b>meilleur score cumulé</b> sur les 4 épreuves.</p></div>
+        <span class="gp-points"><b>/ 80</b>points au total</span>
+      </div>
     </section>
 
     <section class="section two-col">
@@ -88,6 +205,12 @@
 
     ${K.equipes.length ? `<section class="section"><h2>Nos équipes</h2><table class="data"><thead><tr><th>Équipe</th><th>Classe</th></tr></thead><tbody>
       ${K.equipes.map(e => `<tr><td><strong>${U.esc(e.nom)}</strong></td><td>${U.esc(e.classe)}</td></tr>`).join("")}</tbody></table></section>` : ""}`;
+
+  // mouvement réduit demandé : le robot reste immobile sur la piste
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches){
+    U.$(".piste animateMotion")?.remove();
+    U.$(".piste .p-robot")?.setAttribute("transform", "translate(160 74)");
+  }
 
   // Compte à rebours
   if (hasDate){
