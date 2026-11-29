@@ -50,8 +50,8 @@ CHAPITRES.push({
       docs: [{ label:"Fiche de l'activité 1", url:"docs/ch1/activite1-chemins-info.pdf" }],
       outils: [
         { label:"Aide : réseau, routage, débit", url:"applis/aide-reseau-routage-debit.html" },
-        { label:"Fiche : adresse IP et tables de routage", url:"docs/SFC1p-le-role-et-la-structure-dune-adresse-IP-des-tables-de-routage.pdf" },
-        { label:"Fiche : le débit", url:"docs/SFC1q-le-debit-et-les-ordres-de-grandeur-associes.pdf" },
+        { label:"Fiche : adresse IP et tables de routage", url:"docs/SFC1p-le-role-et-la-structure-dune-adresse-IP-des-tables-de-routage.pdf", source:"ac-bordeaux" },
+        { label:"Fiche : le débit", url:"docs/SFC1q-le-debit-et-les-ordres-de-grandeur-associes.pdf", source:"ac-bordeaux" },
       ],
       chezMoi: [
         "Télécharge et imprime (ou recopie) la <b>fiche de l'activité 1</b>.",

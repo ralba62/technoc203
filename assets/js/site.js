@@ -207,6 +207,17 @@ U.estOuvert = valeur => {
   }
   return false;
 };
+/* ---------- Sources des documents repris d'autres sites ----------
+   Dans les données : source:"ac-bordeaux" sur un lien ou une fiche. */
+U.SOURCES = {
+  "ac-bordeaux": { nom:"site Technologie collège de l'académie de Bordeaux", court:"académie de Bordeaux",
+                   url:"https://ent2d.ac-bordeaux.fr/disciplines/sti-college/2024/06/13/fiches-connaissances/" },
+};
+U.citerSources = (elements, debut = "Source des fiches :") => {
+  const cles = [...new Set((elements || []).map(e => e && e.source).filter(k => U.SOURCES[k]))];
+  return cles.length ? `<p class="source-doc">${debut} ${cles.map(k => `<a href="${U.esc(U.SOURCES[k].url)}" target="_blank" rel="noopener">${U.esc(U.SOURCES[k].nom)} ↗</a>`).join(", ")}</p>` : "";
+};
+
 /* ---------- Ma progression : une seule sauvegarde pour tout le site ----------
    Seules ces clés partent dans le fichier (jamais les réglages enseignant). */
 U.progression = {

@@ -268,8 +268,8 @@
       </article>`;
     });
     if (c.fiches && c.fiches.length && c.visibles.length){
-      h += `<article class="feuille" ${style(c)}><div class="fiches-titre">${IC.fiche}<h2>Fiches connaissances</h2></div>
-        ${c.fiches.map(f => `<figure class="fiche"><img src="${U.esc(f.img)}" alt="Fiche : ${U.esc(f.titre)}" loading="lazy"><figcaption><span>${U.esc(f.titre)}</span><a href="${U.esc(f.pdf)}">Ouvrir la fiche (PDF) ↗</a></figcaption></figure>`).join("")}
+      h += `<article class="feuille" ${style(c)}><div class="fiches-titre">${IC.fiche}<h2>Fiches connaissances</h2></div>${U.citerSources(c.fiches, "Fiches reprises du")}
+        ${c.fiches.map(f => `<figure class="fiche"><img src="${U.esc(f.img)}" alt="Fiche : ${U.esc(f.titre)}" loading="lazy"><figcaption><span>${U.esc(f.titre)}${U.SOURCES[f.source] ? `<small class="fiche-src">Source : ${U.esc(U.SOURCES[f.source].court)}</small>` : ""}</span><a href="${U.esc(f.pdf)}">Ouvrir la fiche (PDF) ↗</a></figcaption></figure>`).join("")}
       </article>`;
     }
     return h;

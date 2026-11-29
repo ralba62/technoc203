@@ -26,8 +26,8 @@ CHAPITRES.push({
       illustration: { src:"assets/img/cahier/ch2-schema-pharming.jpg", alt:"Schéma d'une attaque par pharming : l'utilisateur est redirigé vers un faux site." },
       docs: [{ label:"Fiche de l'activité 1", url:"docs/ch2/activite1-menaces-cyberespace.pdf" }],
       outils: [
-        { label:"Fiche : cybersécurité et données personnelles", url:"docs/OST1l-Cybersecurite-protection-des-donnees-personnelles-traces-numeriques-identification-authentification-respect-de-la-propriete-intellectuelle.pdf" },
-        { label:"Fiche : cyberviolence", url:"docs/OST1m-Cyberviolence-usurpation-didentite-usage-detourne.pdf" },
+        { label:"Fiche : cybersécurité et données personnelles", url:"docs/OST1l-Cybersecurite-protection-des-donnees-personnelles-traces-numeriques-identification-authentification-respect-de-la-propriete-intellectuelle.pdf", source:"ac-bordeaux" },
+        { label:"Fiche : cyberviolence", url:"docs/OST1m-Cyberviolence-usurpation-didentite-usage-detourne.pdf", source:"ac-bordeaux" },
         { label:"Cybermalveillance.gouv.fr", url:"https://www.cybermalveillance.gouv.fr" },
       ],
       chezMoi: [

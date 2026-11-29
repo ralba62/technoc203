@@ -140,9 +140,9 @@ window.CAHIER = {
         },
       ],
       fiches: [
-        { titre:"Le rôle et la structure d'une adresse IP, des tables de routage", img:"assets/img/cahier/fiche-1.jpg", pdf:"docs/SFC1p-le-role-et-la-structure-dune-adresse-IP-des-tables-de-routage.pdf" },
-        { titre:"Le débit et les ordres de grandeur associés (1/2)", img:"assets/img/cahier/fiche-2.jpg", pdf:"docs/SFC1q-le-debit-et-les-ordres-de-grandeur-associes.pdf" },
-        { titre:"Le débit et les ordres de grandeur associés (2/2)", img:"assets/img/cahier/fiche-3.jpg", pdf:"docs/SFC1q-le-debit-et-les-ordres-de-grandeur-associes.pdf" },
+        { titre:"Le rôle et la structure d'une adresse IP, des tables de routage", img:"assets/img/cahier/fiche-1.jpg", pdf:"docs/SFC1p-le-role-et-la-structure-dune-adresse-IP-des-tables-de-routage.pdf", source:"ac-bordeaux" },
+        { titre:"Le débit et les ordres de grandeur associés (1/2)", img:"assets/img/cahier/fiche-2.jpg", pdf:"docs/SFC1q-le-debit-et-les-ordres-de-grandeur-associes.pdf", source:"ac-bordeaux" },
+        { titre:"Le débit et les ordres de grandeur associés (2/2)", img:"assets/img/cahier/fiche-3.jpg", pdf:"docs/SFC1q-le-debit-et-les-ordres-de-grandeur-associes.pdf", source:"ac-bordeaux" },
       ],
     },
 
@@ -293,8 +293,8 @@ window.CAHIER = {
         },
       ],
       fiches: [
-        { titre:"Cybersécurité : données personnelles, traces numériques, identification", img:"assets/img/cahier/fiche-ost1l.jpg", pdf:"docs/OST1l-Cybersecurite-protection-des-donnees-personnelles-traces-numeriques-identification-authentification-respect-de-la-propriete-intellectuelle.pdf" },
-        { titre:"Cyberviolence, usurpation d'identité, usage détourné", img:"assets/img/cahier/fiche-ost1m.jpg", pdf:"docs/OST1m-Cyberviolence-usurpation-didentite-usage-detourne.pdf" },
+        { titre:"Cybersécurité : données personnelles, traces numériques, identification", img:"assets/img/cahier/fiche-ost1l.jpg", pdf:"docs/OST1l-Cybersecurite-protection-des-donnees-personnelles-traces-numeriques-identification-authentification-respect-de-la-propriete-intellectuelle.pdf", source:"ac-bordeaux" },
+        { titre:"Cyberviolence, usurpation d'identité, usage détourné", img:"assets/img/cahier/fiche-ost1m.jpg", pdf:"docs/OST1m-Cyberviolence-usurpation-didentite-usage-detourne.pdf", source:"ac-bordeaux" },
       ],
     },
 
