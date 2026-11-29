@@ -136,7 +136,7 @@ function buildChrome(){
     </div>
     <div class="bar legal-bar">
       <a href="${location.pathname.includes("/applis/") ? "../" : ""}mentions-legales.html">Mentions légales</a>
-      <a href="${location.pathname.includes("/applis/") ? "../" : ""}mentions-legales.html#donnees">Données personnelles : aucune collecte</a>
+      <a href="${location.pathname.includes("/applis/") ? "../" : ""}mentions-legales.html#donnees">Données personnelles</a>
     </div>`;
   document.body.append(footer);
   footer.addEventListener("click", e => { if (e.target.closest('[data-progression="exporter"]')) U.progression.exporter(); });
