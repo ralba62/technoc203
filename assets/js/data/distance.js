@@ -5,12 +5,14 @@
      pouces   : coups de pouce, à déplier un par un avant la correction
    SIMULATEUR : étapes communes pour tester un programme mBot sans robot (Vittascience).
    Une activité absente de ce fichier n'affiche rien de plus.
+   BLOC(nom, largeur, texte) : image d'un bloc Vittascience (assets/img/br/blocs/nom.png, en 2x).
    ========================================================== */
+const BLOC = (nom, l, alt) => `<img class="bloc-img" src="assets/img/br/blocs/${nom}.png" width="${Math.round(l * 0.8)}" alt="${alt}" loading="lazy">`;
 window.SIMULATEUR_MBOT = [
   "Ouvre <b>Vittascience</b> avec le bouton « Ouvrir le simulateur Vittascience » et programme en <b>mode blocs</b>.",
   "Le simulateur s'affiche à droite : la carte du mBot et un terrain avec le robot. (Sinon, clique sur <b>▶ Démarrer le simulateur</b>, en haut à droite.)",
   "Clique sur <b>Jouer</b> pour lancer ton programme et observe le robot. <b>Rejouer</b> recommence depuis le début ; <b>pas à pas</b> exécute un bloc à la fois pour trouver une erreur.",
-  "⚠️ Le simulateur inverse le bouton de la carte : il le considère comme appuyé dès le départ, donc le robot part tout de suite. Pour tester, place le bloc <b>« non »</b> (catégorie Logique) autour de « bouton est pressé » : <b>attendre jusqu'à non [bouton est pressé]</b>. Lance la simulation : le robot attend. Sous le terrain, dans la carte <b>« Bouton »</b>, passe le curseur sur <b>ON</b> : c'est ton appui, le robot démarre. <b>Avant de rendre ton programme ou de le tester sur le vrai robot, enlève le bloc « non »</b>.",
+  `⚠️ Le simulateur inverse le bouton de la carte : il le considère comme appuyé dès le départ, donc le robot part tout de suite. Pour tester, place le bloc <b>« non »</b> (catégorie Logique) autour de « bouton est pressé » : <b>attendre jusqu'à non [bouton est pressé]</b>.` + BLOC("sim-non", 479, "Bloc : attendre jusqu'à non [mCore] bouton est pressé ?") + `Lance la simulation : le robot attend. Sous le terrain, dans la carte <b>« Bouton »</b>, passe le curseur sur <b>ON</b> : c'est ton appui, le robot démarre. <b>Avant de rendre ton programme ou de le tester sur le vrai robot, enlève le bloc « non »</b>.`,
 ];
 
 window.DISTANCE = {
@@ -106,8 +108,9 @@ window.DISTANCE = {
     ],
     pouces: [
       "Un algorithme précis dit quoi faire, à quelle vitesse et pendant combien de temps.",
-      "Il te faut un bloc qui attend l'appui sur le bouton, puis les blocs des moteurs.",
-      "N'oublie pas d'arrêter les moteurs à la fin, sinon le robot continue tout seul.",
+      "Il te faut un bloc qui attend l'appui sur le bouton (Entrées/Sorties › Temps) avec, dedans, le capteur du bouton (mCore)." + BLOC("d1-bouton", 415, "Bloc : attendre jusqu'à [mCore] bouton est pressé ?"),
+      "Pour avancer : un bloc par moteur (Actionneurs), puis un bloc « attendre » (Entrées/Sorties › Temps) pour la durée. À toi de les mettre dans le bon ordre !" + BLOC("d1-moteurs", 678, "Blocs : contrôler le moteur droit avancer 50 %, contrôler le moteur gauche avancer 50 %, attendre 5 secondes"),
+      "N'oublie pas d'arrêter les moteurs à la fin, sinon le robot continue tout seul." + BLOC("d1-stop", 390, "Bloc : arrêter le moteur droit et gauche"),
     ],
   },
   "projet-br/defis-2-et-3-se-deplacer-avec-une-boucle": {
@@ -117,8 +120,9 @@ window.DISTANCE = {
       "Active le crayon sous le terrain : le robot dessine son trajet, et tu dois voir 4 fois le même motif.",
     ],
     pouces: [
-      "Écris d'abord le motif une seule fois (avancer, tourner, avancer, tourner), puis place-le dans « répéter 4 fois ».",
-      "Défi 3 : allume les LED juste avant le mouvement qu'elles annoncent.",
+      "Écris d'abord le motif une seule fois (avancer, tourner, avancer, tourner), puis place-le dans « répéter 4 fois » (Boucles)." + BLOC("d2-repeter", 172, "Bloc : répéter 4 fois"),
+      "Pour tourner à gauche, les deux roues tournent en sens contraire : le moteur gauche recule, le moteur droit avance. Pour tourner à droite, c'est l'inverse." + BLOC("d2-tourner", 672, "Blocs : contrôler le moteur gauche reculer 50 %, contrôler le moteur droit avancer 50 %"),
+      "Défi 3 : allume les LED (mCore) juste avant le mouvement qu'elles annoncent. Vert = R 0, G 255, B 0 ; pour éteindre une LED, mets 0 partout." + BLOC("d3-led", 610, "Bloc : définir la couleur R 0 G 255 B 0 de la LED gauche"),
     ],
   },
   "projet-br/defi-4-le-capteur-a-ultrasons": {
@@ -128,8 +132,8 @@ window.DISTANCE = {
       "Ajoute un obstacle devant le robot avec le bouton « obstacle » sous le terrain : le robot doit s'arrêter avant de le toucher.",
     ],
     pouces: [
-      "Le capteur à ultrasons donne une distance en centimètres : compare-la à 20 avec un bloc de comparaison.",
-      "La mesure doit être refaite en permanence : place le test dans une boucle.",
+      "Le capteur à ultrasons (Capteurs) donne une distance en centimètres : compare-la à 20 avec un bloc de comparaison (Logique)." + BLOC("d4-compare", 650, "Bloc : distance en cm du capteur à ultrasons sur le port 3, inférieure à 20"),
+      "La mesure doit être refaite en permanence : place le test « si … alors » (Logique) dans le bloc « Répéter indéfiniment », déjà présent dans l'espace de travail." + BLOC("d4-boucle", 189, "Blocs : Répéter indéfiniment contenant un bloc si … alors"),
       "Le robot s'arrête trop tard ou jamais ? Vérifie que tu as écrit « &lt; 20 » et pas « &gt; 20 ».",
     ],
   },
@@ -140,8 +144,8 @@ window.DISTANCE = {
       "Le terrain du simulateur a une ligne noire : place le robot sur le blanc, en face de la ligne, et lance ton programme.",
     ],
     pouces: [
-      "Le suiveur de ligne renvoie une valeur selon ce que voit chaque capteur (gauche et droite) : la fiche indique quelle valeur correspond à « noir des deux côtés ».",
-      "Dans une boucle « pour toujours » : si les deux capteurs voient du noir, le robot s'arrête ; sinon, il avance.",
+      "Dans Vittascience, le suiveur de ligne (Capteurs) répond vrai ou faux pour un capteur : gauche ou droit. Pour « noir des deux côtés », relie les deux avec le bloc « et » (Logique)." + BLOC("d5-ligne", 701, "Blocs : et, capteur gauche au-dessus d'une ligne noire sur le port 2, capteur droit au-dessus d'une ligne noire sur le port 2"),
+      "Dans « Répéter indéfiniment » : si les deux capteurs voient du noir, le robot s'arrête ; sinon, il avance. Le bloc « si … alors … sinon » se trouve dans Logique." + BLOC("d5-sinon", 172, "Bloc : si … alors … sinon"),
     ],
   },
   "projet-br/les-chaines-d-information-et-d-energie-du-mbot": {
