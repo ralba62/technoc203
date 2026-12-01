@@ -306,14 +306,23 @@
     chapitres.forEach(c => { const el = U.$(`[data-prog="${c.id}"]`), p = progression(c); if (el && p.total) el.textContent = `${p.fait} / ${p.total} questions`; });
   }
 
-  let actif = null;
-  function montrer(p, scroll){
+  let actif = null, focus = null;   // focus = activité seule (venant du bouton ✏️ d'une activité du site)
+  // l'activité affichée seule : { c, a } ou null
+  const actFocus = () => { const c = chapitres.find(x => x.id === actif); const a = focus && c ? c.visibles.find(x => U.cleActivite(c.id, x.site || x.titre) === focus) : null; return a ? { c, a } : null; };
+  function montrer(p, scroll, cle){
     if (!U.$(`.panel[data-p="${p}"]`)) p = "couverture";
     actif = p;
+    focus = cle && U.$(`.panel[data-p="${p}"] [data-cle="${CSS.escape(cle)}"]`) ? cle : null;
     U.$$(".panel").forEach(el => el.classList.toggle("actif", el.dataset.p === p));
     U.$$("#tabs [data-p]").forEach(b => b.setAttribute("aria-selected", b.dataset.p === p));
-    U.$("#pdfChap").textContent = p === "couverture" ? "PDF de la couverture" : "PDF de ce chapitre";
-    history.replaceState(null, "", "#" + p);
+    // mode activité : on cache les autres pages du chapitre
+    U.$$(".panel .feuille").forEach(f => { f.hidden = !!focus && f.closest(".panel").dataset.p === p && f.dataset.cle !== focus; });
+    const af = actFocus(), bandeau = U.$("#focusBar");
+    bandeau.hidden = !af;
+    if (af) bandeau.innerHTML = `<span>✏️ Tu travailles sur <b>l'activité ${U.esc(af.a._n)} — ${U.esc(af.a.titre)}</b>. Les autres pages du chapitre sont cachées.</span>
+      <button class="btn small ghost" type="button" id="toutChap">Voir tout le chapitre</button>`;
+    U.$("#pdfChap").textContent = p === "couverture" ? "PDF de la couverture" : af ? "PDF de cette activité" : "PDF de ce chapitre";
+    history.replaceState(null, "", "#" + p + (focus ? "~" + encodeURIComponent(focus) : ""));
     ajusterTout();
     if (scroll) U.$(".cahier-bar").scrollIntoView({ behavior:"smooth", block:"start" });
   }
@@ -324,17 +333,16 @@
 
   dessinerOnglets();
   const [depart, cleDepart] = decodeURIComponent((location.hash || "").slice(1)).split("~");
-  montrer(depart || (chapitres.find(c => c.site.statut === "en-cours") || chapitres[0] || { id:"couverture" }).id);
-  if (cleDepart) setTimeout(() => U.$(`.panel.actif [data-cle="${CSS.escape(cleDepart)}"]`)?.scrollIntoView({ block:"start" }), 120);   // venant d'une activité du site
+  montrer(depart || (chapitres.find(c => c.site.statut === "en-cours") || chapitres[0] || { id:"couverture" }).id, false, cleDepart);
   // onglet du cahier déjà ouvert : un nouveau clic sur ✏️ ne change que l'ancre
   addEventListener("hashchange", () => {
     const [p, cle] = decodeURIComponent(location.hash.slice(1)).split("~");
     if (!cle) return;
-    montrer(p);
-    setTimeout(() => U.$(`.panel.actif [data-cle="${CSS.escape(cle)}"]`)?.scrollIntoView({ block:"start" }), 60);
+    montrer(p, true, cle);
   });
 
   tabs.addEventListener("click", e => { const b = e.target.closest("[data-p]"); if (b) montrer(b.dataset.p, true); });
+  document.addEventListener("click", e => { if (e.target.closest("#toutChap")) montrer(actif, true); });   // quitter le mode activité
 
   root.addEventListener("input", e => {
     const el = e.target, k = el.dataset && el.dataset.k;
@@ -351,6 +359,7 @@
 
   /* ---------- PDF (impression du navigateur) ---------- */
   function imprimer(mode){
+    if (mode === "tout" && focus) montrer(actif);   // le cahier complet : on réaffiche toutes les pages
     document.body.dataset.print = mode;
     if (mode === "tout") document.body.classList.add("impression-tout");
     U.$$(".ecrire").forEach(ajuster);
@@ -358,7 +367,8 @@
     const titre = document.title;
     const nom = [val("identite:prenom"), val("identite:nom")].filter(Boolean).join(" ");
     const c = chapitres.find(x => x.id === actif);
-    document.title = `Cahier techno${mode === "chap" && c ? " - " + c.site.num : ""}${nom ? " - " + nom : ""}`;
+    const af = actFocus();
+    document.title = `Cahier techno${mode === "chap" && c ? " - " + c.site.num : ""}${mode === "chap" && af ? " - Activité " + af.a._n : ""}${nom ? " - " + nom : ""}`;
     // on laisse le temps aux images de se charger avant d'ouvrir l'impression
     const imgs = U.$$(mode === "tout" ? ".panel img" : ".panel.actif img").filter(i => !i.complete);
     Promise.all(imgs.map(i => new Promise(r => { i.onload = i.onerror = r; }))).then(() => {
@@ -378,7 +388,8 @@
     U.$("#rdPrenomF").value = val("identite:prenom");
     U.$("#rdClasseF").innerHTML = `<option value="">—</option>` + CA.classes.map(x => `<option${val("identite:classe") === x ? " selected" : ""}>${U.esc(x)}</option>`).join("");
     majIdent();
-    U.$("#rdChap").textContent = c ? `${c.site.num} (${c.site.titre})` : "ton cahier complet";
+    const af = actFocus();
+    U.$("#rdChap").textContent = af ? `l'activité ${af.a._n} (${af.a.titre})` : c ? `${c.site.num} (${c.site.titre})` : "ton cahier complet";
     U.$("#rdEnt").href = SITE.ent || "https://enthdf.fr";
     dlg.showModal();
   }
@@ -389,7 +400,8 @@
     const manque = [!val("identite:nom") && "nom", !val("identite:prenom") && "prénom", !val("identite:classe") && "classe"].filter(Boolean);
     U.$("#rdNom").innerHTML = manque.length ? `<span class="rd-alerte">à compléter : ${manque.join(", ")}</span>` : `<span class="rd-ok">✓ c'est fait</span>`;
     const c = chapitres.find(x => x.id === actif);
-    U.$("#rdObjet").textContent = `Techno – ${c ? c.site.num : "Cahier complet"} – ${nom || "Prénom NOM"}${val("identite:classe") ? " – " + val("identite:classe") : ""}`;
+    const af = actFocus();
+    U.$("#rdObjet").textContent = `Techno – ${c ? c.site.num : "Cahier complet"}${af ? " – Activité " + af.a._n : ""} – ${nom || "Prénom NOM"}${val("identite:classe") ? " – " + val("identite:classe") : ""}`;
   }
   [["#rdNomF", "identite:nom"], ["#rdPrenomF", "identite:prenom"], ["#rdClasseF", "identite:classe"]].forEach(([sel, k]) => {
     U.$(sel).addEventListener(sel === "#rdClasseF" ? "change" : "input", e => {

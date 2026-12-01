@@ -320,3 +320,8 @@
 .rd-ident input, .rd-ident select{font:500 15px var(--f-body); color:var(--ink); background:var(--bg); border:1px solid var(--line-2); border-radius:8px; padding:7px 9px; width:100%}
 .rd-ok{color:var(--ok); font-weight:600}
 @media (max-width:520px){ .rd-ident{grid-template-columns:1fr 1fr} .rd-ident label:last-child{grid-column:1 / -1} }
+
+/* ---------- mode activité (venant du bouton ✏️ d'une activité) ---------- */
+.focus-bar{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:0 0 16px; padding:12px 16px; border-radius:12px; border:1px solid color-mix(in srgb, var(--ok) 55%, transparent); background:color-mix(in srgb, var(--ok) 12%, var(--surface)); font-size:15px}
+.focus-bar span{flex:1 1 260px}
+.focus-bar[hidden], .feuille[hidden]{display:none !important}
