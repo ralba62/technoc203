@@ -8,16 +8,17 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0A1020">
 <title>Chapitres — TechnoC203</title>
-<link rel="stylesheet" href="assets/css/polices.css?v=20261201071610">
-<link rel="stylesheet" href="assets/css/style.css?v=20261201071610">
-<script src="assets/js/site.js?v=20261201071610"></script>
-<script src="assets/js/data/connaissances.js?v=20261201071610"></script>
-<script src="assets/js/data/chapitres/liste.js?v=20261201071610"></script>
-<script src="assets/js/data/visibilite.js?v=20261201071610"></script>
-<script src="assets/js/verrou.js?v=20261201071610"></script>
-<script src="assets/js/data/corrections.js?v=20261201071610"></script>
-<script src="assets/js/data/corrections-ouvertes.js?v=20261201071610"></script>
-<script src="assets/js/data/dnb.js?v=20261201071610"></script>
+<link rel="stylesheet" href="assets/css/polices.css?v=20261201072750">
+<link rel="stylesheet" href="assets/css/style.css?v=20261201072750">
+<script src="assets/js/site.js?v=20261201072750"></script>
+<script src="assets/js/data/connaissances.js?v=20261201072750"></script>
+<script src="assets/js/data/chapitres/liste.js?v=20261201072750"></script>
+<script src="assets/js/data/visibilite.js?v=20261201072750"></script>
+<script src="assets/js/verrou.js?v=20261201072750"></script>
+<script src="assets/js/data/corrections.js?v=20261201072750"></script>
+<script src="assets/js/data/corrections-ouvertes.js?v=20261201072750"></script>
+<script src="assets/js/data/distance.js?v=20261201072750"></script>
+<script src="assets/js/data/dnb.js?v=20261201072750"></script>
 <style>
   .prob{--k:var(--accent); border:1px solid color-mix(in srgb, var(--k) 40%, transparent); background:color-mix(in srgb, var(--k) 8%, var(--surface)); border-radius:14px; padding:16px 20px; margin:18px 0 6px; font-size:18px; font-family:var(--f-display); font-weight:500}
   .prob small{display:block; font-family:var(--f-mono); font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--k); margin-bottom:4px}
@@ -153,6 +154,16 @@
   .zone-lbl .ico{width:15px; height:15px}
   .zone .btns{margin-bottom:0}
   .zone .btns > .btn{margin:0}
+  .duree{margin-top:4px !important; font:600 12.5px var(--f-mono) !important; color:var(--muted)}
+  .zone-distance{padding:12px 14px; border-radius:12px; background:color-mix(in srgb, var(--information) 8%, var(--surface)); border:1px solid color-mix(in srgb, var(--information) 35%, transparent)}
+  .zone-distance .zone-lbl{color:var(--information); border-color:color-mix(in srgb, var(--information) 30%, transparent)}
+  .dist-simu{margin:0 0 10px; display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; font-size:15px}
+  .zone-pouces .zone-lbl{color:#C08A00}
+  .pouce-aide{font:500 11.5px var(--f-body); letter-spacing:0; text-transform:none; color:var(--muted)}
+  .pouce{margin:6px 0; border:1px dashed color-mix(in srgb, #E0A800 60%, transparent); border-radius:10px; padding:8px 12px; background:color-mix(in srgb, #FFD84D 7%, var(--surface))}
+  .pouce summary{cursor:pointer; font:600 14px var(--f-display); color:#C08A00}
+  .pouce p{margin:6px 0 2px; font-size:15px}
+  .question-prof{margin:14px 0 0; font-size:14px; color:var(--muted)}
   .btn.cahier-lien{background:color-mix(in srgb, var(--ok) 16%, var(--surface)); color:var(--ink); border-color:color-mix(in srgb, var(--ok) 55%, transparent); box-shadow:none}
   .zone-retenir{margin:6px 0 0}
   .btn.fini{width:100%; justify-content:center; background:transparent; color:var(--ink); border:2px dashed #e0a800; box-shadow:none; padding:14px}
@@ -225,9 +236,29 @@
   }
   const IC_Q = `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>`;
   const IC_CRAYON = `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>`;
+  const IC_MAISON = `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>`;
+  const IC_IDEE = `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>`;
   const IC_OK = `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`;
   // illustration cliquable (ouvre l'image en grand)
   const figure = ill => ill ? `<figure class="illus"><a href="${U.esc(ill.src)}" target="_blank" rel="noopener" title="Agrandir l'image"><img src="${U.esc(ill.src)}" alt="${U.esc(ill.alt || "")}" loading="lazy"></a></figure>` : "";
+  /* ---- travail à distance (données : distance.js) ---- */
+  const VITTA_SIMU = "https://fr.vittascience.com/mBot/?mode=blocks&simu=1";
+  const DIST = act => (window.DISTANCE || {})[act._cle] || {};
+  function zoneDistance(act){
+    const d = DIST(act);
+    const etapes = [...(d.simulateur ? (window.SIMULATEUR_MBOT || []) : []), ...(d.distance || [])];
+    if (!etapes.length) return "";
+    return `<div class="zone zone-distance"><p class="zone-lbl">${IC_MAISON}À distance</p>
+      ${d.simulateur ? `<p class="dist-simu"><span>Pas de robot à la maison ? Teste ton programme dans le <b>simulateur de Vittascience</b>.</span>
+        <a class="btn small" href="${VITTA_SIMU}" target="_blank" rel="noopener">Ouvrir le simulateur Vittascience ↗</a></p>` : ""}
+      <ol class="steps">${etapes.map(e => `<li><span>${e}</span></li>`).join("")}</ol></div>`;
+  }
+  function zonePouces(act){
+    const p = DIST(act).pouces || [];
+    if (!p.length) return "";
+    return `<div class="zone zone-pouces"><p class="zone-lbl">${IC_IDEE}Coups de pouce <span class="pouce-aide">— à ouvrir seulement si tu bloques, un par un</span></p>
+      ${p.map((t, k) => `<details class="pouce"${k ? " hidden" : ""} data-pouce="${k}"><summary>Coup de pouce ${k + 1}</summary><p>${t}</p></details>`).join("")}</div>`;
+  }
   const numAct = (ch, act, i) => ch.parties ? `Activité ${act._partie + 1}.${act._num}` : `Activité ${i + 1}`;
   const nAcquises = (conn, known) => conn.filter(c => known[c.id]).length;
   // regroupe les connaissances par partie du programme (la partie n'est écrite qu'une fois)
@@ -347,7 +378,7 @@
         <article class="act closed${done[`${ch.id}.${i}`] ? " done" : ""}" id="a${i + 1}" style="--k:${k}"${parts.length ? ` data-p="${act._partie}"` : ""}>
           <div class="act-head">
             <span class="act-num">${ch.parties ? `${act._partie + 1}.${act._num}` : `A${i + 1}`}</span>
-            <div><h3>${U.esc(act.titre)} ${act._ouvert ? "" : badgeMasque()}</h3>${act.objectif ? `<p><b class="obj">Objectif</b> ${U.esc(act.objectif)}</p>` : ""}</div>
+            <div><h3>${U.esc(act.titre)} ${act._ouvert ? "" : badgeMasque()}</h3>${act.objectif ? `<p><b class="obj">Objectif</b> ${U.esc(act.objectif)}</p>` : ""}${DIST(act).duree ? `<p class="duree">⏱ ${U.esc(DIST(act).duree)}</p>` : ""}</div>
             <label class="act-done no-print"><input type="checkbox" data-act="${ch.id}.${i}"${done[`${ch.id}.${i}`] ? " checked" : ""}> faite</label>
             <button class="act-toggle no-print" type="button" aria-expanded="false" aria-label="Ouvrir ou fermer l'activité">${ICONS.arrow}</button>
           </div>
@@ -359,6 +390,8 @@
               </div>
               ${figure(act.illustration)}
             </div>
+            ${zoneDistance(act)}
+            ${zonePouces(act)}
             ${act.retenir?.length ? `<div class="zone zone-retenir">
               <button class="btn fini no-print" type="button" data-fini="${ch.id}.${i}"${voirRetenir(`${ch.id}.${i}`) ? " hidden" : ""}>${IC_OK} J'ai fini l'activité : voir ce que je dois recopier</button>
               <div class="recopier" data-recopier="${ch.id}.${i}"${voirRetenir(`${ch.id}.${i}`) ? "" : " hidden"}>
@@ -377,6 +410,7 @@
               const cs = [].concat(act.corrections || [], act.correction || []);
               return cs.length ? `<details class="corr"><summary>Correction — à ouvrir seulement après avoir essayé !</summary><div class="btns" style="margin:10px 0 0">${cs.map(c => btn(c)).join("")}</div></details>` : "";
             })()}
+            <p class="question-prof no-print">💬 Une question ? <a href="${U.esc(SITE.ent || "https://enthdf.fr")}" target="_blank" rel="noopener">Écris à ton professeur par la messagerie de l'ENT ↗</a></p>
           </div>
         </article>`).join("")}
       </section>
@@ -433,6 +467,11 @@
       U.$$(`[data-recopier="${key}"], [data-trace="${key}"]`).forEach(el => el.hidden = !voir);
       U.$$(`[data-verrou="${key}"], [data-fini="${key}"]`).forEach(el => el.hidden = voir);
     }
+
+    U.$("#app").addEventListener("toggle", e => {
+      const d = e.target; if (!d.matches?.("details.pouce") || !d.open) return;
+      const suivant = d.parentElement.querySelector(`[data-pouce="${+d.dataset.pouce + 1}"]`); if (suivant) suivant.hidden = false;
+    }, true);
 
     U.$("#app").addEventListener("change", e => {
       const t = e.target;
