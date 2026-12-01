@@ -8,13 +8,13 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0A1020">
 <title>Mon cahier — TechnoC203</title>
-<link rel="stylesheet" href="assets/css/polices.css?v=20261201063036">
-<link rel="stylesheet" href="assets/css/style.css?v=20261201063036">
-<link rel="stylesheet" href="assets/css/cahier.css?v=20261201063036">
-<script src="assets/js/site.js?v=20261201063036"></script>
-<script src="assets/js/data/chapitres/liste.js?v=20261201063036"></script>
-<script src="assets/js/data/visibilite.js?v=20261201063036"></script>
-<script src="assets/js/data/cahier.js?v=20261201063036"></script>
+<link rel="stylesheet" href="assets/css/polices.css?v=20261201070351">
+<link rel="stylesheet" href="assets/css/style.css?v=20261201070351">
+<link rel="stylesheet" href="assets/css/cahier.css?v=20261201070351">
+<script src="assets/js/site.js?v=20261201070351"></script>
+<script src="assets/js/data/chapitres/liste.js?v=20261201070351"></script>
+<script src="assets/js/data/visibilite.js?v=20261201070351"></script>
+<script src="assets/js/data/cahier.js?v=20261201070351"></script>
 </head>
 <body>
 <main>
@@ -28,6 +28,7 @@
     <div class="ctabs" role="tablist" id="tabs"></div>
     <div class="cactions">
       <span class="saved" id="saved" aria-live="polite"></span>
+      <button class="btn small rendre-btn" id="rendre" type="button">📨 Rendre mon travail</button>
       <button class="btn small" id="pdfChap" type="button">PDF de ce chapitre</button>
       <button class="btn small ghost" id="pdfTout" type="button">PDF du cahier complet</button>
       <details class="more">
@@ -43,8 +44,23 @@
   <p class="pdf-hint noprint">Pour le PDF : dans la fenêtre qui s'ouvre, choisis <b>« Enregistrer au format PDF »</b> comme imprimante. Tu changes d'ordinateur ? Utilise <b>•••</b> pour sauvegarder ta progression (cahier, activités, corrections) dans un fichier.</p>
 
   <div id="cahier"></div>
+
+  <dialog class="rendre-dlg" id="rendreDlg" aria-labelledby="rendreTitre">
+    <form method="dialog" class="rd-fermer"><button aria-label="Fermer">✕</button></form>
+    <h2 id="rendreTitre">📨 Rendre mon travail</h2>
+    <p class="rd-intro">Tu travailles à distance ? Envoie ton cahier à ton professeur en 3 étapes.</p>
+    <ol class="rd-etapes">
+      <li><b>Vérifie ton nom</b> sur la couverture du cahier. <span id="rdNom"></span></li>
+      <li><b>Fais le PDF</b> de <span id="rdChap">ce chapitre</span> : choisis « Enregistrer au format PDF » comme imprimante.
+        <div><button class="btn small" type="button" id="rdPdf">Faire le PDF</button></div></li>
+      <li><b>Envoie-le par la messagerie de l'ENT</b> : nouveau message à R. ALBA, avec ce titre, et le fichier PDF en pièce jointe.
+        <div class="rd-objet"><code id="rdObjet"></code><button class="btn small ghost" type="button" id="rdCopier">Copier le titre</button></div>
+        <div><a class="btn small" id="rdEnt" target="_blank" rel="noopener">Ouvrir l'ENT ↗</a></div></li>
+    </ol>
+    <p class="rd-note">Tes réponses restent aussi enregistrées sur cet appareil.</p>
+  </dialog>
 </main>
 
-<script src="assets/js/cahier.js?v=20261201063036"></script>
+<script src="assets/js/cahier.js?v=20261201070351"></script>
 </body>
 </html>

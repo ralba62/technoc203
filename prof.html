@@ -9,14 +9,15 @@
 <meta name="theme-color" content="#0A1020">
 <meta name="robots" content="noindex, nofollow">
 <title>Espace enseignant — TechnoC203</title>
-<link rel="stylesheet" href="assets/css/polices.css?v=20261201063036">
-<link rel="stylesheet" href="assets/css/style.css?v=20261201063036">
-<script src="assets/js/site.js?v=20261201063036"></script>
-<script src="assets/js/verrou.js?v=20261201063036"></script>
-<script src="assets/js/data/chapitres/liste.js?v=20261201063036"></script>
-<script src="assets/js/data/visibilite.js?v=20261201063036"></script>
-<script src="assets/js/data/semaine.js?v=20261201063036"></script>
-<script src="assets/js/data/corrections.js?v=20261201063036"></script>
+<link rel="stylesheet" href="assets/css/polices.css?v=20261201070351">
+<link rel="stylesheet" href="assets/css/style.css?v=20261201070351">
+<script src="assets/js/site.js?v=20261201070351"></script>
+<script src="assets/js/verrou.js?v=20261201070351"></script>
+<script src="assets/js/data/chapitres/liste.js?v=20261201070351"></script>
+<script src="assets/js/data/visibilite.js?v=20261201070351"></script>
+<script src="assets/js/data/semaine.js?v=20261201070351"></script>
+<script src="assets/js/data/corrections.js?v=20261201070351"></script>
+<script src="assets/js/data/corrections-ouvertes.js?v=20261201070351"></script>
 <style>
   .login{max-width:460px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:24px}
   .login input, .codes input, .codes textarea{font:500 15px var(--f-mono); color:var(--ink); background:var(--bg); border:1px solid var(--line-2); border-radius:9px; padding:8px 12px; width:100%}
@@ -34,6 +35,7 @@
     background:color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter:blur(10px); border:1px solid var(--line); border-radius:14px}
   .ptabs [role=tab]{display:inline-flex; gap:8px; align-items:center; font:600 15px var(--f-display); color:var(--muted); background:transparent; border:1px solid transparent; border-radius:10px; padding:9px 14px; cursor:pointer}
   .ptabs [role=tab] .ico{width:17px; height:17px}
+  .codes label.ouv{display:flex; gap:6px; align-items:center; margin-top:8px; font-size:13.5px; color:var(--ok); cursor:pointer}
   .ptabs [role=tab]:hover{color:var(--ink); background:var(--surface-2)}
   .ptabs [role=tab][aria-selected=true]{color:var(--accent); background:color-mix(in srgb, var(--accent) 12%, transparent); border-color:color-mix(in srgb, var(--accent) 40%, transparent)}
   .pcount{font:500 11.5px var(--f-mono); color:var(--muted); background:var(--surface-2); border:1px solid var(--line); border-radius:6px; padding:2px 7px}
@@ -106,12 +108,17 @@
         <button class="btn ghost" id="print">Imprimer la liste des codes</button>
         <button class="btn ghost" id="regen">Nouveaux codes pour toutes les activités</button>
       </div>
+      <div class="note" style="margin:0 0 14px"><b>Élèves à distance :</b> cochez « Ouverte à tous » sur une correction, puis cliquez sur
+        <button class="btn small" id="pubouv">${ICONS.signal} Publier les corrections ouvertes</button>
+        : elle s'ouvre alors sans code pour tous les élèves (son code devient public). Décochez et republiez pour la refermer.
+        <span class="pcount" id="countOuv"></span></div>
       <table class="codes"><thead><tr><th>Activité</th><th>Code élève</th><th class="files">Fichiers de correction (« Libellé | adresse », un par ligne)</th></tr></thead><tbody>
       ${lignes.map((l, i) => {
         let h = "";
         if (l.chapitre !== chap){ chap = l.chapitre; h += `<tr class="chap"><td colspan="2">${U.esc(chap)}</td><td class="files"><button class="btn small ghost" data-same="${U.esc(l.chId)}">Même code pour tout le chapitre</button></td></tr>`; }
         return h + `<tr><td>${U.esc(l.titre)}${l.orphelin ? `<div class="warn">⚠ activité introuvable (titre modifié ?) — sera supprimée</div>` : ""}</td>
-          <td class="code"><input data-i="${i}" data-f="code" value="${U.esc(l.code)}" placeholder="(aucune)"> <button class="btn small ghost" data-new="${i}" style="margin-top:6px">Nouveau code</button></td>
+          <td class="code"><input data-i="${i}" data-f="code" value="${U.esc(l.code)}" placeholder="(aucune)"> <button class="btn small ghost" data-new="${i}" style="margin-top:6px">Nouveau code</button>
+            ${l.orphelin ? "" : `<label class="ouv"><input type="checkbox" data-ouv="${U.esc(l.cle)}"${ouvertes[l.cle] ? " checked" : ""}> Ouverte à tous</label>`}</td>
           <td class="files"><textarea data-i="${i}" data-f="liens" placeholder="Correction | docs/corrections/xxxx-fichier.pdf">${U.esc(liensTexte(l.liens))}</textarea></td></tr>`;
       }).join("")}</tbody></table>
 
@@ -131,6 +138,7 @@
 
     renderVis();
     renderSem();
+    compterOuv();
     montrer(onglet);
     compter();
     etatCle();
@@ -148,6 +156,36 @@
       if (b.id === "ghkey") demanderCle(true);
     };
   }
+
+  /* ---------- Corrections ouvertes à tous (élèves à distance) ---------- */
+  const ouvertes = { ...(window.CORRECTIONS_OUVERTES || {}) };
+  const compterOuv = () => { const el = U.$("#countOuv"); if (el) el.textContent = Object.keys(ouvertes).length ? `${Object.keys(ouvertes).length} ouverte(s) à tous` : ""; };
+  document.addEventListener("change", e => {
+    const c = e.target.closest("[data-ouv]"); if (!c) return;
+    if (c.checked) ouvertes[c.dataset.ouv] = true; else delete ouvertes[c.dataset.ouv];
+    compterOuv();
+  });
+  document.addEventListener("click", async e => {
+    if (!e.target.closest("#pubouv")) return;
+    const lignesOuv = [], sansCode = [];
+    Object.keys(ouvertes).forEach(cle => {
+      const l = lignes.find(x => x.cle === cle && !x.orphelin);
+      if (l && l.code.trim() && l.liens.length) lignesOuv.push(`  ${JSON.stringify(cle)}: ${JSON.stringify(l.code.trim())},   // ${l.titre}`);
+      else sansCode.push(l ? l.titre : cle);
+    });
+    if (sansCode.length && !confirm("Ces activités n'ont pas de code ou de fichier de correction et ne seront pas ouvertes :\n- " + sansCode.join("\n- ") + "\n\nContinuer ?")) return;
+    const txt = `/* ==========================================================
+   CORRECTIONS OUVERTES À TOUS — fichier généré par la page enseignant (prof.html),
+   onglet « Codes des corrections », case « Ouverte à tous ».
+   Une correction listée ici s'ouvre sans code pour tous les élèves.
+   Clé = identifiant de l'activité, valeur = son code (rendu public volontairement).
+   ========================================================== */
+window.CORRECTIONS_OUVERTES = {
+${lignesOuv.join("\n")}
+};
+`;
+    await publier("assets/js/data/corrections-ouvertes.js", txt, "Corrections ouvertes à tous", U.$("#pubouv"));
+  });
 
   /* ---------- Onglets ---------- */
   let onglet = ["#codes", "#sem"].includes(location.hash) ? location.hash.slice(1) : "vis";

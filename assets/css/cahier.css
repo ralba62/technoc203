@@ -293,3 +293,19 @@
   .feuille{padding-bottom:0}
   .cahier-bar{display:none !important}
 }
+
+/* ---------- Rendre mon travail ---------- */
+.rendre-btn{background:var(--ok); border-color:var(--ok); color:#06210f}
+.rendre-dlg{max-width:560px; width:calc(100% - 32px); border:1px solid var(--line-2); border-radius:18px; padding:22px 24px; background:var(--surface); color:var(--ink); box-shadow:0 30px 80px -20px rgba(0,0,0,.6)}
+.rendre-dlg::backdrop{background:rgba(0,0,0,.55)}
+.rendre-dlg h2{margin:0 0 6px; font-size:22px}
+.rd-fermer{position:absolute; right:12px; top:10px; margin:0}
+.rd-fermer button{border:0; background:none; color:var(--muted); font-size:20px; cursor:pointer}
+.rd-intro{margin:0 0 12px; color:var(--muted)}
+.rd-etapes{margin:0; padding-left:22px; display:grid; gap:14px; font-size:15.5px}
+.rd-etapes li > div{margin-top:8px}
+.rd-objet{display:flex; gap:8px; align-items:center; flex-wrap:wrap}
+.rd-objet code{padding:6px 10px; border-radius:8px; background:var(--bg); border:1px solid var(--line-2); font-size:14px}
+.rd-alerte{color:var(--ko); font-weight:600}
+.rd-note{margin:16px 0 0; color:var(--muted); font-size:13.5px}
+@media print{ .rendre-dlg{display:none !important} }

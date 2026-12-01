@@ -261,7 +261,7 @@
       <div class="act-band"><div class="n">Situation<b>?</b></div><div class="t"><small>${U.esc(c.site.num)}</small><h2>La situation de départ</h2></div></div>
       ${c.situation.map(bloc).join("")}</article>`;
     c.visibles.forEach(a => {
-      h += `<article class="feuille" ${style(c)}>
+      h += `<article class="feuille" ${style(c)} data-cle="${U.esc(U.cleActivite(c.id, a.site || a.titre))}">
         <div class="act-band"><div class="n">Activité<b>${a._n}</b></div><div class="t"><small>${U.esc(c.site.num)} · ${U.esc(a.partie || c.site.titre)}</small><h2>${U.esc(a.titre)}</h2></div></div>
         ${a.blocs.map(bloc).join("")}
         ${a.bilan ? bilan(a.bilan) : ""}
@@ -319,8 +319,9 @@
   const ajusterTout = () => U.$$(".panel.actif .ecrire, .impression-tout .ecrire").forEach(ajuster);
 
   dessinerOnglets();
-  const depart = (location.hash || "").slice(1);
+  const [depart, cleDepart] = decodeURIComponent((location.hash || "").slice(1)).split("~");
   montrer(depart || (chapitres.find(c => c.site.statut === "en-cours") || chapitres[0] || { id:"couverture" }).id);
+  if (cleDepart) setTimeout(() => U.$(`.panel.actif [data-cle="${CSS.escape(cleDepart)}"]`)?.scrollIntoView({ block:"start" }), 120);   // venant d'une activité du site
 
   tabs.addEventListener("click", e => { const b = e.target.closest("[data-p]"); if (b) montrer(b.dataset.p, true); });
 
@@ -357,6 +358,26 @@
     });
   }
   U.$("#pdfChap").onclick = () => imprimer("chap");
+
+  /* ---------- Rendre mon travail (élève à distance) ---------- */
+  const dlg = U.$("#rendreDlg");
+  function ouvrirRendre(){
+    const c = chapitres.find(x => x.id === actif);
+    const nom = [val("identite:prenom"), val("identite:nom")].filter(Boolean).join(" ");
+    U.$("#rdNom").innerHTML = nom ? `✓ ${U.esc(nom)}` : `<span class="rd-alerte">Ton nom n'est pas rempli.</span> <a href="#couverture" id="rdVersCouv">Aller à la couverture</a>`;
+    U.$("#rdChap").textContent = c ? `${c.site.num} (${c.site.titre})` : "ton cahier complet";
+    U.$("#rdObjet").textContent = `Techno – ${c ? c.site.num : "Cahier complet"} – ${nom || "Prénom NOM"}`;
+    U.$("#rdEnt").href = SITE.ent || "https://enthdf.fr";
+    dlg.showModal();
+  }
+  U.$("#rendre").onclick = ouvrirRendre;
+  U.$("#rdPdf").onclick = () => { dlg.close(); imprimer(chapitres.some(x => x.id === actif) ? "chap" : "tout"); };
+  U.$("#rdCopier").onclick = async e => {
+    try { await navigator.clipboard.writeText(U.$("#rdObjet").textContent); e.target.textContent = "Copié ✓"; } catch(err){ e.target.textContent = "Sélectionne et copie le titre"; }
+    setTimeout(() => e.target.textContent = "Copier le titre", 2000);
+  };
+  dlg.addEventListener("click", e => { if (e.target.id === "rdVersCouv"){ e.preventDefault(); dlg.close(); montrer("couverture", true); } });
+  if (new URLSearchParams(location.search).has("rendre")) setTimeout(ouvrirRendre, 300);
   U.$("#pdfTout").onclick = () => imprimer("tout");
 
   /* ---------- sauvegarde dans un fichier / reprise / effacement ---------- */

@@ -34,6 +34,8 @@ CHAPITRES.push({
   illusProbleme: { src:"assets/img/cahier/ch1-situation-lea.jpg", alt:"Le PC de Léa envoie des paquets vers le serveur Pronote : plusieurs chemins sont possibles à travers Internet, l'un est bloqué." },
 
   logiciels: [
+    { nom:"Parcours ELEA du chapitre", icone:"play", url:"https://hdf-62-13-14.elea.apps.education.fr/course/view.php?id=923",
+      note:"Les vidéos et documents du chapitre sur ELEA. Connecte-toi d'abord à l'ENT si ELEA le demande." },
     { nom:"Filius", logo:"assets/img/logos/lernsoftware-filius-9805d-96.png", icone:"network", url:"https://lernsoftware-filius.de/Herunterladen",
       note:"Simulateur de réseau gratuit. Sous Windows, prends l'installateur « with JRE » (Java inclus). Sur Mac, il faut d'abord installer Java." },
     { nom:"Filius II en ligne (bêta)", logo:"assets/img/logos/filius-ii-a083e-96.png", icone:"network", url:"https://filius-ii.net",
@@ -49,12 +51,13 @@ CHAPITRES.push({
       illustration: { src:"assets/img/ch1/activite1-ip-debit-routage.svg", alt:"Le PC de Léa (adresse IP privée 192.168.1.25) passe par le routeur et sa table de routage, puis par Internet, jusqu'au serveur Pronote (adresse IP publique 203.0.113.10). Le débit mesure la quantité de données par seconde." },
       docs: [{ label:"Fiche de l'activité 1", url:"docs/ch1/activite1-chemins-info.pdf" }],
       outils: [
+        { label:"Vidéos ressources sur ELEA", url:"https://hdf-62-13-14.elea.apps.education.fr/course/view.php?id=923" },
         { label:"Aide : réseau, routage, débit", url:"applis/aide-reseau-routage-debit.html" },
         { label:"Fiche : adresse IP et tables de routage", url:"docs/SFC1p-le-role-et-la-structure-dune-adresse-IP-des-tables-de-routage.pdf", source:"ac-bordeaux" },
         { label:"Fiche : le débit", url:"docs/SFC1q-le-debit-et-les-ordres-de-grandeur-associes.pdf", source:"ac-bordeaux" },
       ],
       chezMoi: [
-        "Télécharge et imprime (ou recopie) la <b>fiche de l'activité 1</b>.",
+        "Ouvre la <b>fiche de l'activité 1</b> et réponds dans <b>ton cahier en ligne</b> (bouton ✏️ ci-dessus) : pas besoin d'imprimer.",
         "Regarde les <b>vidéos ressources</b> dans l'application <b>ELEA</b> de l'ENT.",
         "Réponds aux questions 1.a à 1.d : adresse IP, table de routage, unités de débit.",
         "Réponds aux questions 2.a à 2.c en t'aidant de l'<b>aide réseau</b> et des deux fiches de connaissances.",
@@ -74,6 +77,7 @@ CHAPITRES.push({
         { label:"Fiche de l'activité 2", url:"docs/ch1/activite2-filius.pdf" },
       ],
       outils: [
+        { label:"Vidéos Filius sur ELEA", url:"https://hdf-62-13-14.elea.apps.education.fr/course/view.php?id=923" },
         { label:"Télécharger Filius", url:"https://lernsoftware-filius.de/Herunterladen" },
         { label:"Filius II en ligne (bêta)", url:"https://filius-ii.net" },
       ],

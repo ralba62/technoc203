@@ -8,4 +8,4 @@ window.CHAPITRES = [];
   "chap1",
   "chap2",
   "projet-br",
-].forEach(f => document.write(`<script src="assets/js/data/chapitres/${f}.js?v=20261201063036"><\/script>`));
+].forEach(f => document.write(`<script src="assets/js/data/chapitres/${f}.js?v=20261201070351"><\/script>`));

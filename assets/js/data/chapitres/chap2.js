@@ -13,6 +13,8 @@ CHAPITRES.push({
   illusProbleme: { src:"assets/img/ch2/probleme-menaces.svg", alt:"Un bouclier protège des menaces : hameçonnage, rançongiciel, virus, usurpation d'identité." },
 
   logiciels: [
+    { nom:"Parcours ELEA du chapitre", icone:"play", url:"https://hdf-62-13-14.elea.apps.education.fr/course/view.php?id=1071",
+      note:"Les documents du chapitre sur ELEA. Connecte-toi d'abord à l'ENT si ELEA le demande." },
     { nom:"Mission mot de passe", icone:"lock", url:"applis/mission-mot-de-passe.html",
       note:"L'appli de l'activité 2, directement dans le navigateur. Ne tape jamais un vrai mot de passe dedans." },
     { nom:"48 h après l'attaque", icone:"signal", url:"https://ralba62.github.io/cyber-48h/",
@@ -26,6 +28,7 @@ CHAPITRES.push({
       illustration: { src:"assets/img/cahier/ch2-schema-pharming.jpg", alt:"Schéma d'une attaque par pharming : l'utilisateur est redirigé vers un faux site." },
       docs: [{ label:"Fiche de l'activité 1", url:"docs/ch2/activite1-menaces-cyberespace.pdf" }],
       outils: [
+        { label:"Documents de l'activité sur ELEA", url:"https://hdf-62-13-14.elea.apps.education.fr/course/view.php?id=1071" },
         { label:"Fiche : cybersécurité et données personnelles", url:"docs/OST1l-Cybersecurite-protection-des-donnees-personnelles-traces-numeriques-identification-authentification-respect-de-la-propriete-intellectuelle.pdf", source:"ac-bordeaux" },
         { label:"Fiche : cyberviolence", url:"docs/OST1m-Cyberviolence-usurpation-didentite-usage-detourne.pdf", source:"ac-bordeaux" },
         { label:"Cybermalveillance.gouv.fr", url:"https://www.cybermalveillance.gouv.fr" },
@@ -71,7 +74,7 @@ CHAPITRES.push({
       docs: [{ label:"Carnet d'enquête (fiche de l'activité 3)", url:"docs/ch2/activite3-carnet-enquete-48h.pdf" }],
       outils: [{ label:"Lancer l'appli « 48 h après l'attaque »", url:"https://ralba62.github.io/cyber-48h/" }],
       chezMoi: [
-        "Télécharge et imprime (ou recopie) le <b>carnet d'enquête</b>.",
+        "Ouvre le <b>carnet d'enquête</b> et remplis-le dans <b>ton cahier en ligne</b> (bouton ✏️ ci-dessus), ou imprime-le si tu préfères.",
         "Ouvre l'appli <b>« 48 h après l'attaque »</b> : le collège a été piraté, tu suis Claude pendant 48 h.",
         "Quand l'appli affiche <b>« À noter sur la fiche »</b>, recopie l'information dans la case indiquée (1A, 1B…). Le bouton <b>« Mes notes »</b> permet de la revoir.",
         "À la fin de chaque chapitre, recopie la <b>clé</b> affichée à droite du titre : elle ne s'affiche qu'une fois et sert à ouvrir le dossier d'enquête.",
