@@ -374,20 +374,36 @@
   const dlg = U.$("#rendreDlg");
   function ouvrirRendre(){
     const c = chapitres.find(x => x.id === actif);
-    const nom = [val("identite:prenom"), val("identite:nom")].filter(Boolean).join(" ");
-    U.$("#rdNom").innerHTML = nom ? `✓ ${U.esc(nom)}` : `<span class="rd-alerte">Ton nom n'est pas rempli.</span> <a href="#couverture" id="rdVersCouv">Aller à la couverture</a>`;
+    U.$("#rdNomF").value = val("identite:nom");
+    U.$("#rdPrenomF").value = val("identite:prenom");
+    U.$("#rdClasseF").innerHTML = `<option value="">—</option>` + CA.classes.map(x => `<option${val("identite:classe") === x ? " selected" : ""}>${U.esc(x)}</option>`).join("");
+    majIdent();
     U.$("#rdChap").textContent = c ? `${c.site.num} (${c.site.titre})` : "ton cahier complet";
-    U.$("#rdObjet").textContent = `Techno – ${c ? c.site.num : "Cahier complet"} – ${nom || "Prénom NOM"}`;
     U.$("#rdEnt").href = SITE.ent || "https://enthdf.fr";
     dlg.showModal();
   }
   U.$("#rendre").onclick = ouvrirRendre;
+  // page de garde remplie depuis la fenêtre : mêmes réponses que la couverture du cahier
+  function majIdent(){
+    const nom = [val("identite:prenom"), val("identite:nom")].filter(Boolean).join(" ");
+    const manque = [!val("identite:nom") && "nom", !val("identite:prenom") && "prénom", !val("identite:classe") && "classe"].filter(Boolean);
+    U.$("#rdNom").innerHTML = manque.length ? `<span class="rd-alerte">à compléter : ${manque.join(", ")}</span>` : `<span class="rd-ok">✓ c'est fait</span>`;
+    const c = chapitres.find(x => x.id === actif);
+    U.$("#rdObjet").textContent = `Techno – ${c ? c.site.num : "Cahier complet"} – ${nom || "Prénom NOM"}${val("identite:classe") ? " – " + val("identite:classe") : ""}`;
+  }
+  [["#rdNomF", "identite:nom"], ["#rdPrenomF", "identite:prenom"], ["#rdClasseF", "identite:classe"]].forEach(([sel, k]) => {
+    U.$(sel).addEventListener(sel === "#rdClasseF" ? "change" : "input", e => {
+      const v = e.target.value.trim();
+      if (v) rep[k] = e.target.value; else delete rep[k];
+      U.$$(`[data-k="${k}"]`).forEach(el => { el.value = rep[k] || ""; });   // la couverture suit
+      sauver(); majIdent();
+    });
+  });
   U.$("#rdPdf").onclick = () => { dlg.close(); imprimer(chapitres.some(x => x.id === actif) ? "chap" : "tout"); };
   U.$("#rdCopier").onclick = async e => {
     try { await navigator.clipboard.writeText(U.$("#rdObjet").textContent); e.target.textContent = "Copié ✓"; } catch(err){ e.target.textContent = "Sélectionne et copie le titre"; }
     setTimeout(() => e.target.textContent = "Copier le titre", 2000);
   };
-  dlg.addEventListener("click", e => { if (e.target.id === "rdVersCouv"){ e.preventDefault(); dlg.close(); montrer("couverture", true); } });
   if (new URLSearchParams(location.search).has("rendre")) setTimeout(ouvrirRendre, 300);
   U.$("#pdfTout").onclick = () => imprimer("tout");
 

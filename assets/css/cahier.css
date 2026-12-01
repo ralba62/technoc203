@@ -314,3 +314,9 @@
 .vers-consignes{display:inline-block; margin-top:6px; font:600 13px var(--f-mono); color:var(--k); text-decoration:none}
 .vers-consignes:hover{text-decoration:underline}
 @media print{ .vers-consignes{display:none !important} }
+
+.rd-ident{display:grid; grid-template-columns:1fr 1fr 110px; gap:8px; margin-top:8px}
+.rd-ident label{display:grid; gap:3px; font:600 12.5px var(--f-mono); color:var(--muted)}
+.rd-ident input, .rd-ident select{font:500 15px var(--f-body); color:var(--ink); background:var(--bg); border:1px solid var(--line-2); border-radius:8px; padding:7px 9px; width:100%}
+.rd-ok{color:var(--ok); font-weight:600}
+@media (max-width:520px){ .rd-ident{grid-template-columns:1fr 1fr} .rd-ident label:last-child{grid-column:1 / -1} }

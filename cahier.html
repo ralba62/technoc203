@@ -8,13 +8,13 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0A1020">
 <title>Mon cahier — TechnoC203</title>
-<link rel="stylesheet" href="assets/css/polices.css?v=20261201070932">
-<link rel="stylesheet" href="assets/css/style.css?v=20261201070932">
-<link rel="stylesheet" href="assets/css/cahier.css?v=20261201070932">
-<script src="assets/js/site.js?v=20261201070932"></script>
-<script src="assets/js/data/chapitres/liste.js?v=20261201070932"></script>
-<script src="assets/js/data/visibilite.js?v=20261201070932"></script>
-<script src="assets/js/data/cahier.js?v=20261201070932"></script>
+<link rel="stylesheet" href="assets/css/polices.css?v=20261201071156">
+<link rel="stylesheet" href="assets/css/style.css?v=20261201071156">
+<link rel="stylesheet" href="assets/css/cahier.css?v=20261201071156">
+<script src="assets/js/site.js?v=20261201071156"></script>
+<script src="assets/js/data/chapitres/liste.js?v=20261201071156"></script>
+<script src="assets/js/data/visibilite.js?v=20261201071156"></script>
+<script src="assets/js/data/cahier.js?v=20261201071156"></script>
 </head>
 <body>
 <main>
@@ -50,7 +50,12 @@
     <h2 id="rendreTitre">📨 Rendre mon travail</h2>
     <p class="rd-intro">Tu travailles à distance ? Envoie ton cahier à ton professeur en 3 étapes.</p>
     <ol class="rd-etapes">
-      <li><b>Vérifie ton nom</b> sur la couverture du cahier. <span id="rdNom"></span></li>
+      <li><b>Complète la page de garde</b> : <span id="rdNom"></span>
+        <div class="rd-ident">
+          <label>Nom<input id="rdNomF" autocomplete="family-name"></label>
+          <label>Prénom<input id="rdPrenomF" autocomplete="given-name"></label>
+          <label>Classe<select id="rdClasseF"></select></label>
+        </div></li>
       <li><b>Fais le PDF</b> de <span id="rdChap">ce chapitre</span> : choisis « Enregistrer au format PDF » comme imprimante.
         <div><button class="btn small" type="button" id="rdPdf">Faire le PDF</button></div></li>
       <li><b>Envoie-le par la messagerie de l'ENT</b> : nouveau message à R. ALBA, avec ce titre, et le fichier PDF en pièce jointe.
@@ -61,6 +66,6 @@
   </dialog>
 </main>
 
-<script src="assets/js/cahier.js?v=20261201070932"></script>
+<script src="assets/js/cahier.js?v=20261201071156"></script>
 </body>
 </html>
