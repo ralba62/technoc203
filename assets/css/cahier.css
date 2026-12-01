@@ -33,7 +33,7 @@
 /* ---------- la feuille ---------- */
 .panel{display:none}
 .panel.actif, .impression-tout .panel{display:block}
-.feuille{scroll-margin-top:200px; --k:#0A84C6; --k-clair:color-mix(in srgb, var(--k) 10%, #fff);
+.feuille{color-scheme:light; scroll-margin-top:200px; --k:#0A84C6; --k-clair:color-mix(in srgb, var(--k) 10%, #fff);
   position:relative; max-width:860px; margin:0 auto 30px; padding:46px 52px 50px 92px;
   background-color:var(--papier); color:var(--encre); border-radius:4px 10px 10px 4px;
   background-image:linear-gradient(var(--carreau) 1px, transparent 1px), linear-gradient(90deg, var(--carreau) 1px, transparent 1px);
@@ -244,6 +244,7 @@
   .retenir{grid-column:1}
 }
 
+.ecrire-imp{display:none}
 /* ---------- impression / PDF ---------- */
 /* pied de page du PDF : mention discrète à gauche, pagination à droite
    (les marges personnalisées remplacent l'en-tête et le pied de page du navigateur) */
@@ -273,9 +274,11 @@
   .fiches-titre{break-before:page}
   .feuille::before{left:15mm}
   .feuille::after{display:none}
-  .couv{min-height:272mm; padding-top:12mm; page:couverture}
-  .couv-chap{height:272mm; overflow:hidden}
-  .cc-art{max-width:150mm; margin:16px auto 6px}
+  .couv{min-height:0; padding-top:10mm; page:couverture}
+  .couv-chap{height:auto; overflow:visible}
+  .cc-art{max-width:120mm; margin:10px auto 4px}
+  .cc-art svg, .cc-art img{max-height:70mm; width:auto; max-width:100%}
+  .cc-sommaire li{break-inside:avoid}
   .cc-num .big{font-size:120px}
   .couv-chap .bande{border-radius:0}
   .fiche a{display:none}
@@ -292,6 +295,21 @@
   .fiche img{max-height:245mm; width:auto; max-width:100%; margin:0 auto}
   .feuille{padding-bottom:0}
   .cahier-bar{display:none !important}
+  /* papier : couleurs claires partout, zones de réponse blanches et lignées */
+  :root, html, body{color-scheme:light only}
+  .ecrire, .champ, .lettre, textarea, input, select{background-color:#fff !important; color:#1f2a44 !important; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+  .ecrire{display:none !important}
+  .ecrire-imp{display:block !important; padding:0 6px; font:21px/32px var(--f-main); color:var(--stylo, #1d4ed8); white-space:pre-wrap; overflow-wrap:anywhere;
+    background:repeating-linear-gradient(to bottom, #fff 0 31px, #c9d3e6 31px 32px); -webkit-print-color-adjust:exact; print-color-adjust:exact; break-inside:avoid}
+  /* chaque activité commence sur une nouvelle page, jamais un titre seul en bas de page */
+  .feuille:not(.couv){break-before:page}
+  .fiches-titre{break-before:auto !important}
+  .bilan{overflow:visible; break-inside:auto}
+  .bilan .notion{break-inside:auto}
+  .bilan .notion p, .bilan .notion li, .bilan .retenir{break-inside:avoid}
+  .bilan-head{border-radius:13px 13px 0 0}
+  .act-band, .bilan-head, .b-partie, .q-enonce, .corr-cahier figcaption{break-after:avoid}
+  .q, .bloc-q, .tab, table, tr{break-inside:avoid}
 }
 
 /* ---------- Rendre mon travail ---------- */

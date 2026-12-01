@@ -159,7 +159,8 @@
 
   /* ---------- champs de réponse ---------- */
   const val = k => rep[k] ?? "";
-  const ecrire = (k, n) => `<textarea class="ecrire" data-k="${k}" rows="${n}" style="min-height:${n * 32}px" aria-label="Ta réponse">${U.esc(val(k))}</textarea>`;
+  // la zone de saisie + sa copie en texte, visible seulement à l'impression (Safari en mode sombre imprime les zones de saisie en noir)
+  const ecrire = (k, n) => `<textarea class="ecrire" data-k="${k}" rows="${n}" style="min-height:${n * 32}px" aria-label="Ta réponse">${U.esc(val(k))}</textarea><div class="ecrire-imp" aria-hidden="true" style="min-height:${n * 32}px">${U.esc(val(k))}</div>`;
   const champ = (k, label, attrs = "") => `<input class="champ" data-k="${k}" value="${U.esc(val(k))}" aria-label="${U.esc(label)}" autocomplete="off" ${attrs}>`;
 
   function reponse(q){
@@ -363,7 +364,11 @@
   });
   corrInit();
   window.addEventListener("storage", e => { if (e.key === CODES) corrInit(); });
-  window.addEventListener("beforeprint", () => document.querySelectorAll(".corr-cahier.ouverte.choisi details").forEach(d => d.open = true));   // la correction choisie s'imprime   // débloquée sur le site, dans l'autre onglet
+  window.addEventListener("beforeprint", () => document.querySelectorAll(".corr-cahier.ouverte.choisi details").forEach(d => d.open = true));
+  // toutes les images chargées avant l'impression (sinon celles jamais affichées à l'écran manquent dans le PDF)
+  const imagesPretes = () => document.querySelectorAll('#cahier img[loading="lazy"]').forEach(i => i.loading = "eager");
+  window.addEventListener("beforeprint", imagesPretes);
+  document.addEventListener("click", e => { if (e.target.closest("#pdfChap, #pdfTout, #pdfAct, [data-imprimer]")) imagesPretes(); }, true);
 
   function dessinerOnglets(){
     tabs.innerHTML = `<button role="tab" type="button" data-p="couverture" style="--k:#0B1426"><span class="num">★</span><b>Couverture</b></button>`
@@ -415,7 +420,7 @@
   root.addEventListener("input", e => {
     const el = e.target, k = el.dataset && el.dataset.k;
     if (!k) return;
-    if (el.classList.contains("ecrire")) ajuster(el);
+    if (el.classList.contains("ecrire")){ ajuster(el); if (el.nextElementSibling?.classList.contains("ecrire-imp")) el.nextElementSibling.textContent = el.value; }
     if (el.classList.contains("lettre")) el.value = el.value.toUpperCase();
     const v = el.type === "checkbox" ? el.checked : el.value;
     if (v === "" || v === false) delete rep[k]; else rep[k] = v;
