@@ -30,6 +30,9 @@ const NAV = [
   try { t = localStorage.getItem("theme"); } catch(e){}
   if (!t) t = "dark"; // le site est pensé en sombre ; le bouton permet de passer en clair
   document.documentElement.dataset.theme = t;
+  // lecture facilitée : "" (normale) | "lisible" (Atkinson Hyperlegible) | "dys" (OpenDyslexic)
+  let l = ""; try { l = localStorage.getItem("lecture") || ""; } catch(e){}
+  if (l) document.documentElement.dataset.lecture = l;
 })();
 
 /* ---------- Outils partagés ---------- */
@@ -117,9 +120,37 @@ function buildChrome(){
       <nav class="nav" aria-label="Navigation principale">
         ${NAV.map(n => `<a href="${n.href}"${n.href === here ? ' aria-current="page"' : ""}>${n.label}</a>`).join("")}
       </nav>
+      <a class="icon-btn recherche-btn" href="recherche.html" aria-label="Rechercher sur le site" title="Rechercher sur le site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+      <div class="lecture-box">
+        <button class="icon-btn lecture-btn" type="button" aria-label="Lecture facilitée" aria-haspopup="true" aria-expanded="false" title="Lecture facilitée"><span aria-hidden="true">Aa</span></button>
+        <div class="lecture-menu" hidden role="menu">
+          <p>Lecture</p>
+          <button type="button" role="menuitemradio" data-lecture="">Normale</button>
+          <button type="button" role="menuitemradio" data-lecture="lisible">Facilitée : police très lisible</button>
+          <button type="button" role="menuitemradio" data-lecture="dys" class="dys">Facilitée : police pour la dyslexie</button>
+        </div>
+      </div>
       <button class="icon-btn theme-btn" aria-label="Changer de thème"></button>
     </div>`;
   document.body.prepend(header);
+  (function lecture(){
+    const box = header.querySelector(".lecture-box"), btn = box.querySelector(".lecture-btn"), menu = box.querySelector(".lecture-menu");
+    const maj = () => { const v = document.documentElement.dataset.lecture || "";
+      menu.querySelectorAll("[data-lecture]").forEach(b => b.setAttribute("aria-checked", b.dataset.lecture === v));
+      btn.classList.toggle("actif", !!v); };
+    const ouvrir = o => { menu.hidden = !o; btn.setAttribute("aria-expanded", o); };
+    btn.onclick = e => { e.stopPropagation(); ouvrir(menu.hidden); };
+    menu.onclick = e => {
+      const b = e.target.closest("[data-lecture]"); if (!b) return;
+      const v = b.dataset.lecture;
+      if (v) document.documentElement.dataset.lecture = v; else delete document.documentElement.dataset.lecture;
+      try { v ? localStorage.setItem("lecture", v) : localStorage.removeItem("lecture"); } catch(e){}
+      maj(); ouvrir(false);
+    };
+    document.addEventListener("click", e => { if (!box.contains(e.target)) ouvrir(false); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") ouvrir(false); });
+    maj();
+  })();
 
   const footer = document.createElement("footer");
   footer.className = "site-footer";
@@ -228,6 +259,7 @@ U.progression = {
     "cahier-reponses-v1": "réponses du cahier",
     "mission-mdp-v1":     "Mission mot de passe",
     "theme":              "thème clair ou sombre",
+    "lecture":            "réglage de lecture",
   },
   exporter(){
     const donnees = {};
@@ -271,3 +303,21 @@ U.chapitresVisibles = () => U.prepChapitres().filter(ch => ch._ouvert || U.aperc
 U.activitesVisibles = ch => ch.activites.filter(a => a._ouvert || U.apercuProf());
 
 document.addEventListener("DOMContentLoaded", buildChrome);
+
+/* ---------- Mode hors connexion ---------- */
+(function horsConnexion(){
+  const racine = new URL("../../", document.currentScript?.src || location.href);   // site.js est dans assets/js/
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol))
+    addEventListener("load", () => navigator.serviceWorker.register(new URL("sw.js", racine)).catch(() => {}));
+  const bandeau = () => {
+    let b = document.getElementById("horsLigne");
+    if (navigator.onLine){ b?.remove(); return; }
+    if (b || !document.body) return;
+    b = document.createElement("div");
+    b.id = "horsLigne"; b.className = "hors-ligne"; b.setAttribute("role", "status");
+    b.textContent = "Tu es hors connexion : tu vois les pages et les fiches déjà ouvertes sur cet appareil.";
+    document.body.prepend(b);
+  };
+  addEventListener("online", bandeau); addEventListener("offline", bandeau);
+  document.addEventListener("DOMContentLoaded", bandeau);
+})();

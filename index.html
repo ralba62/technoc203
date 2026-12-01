@@ -3,19 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/img/icones/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/icones/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0A1020">
 <title>TechnoC203 — Accueil</title>
 <meta name="description" content="Le site de technologie des élèves de 3e : les chapitres avec activités, ressources et connaissances, le glossaire, l'entraînement au DNB, les logiciels et le concours Blaise Robotics.">
-<link rel="stylesheet" href="assets/css/polices.css?v=20261129092727">
-<link rel="stylesheet" href="assets/css/style.css?v=20261129092727">
-<script src="assets/js/site.js?v=20261129092727"></script>
-<script src="assets/js/data/connaissances.js?v=20261129092727"></script>
-<script src="assets/js/data/chapitres/liste.js?v=20261129092727"></script>
-<script src="assets/js/data/visibilite.js?v=20261129092727"></script>
-<script src="assets/js/data/glossaire.js?v=20261129092727"></script>
+<link rel="stylesheet" href="assets/css/polices.css?v=20261201063036">
+<link rel="stylesheet" href="assets/css/style.css?v=20261201063036">
+<script src="assets/js/site.js?v=20261201063036"></script>
+<script src="assets/js/data/connaissances.js?v=20261201063036"></script>
+<script src="assets/js/data/chapitres/liste.js?v=20261201063036"></script>
+<script src="assets/js/data/visibilite.js?v=20261201063036"></script>
+<script src="assets/js/data/semaine.js?v=20261201063036"></script>
+<script src="assets/js/data/glossaire.js?v=20261201063036"></script>
+<style>
+  .semaine{margin:6px 0 30px; padding:18px 20px; border-radius:18px; border:2px solid var(--accent); background:color-mix(in srgb, var(--accent) 8%, var(--surface))}
+  .sem-etiq{display:flex; align-items:center; gap:8px; margin:0 0 12px; font:700 13px var(--f-mono); letter-spacing:.1em; text-transform:uppercase; color:var(--accent)}
+  .sem-etiq .ico{width:17px; height:17px}
+  .sem-blocs{display:grid; gap:12px; grid-template-columns:repeat(auto-fit, minmax(min(100%, 240px), 1fr))}
+  .sem-bloc{display:flex; flex-direction:column; gap:5px; padding:14px 16px; border-radius:14px; background:var(--surface); border:1px solid var(--line); color:var(--ink); text-decoration:none}
+  .sem-lbl{font:600 11.5px var(--f-mono); letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+  .sem-bloc b{font:600 18px/1.3 var(--f-display)}
+  .sem-act{border-left:5px solid var(--c)}
+  .sem-act:hover{border-color:var(--c)}
+  .sem-go{margin-top:auto; display:inline-flex; align-items:center; gap:6px; font:600 14px var(--f-display); color:var(--c)}
+  .sem-go .ico{width:15px; height:15px}
+  .sem-rappels ul{margin:2px 0 0; padding-left:20px; display:grid; gap:4px; font-size:16px}
+  .sem-ech span:last-child{color:var(--muted); font-size:15px}
+  .sem-ech.proche{border-color:var(--ko); background:color-mix(in srgb, var(--ko) 8%, var(--surface))}
+  .sem-ech.proche strong{color:var(--ko)}
+</style>
 </head>
 <body>
 <main>
   <!-- ============ HERO ============ -->
+  <!-- ============ CETTE SEMAINE (réglé dans la page enseignant) ============ -->
+  <section class="semaine" id="semaine" hidden aria-label="Cette semaine"></section>
+
   <section class="hero">
     <div class="reveal-up">
       <span class="eyebrow">Technologie · cycle 4 · 3e</span>
@@ -179,6 +204,40 @@
   }
   U.$("#autreMot").addEventListener("click", () => { idx = (idx + 1 + Math.floor(Math.random() * (mots.length - 1))) % mots.length; showMot(); });
   showMot();
+
+  /* --- Cette semaine --- */
+  (function semaine(){
+    const S = window.SEMAINE || {};
+    const auj = new Date(); auj.setHours(0, 0, 0, 0);
+    const jour = iso => { const [a, m, j] = String(iso).split("-").map(Number); return new Date(a, m - 1, j); };
+    if (S.fin && jour(S.fin) < auj) return;                       // fin automatique
+    // activité du moment (seulement si elle est ouverte aux élèves)
+    let act = null;
+    if (S.activite) U.chapitresVisibles().forEach(ch => ch.activites.forEach((a, i) => {
+      if (a._cle === S.activite && (a._ouvert || U.apercuProf())) act = { ch, a, i };
+    }));
+    const rappels = (S.rappels || []).filter(t => String(t).trim());
+    let ech = null;
+    if (S.echeance?.label && S.echeance?.date){
+      const d = jour(S.echeance.date), n = Math.round((d - auj) / 864e5);
+      if (n >= 0) ech = { label:S.echeance.label, d, n };
+    }
+    if (!act && !rappels.length && !ech) return;
+    const quand = n => n === 0 ? "aujourd'hui" : n === 1 ? "demain" : `dans ${n} jours`;
+    const el = U.$("#semaine");
+    el.innerHTML = `<p class="sem-etiq">${ICONS.flag} Cette semaine</p>
+      <div class="sem-blocs">
+        ${act ? `<a class="sem-bloc sem-act" href="chapitre.html?c=${act.ch.id}#a${act.i + 1}" style="--c:${U.themeColor(act.ch.theme)}">
+          <span class="sem-lbl">Activité du moment · ${U.esc(act.ch.num)}</span>
+          <b>${U.esc(act.a.titre)}</b><span class="sem-go">Y aller ${ICONS.arrow}</span></a>` : ""}
+        ${rappels.length ? `<div class="sem-bloc sem-rappels"><span class="sem-lbl">À ne pas oublier</span>
+          <ul>${rappels.map(t => `<li>${U.esc(t)}</li>`).join("")}</ul></div>` : ""}
+        ${ech ? `<div class="sem-bloc sem-ech${ech.n <= 2 ? " proche" : ""}"><span class="sem-lbl">Échéance</span>
+          <b>${U.esc(ech.label)}</b>
+          <span>${ech.d.toLocaleDateString("fr-FR", { weekday:"long", day:"numeric", month:"long" })} · <strong>${quand(ech.n)}</strong></span></div>` : ""}
+      </div>`;
+    el.hidden = false;
+  })();
 
   /* --- Chapitres (le chapitre « en cours » est mis en avant) --- */
   const CH = U.chapitresVisibles();

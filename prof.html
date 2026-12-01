@@ -3,15 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/img/icones/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/icones/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0A1020">
 <meta name="robots" content="noindex, nofollow">
 <title>Espace enseignant — TechnoC203</title>
-<link rel="stylesheet" href="assets/css/polices.css?v=20261129092727">
-<link rel="stylesheet" href="assets/css/style.css?v=20261129092727">
-<script src="assets/js/site.js?v=20261129092727"></script>
-<script src="assets/js/verrou.js?v=20261129092727"></script>
-<script src="assets/js/data/chapitres/liste.js?v=20261129092727"></script>
-<script src="assets/js/data/visibilite.js?v=20261129092727"></script>
-<script src="assets/js/data/corrections.js?v=20261129092727"></script>
+<link rel="stylesheet" href="assets/css/polices.css?v=20261201063036">
+<link rel="stylesheet" href="assets/css/style.css?v=20261201063036">
+<script src="assets/js/site.js?v=20261201063036"></script>
+<script src="assets/js/verrou.js?v=20261201063036"></script>
+<script src="assets/js/data/chapitres/liste.js?v=20261201063036"></script>
+<script src="assets/js/data/visibilite.js?v=20261201063036"></script>
+<script src="assets/js/data/semaine.js?v=20261201063036"></script>
+<script src="assets/js/data/corrections.js?v=20261201063036"></script>
 <style>
   .login{max-width:460px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:24px}
   .login input, .codes input, .codes textarea{font:500 15px var(--f-mono); color:var(--ink); background:var(--bg); border:1px solid var(--line-2); border-radius:9px; padding:8px 12px; width:100%}
@@ -32,7 +37,7 @@
   .ptabs [role=tab]:hover{color:var(--ink); background:var(--surface-2)}
   .ptabs [role=tab][aria-selected=true]{color:var(--accent); background:color-mix(in srgb, var(--accent) 12%, transparent); border-color:color-mix(in srgb, var(--accent) 40%, transparent)}
   .pcount{font:500 11.5px var(--f-mono); color:var(--muted); background:var(--surface-2); border:1px solid var(--line); border-radius:6px; padding:2px 7px}
-  @media print{ .ptabs{display:none !important} [data-panel="vis"]{display:none !important} [data-panel="codes"]{display:block !important} }
+  @media print{ .ptabs{display:none !important} [data-panel="vis"], [data-panel="sem"]{display:none !important} [data-panel="codes"]{display:block !important} }
   @media print{ .codes textarea, .tools, .note, .files, th.files{display:none !important} .codes input{border:0; padding:0} }
 </style>
 </head>
@@ -85,11 +90,13 @@
       <nav class="ptabs" role="tablist" aria-label="Rubriques de l'espace enseignant">
         <button role="tab" data-tab="vis">${ICONS.grid} Ouverture des chapitres <span class="pcount" id="countVis"></span></button>
         <button role="tab" data-tab="codes">${ICONS.lock} Codes des corrections <span class="pcount" id="countCodes"></span></button>
+        <button role="tab" data-tab="sem">${ICONS.flag} Cette semaine</button>
         <span class="pcount" id="ghState" style="margin-left:auto"></span><button class="btn small ghost" id="ghkey">Clé GitHub</button>
         <button class="btn small ghost" id="apercu">Voir le site en aperçu enseignant ↗</button>
       </nav>
 
       <div data-panel="vis"><section id="vis"></section></div>
+      <div data-panel="sem"><section id="sem"></section></div>
 
       <div data-panel="codes">
       <p class="lead" style="font-size:16px">Donnez le code d'une activité aux élèves quand ils peuvent consulter la correction. Une activité sans code ou sans fichier n'a pas de correction en ligne.</p>
@@ -123,6 +130,7 @@
       </div>`;
 
     renderVis();
+    renderSem();
     montrer(onglet);
     compter();
     etatCle();
@@ -142,7 +150,7 @@
   }
 
   /* ---------- Onglets ---------- */
-  let onglet = location.hash === "#codes" ? "codes" : "vis";
+  let onglet = ["#codes", "#sem"].includes(location.hash) ? location.hash.slice(1) : "vis";
   function montrer(t){
     onglet = t;
     U.$$("[data-panel]").forEach(p => p.hidden = p.dataset.panel !== t);
@@ -201,6 +209,66 @@
     };
     window.VISIBILITE = vis;   // pour que les badges « ouvert / masqué » suivent les choix
   }
+  /* ---------- Cette semaine : bandeau de l'accueil ---------- */
+  const sem = { activite:"", rappels:[], echeance:null, fin:"", ...(window.SEMAINE || {}) };
+  function renderSem(){
+    const box = U.$("#sem");
+    const options = CHAPITRES.map(ch => `<optgroup label="${U.esc(ch.num)} : ${U.esc(ch.titre)}">${ch.activites.map(a =>
+      `<option value="${U.esc(a._cle)}"${sem.activite === a._cle ? " selected" : ""}>${ch.parties ? `${a._partie + 1}.${a._num} ` : ""}${U.esc(a.titre)}${a._ouvert ? "" : " (masquée aux élèves)"}</option>`).join("")}</optgroup>`).join("");
+    const champ = "font:inherit; padding:8px 10px; color:var(--ink); background:var(--bg); border:1px solid var(--line-2); border-radius:9px";
+    box.innerHTML = `
+      <p class="lead" style="font-size:16px">Un bandeau en haut de l'accueil. Remplissez seulement ce qui sert : un bloc vide n'est pas affiché. Sans contenu, ou après la date de fin, le bandeau disparaît.</p>
+      <div class="tools"><button class="btn" id="pubsem">${ICONS.signal} Publier en ligne</button><button class="btn ghost" id="gensem">Télécharger le fichier</button><button class="btn ghost" id="videsem">Tout effacer</button></div>
+      <div style="display:grid; gap:18px; max-width:720px">
+        <label style="display:grid; gap:6px"><b>Activité du moment</b>
+          <select id="semAct" style="${champ}"><option value="">— aucune —</option>${options}</select>
+          <span style="color:var(--muted); font-size:14px">Une activité masquée aux élèves n'apparaît pas dans le bandeau.</span></label>
+        <label style="display:grid; gap:6px"><b>Rappels</b> <span style="color:var(--muted); font-size:14px">un par ligne, par exemple « Apporter la clé USB »</span>
+          <textarea id="semRap" rows="3" style="${champ}">${U.esc((sem.rappels || []).join("\n"))}</textarea></label>
+        <div style="display:grid; gap:6px"><b>Échéance</b>
+          <div style="display:flex; gap:8px; flex-wrap:wrap">
+            <input id="semEchL" placeholder="Ex. : rendu du diaporama" value="${U.esc(sem.echeance?.label || "")}" style="${champ}; flex:1 1 260px">
+            <input id="semEchD" type="date" value="${U.esc(sem.echeance?.date || "")}" style="${champ}"></div></div>
+        <label style="display:grid; gap:6px"><b>Fin du bandeau</b> <span style="color:var(--muted); font-size:14px">après cette date, le bandeau disparaît tout seul (laisser vide = pas de fin)</span>
+          <input id="semFin" type="date" value="${U.esc(sem.fin || "")}" style="${champ}; max-width:220px"></label>
+      </div>`;
+    const lire = () => {
+      sem.activite = U.$("#semAct").value;
+      sem.rappels = U.$("#semRap").value.split("\n").map(t => t.trim()).filter(Boolean);
+      const l = U.$("#semEchL").value.trim(), d = U.$("#semEchD").value;
+      sem.echeance = l && d ? { label:l, date:d } : null;
+      sem.fin = U.$("#semFin").value;
+    };
+    box.oninput = lire;
+    box.onclick = e => {
+      const b = e.target.closest("button"); if (!b) return;
+      if (b.id === "videsem"){ if (!confirm("Effacer tout le contenu du bandeau ?")) return; Object.assign(sem, { activite:"", rappels:[], echeance:null, fin:"" }); renderSem(); }
+      if (b.id === "gensem"){ lire(); genererSem("telecharger"); }
+      if (b.id === "pubsem"){ lire(); genererSem("publier"); }
+    };
+  }
+  async function genererSem(mode){
+    const txt = `/* ==========================================================
+   ✎ CETTE SEMAINE — bandeau de l'accueil
+   Fichier généré par la page enseignant (prof.html), section « Cette semaine ».
+   Vous pouvez aussi le modifier à la main.
+     activite : identifiant de l'activité du moment ("chap2/mission-mot-de-passe"), ou ""
+     rappels  : lignes de texte libre
+     echeance : { label, date:"AAAA-MM-JJ" }, ou null
+     fin      : "AAAA-MM-JJ" : après cette date, le bandeau disparaît tout seul ("" = jamais)
+   ========================================================== */
+window.SEMAINE = {
+  activite: ${JSON.stringify(sem.activite)},
+  rappels: ${JSON.stringify(sem.rappels)},
+  echeance: ${JSON.stringify(sem.echeance)},
+  fin: ${JSON.stringify(sem.fin)},
+};
+`;
+    if (mode === "publier") return publier("assets/js/data/semaine.js", txt, "Bandeau « Cette semaine »", U.$("#pubsem"));
+    telecharger("semaine.js", txt);
+    alert("Fichier semaine.js téléchargé.\nRemplacez assets/js/data/semaine.js par ce fichier.");
+  }
+
   async function genererVis(mode){
     const lignes = [];
     CHAPITRES.forEach(ch => {

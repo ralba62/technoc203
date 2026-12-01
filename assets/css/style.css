@@ -377,3 +377,25 @@ details.rule > div{padding:0 16px 14px; color:var(--muted)}
   details.seance > *{display:block}
 }
 @media (prefers-reduced-motion:reduce){ *{animation:none !important; transition:none !important; scroll-behavior:auto !important} }
+
+/* ---------- Lecture facilitée ---------- */
+.lecture-box{position:relative}
+.lecture-btn span{font:700 15px/1 var(--f-body); letter-spacing:0}
+.lecture-btn.actif{border-color:var(--accent); color:var(--accent); background:color-mix(in srgb, var(--accent) 12%, var(--surface))}
+.lecture-menu{position:absolute; right:0; top:calc(100% + 8px); z-index:80; min-width:270px; padding:8px; border-radius:12px; background:var(--surface); border:1px solid var(--line-2); box-shadow:0 16px 40px -16px rgba(0,0,0,.5)}
+.lecture-menu p{margin:2px 8px 6px; font:600 12px var(--f-mono); color:var(--muted)}
+.lecture-menu button{display:block; width:100%; text-align:left; padding:9px 10px; border:0; border-radius:8px; background:none; color:var(--ink); font:500 15px var(--f-body); cursor:pointer}
+.lecture-menu button:hover{background:var(--surface-2)}
+.lecture-menu button[aria-checked=true]{color:var(--accent); background:color-mix(in srgb, var(--accent) 12%, transparent)}
+.lecture-menu button[aria-checked=true]::before{content:"✓ "}
+.lecture-menu button.dys{font-family:"OpenDyslexic", var(--f-body); font-size:14px}
+html[data-lecture]{--f-display:var(--f-lecture); --f-body:var(--f-lecture); --f-mono:var(--f-lecture)}
+html[data-lecture="lisible"]{--f-lecture:"Atkinson Hyperlegible", system-ui, sans-serif}
+html[data-lecture="dys"]{--f-lecture:"OpenDyslexic", "Atkinson Hyperlegible", system-ui, sans-serif}
+html[data-lecture] body *:not(svg):not(svg *){font-family:var(--f-lecture) !important; text-transform:none !important; letter-spacing:normal !important}
+html[data-lecture] body{zoom:1.1}
+html[data-lecture] p, html[data-lecture] li, html[data-lecture] dd, html[data-lecture] td{line-height:1.75}
+html[data-lecture="dys"] body{word-spacing:.12em}
+
+/* ---------- Hors connexion ---------- */
+.hors-ligne{position:sticky; top:0; z-index:90; padding:8px 16px; text-align:center; font:600 14px var(--f-body); color:#422006; background:#FCD34D}

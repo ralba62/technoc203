@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/img/icones/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/icones/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0A1020">
+<title>Rechercher — TechnoC203</title>
+<link rel="stylesheet" href="assets/css/polices.css?v=20261201063036">
+<link rel="stylesheet" href="assets/css/style.css?v=20261201063036">
+<script src="assets/js/site.js?v=20261201063036"></script>
+<script src="assets/js/data/chapitres/liste.js?v=20261201063036"></script>
+<script src="assets/js/data/visibilite.js?v=20261201063036"></script>
+<script src="assets/js/data/glossaire.js?v=20261201063036"></script>
+<script src="assets/js/data/connaissances.js?v=20261201063036"></script>
+<script src="assets/js/data/logiciels.js?v=20261201063036"></script>
+<script src="assets/js/data/dnb.js?v=20261201063036"></script>
+<style>
+  .rech-champ{margin:0 0 10px}
+  .rech-champ input{font-size:19px}
+  .rech-filtres{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 18px}
+  .rech-groupe{margin:0 0 28px}
+  .rech-groupe h2{display:flex; align-items:center; gap:10px; font-size:20px; margin:0 0 10px}
+  .rech-groupe h2 .ico{width:20px; height:20px; color:var(--accent)}
+  .rech-groupe h2 small{font:500 13px var(--f-mono); color:var(--muted)}
+  .rech-liste{display:grid; gap:8px}
+  .rech-res{display:block; padding:12px 16px; border-radius:12px; background:var(--surface); border:1px solid var(--line); color:var(--ink); text-decoration:none}
+  .rech-res:hover{border-color:var(--accent)}
+  .rech-res b{font:600 16px var(--f-display)}
+  .rech-res .ou{display:block; margin-top:2px; font:500 12.5px var(--f-mono); color:var(--muted)}
+  .rech-res p{margin:4px 0 0; font-size:14.5px; color:var(--muted)}
+  .rech-res mark{background:color-mix(in srgb, var(--accent) 30%, transparent); color:inherit; border-radius:3px; padding:0 2px}
+  .rech-vide{color:var(--muted); font-size:16px}
+  .rech-idees{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px}
+</style>
+</head>
+<body>
+<main>
+  <header class="page-head">
+    <span class="eyebrow">Rechercher</span>
+    <h1>Rechercher sur le site</h1>
+    <p class="lead">Activités, fiches, vocabulaire, connaissances, logiciels et sujets du DNB.</p>
+  </header>
+  <label class="search rech-champ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <span class="sr-only">Rechercher</span><input id="q" type="search" placeholder="Un mot : routeur, mot de passe, capteur…" autocomplete="off" autofocus></label>
+  <div class="chips rech-filtres" id="filtres" aria-label="Filtrer les résultats"></div>
+  <div id="res" aria-live="polite"></div>
+</main>
+
+<script>
+  /* ---------- 1. On rassemble tout ce qui peut se chercher ---------- */
+  const TYPES = {
+    activite:      { label:"Activités",          icone:"wrench" },
+    fiche:         { label:"Fiches et outils",   icone:"doc" },
+    mot:           { label:"Vocabulaire",        icone:"text" },
+    connaissance:  { label:"Connaissances",      icone:"target" },
+    logiciel:      { label:"Logiciels",          icone:"terminal" },
+    dnb:           { label:"Sujets du DNB",      icone:"book" },
+  };
+  const sansHtml = t => String(t || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+  const INDEX = [];
+  const ajoute = (type, titre, url, ou, texte, externe) => INDEX.push({ type, titre, url, ou, texte: sansHtml(texte), externe, _n: U.norm(titre + " " + sansHtml(texte)) });
+
+  // activités et leurs documents (seulement ce qui est ouvert aux élèves)
+  U.chapitresVisibles().forEach(ch => ch.activites.forEach((a, i) => {
+    if (!(a._ouvert || U.apercuProf())) return;
+    const num = ch.parties ? `Activité ${a._partie + 1}.${a._num}` : `Activité ${i + 1}`;
+    ajoute("activite", a.titre, `chapitre.html?c=${ch.id}#a${i + 1}`, `${ch.num} · ${num}`,
+      [a.objectif, ...(a.chezMoi || []), ...(a.retenir || [])].join(" "));
+    [...(a.docs || []), ...(a.outils || [])].forEach(d => {
+      if (!d.url) return;
+      ajoute("fiche", d.label, d.url, `${ch.num} · ${num} — ${a.titre}`, "", /^https?:/.test(d.url));
+    });
+  }));
+  // vocabulaire
+  (window.GLOSSAIRE || []).forEach(m => ajoute("mot", m.mot, `glossaire.html?q=${encodeURIComponent(m.mot)}`, "Glossaire", `${m.def} ${m.ex || ""}`));
+  // connaissances du programme
+  (window.PROGRAMME || []).forEach(th => th.parties.forEach(p => p.connaissances.forEach(k =>
+    ajoute("connaissance", k, `connaissances.html?q=${encodeURIComponent(k.slice(0, 40))}`, `Programme · ${p.titre}`, (p.attendus || []).join(" ")))));
+  // logiciels
+  (window.LOGICIELS || []).forEach(l => ajoute("logiciel", l.nom, `logiciels.html?q=${encodeURIComponent(l.nom)}`, "Logiciels", l.desc));
+  // sujets du DNB et leurs questions
+  (window.SUJETS_DNB || []).forEach(s => {
+    ajoute("dnb", s.titre, `dnb.html#${s.id}`, s.source || "Sujet DNB", s.contexte);
+    (s.questions || []).forEach((q, qi) => ajoute("dnb", sansHtml(q.enonce).replace(/^Question \d+\s*[—-]\s*/, ""), `dnb.html#${s.id}/q${qi + 1}`, `${s.titre} · question ${qi + 1}`, ""));
+  });
+
+  /* ---------- 2. Recherche (tous les mots doivent être présents, sans tenir compte des accents) ---------- */
+  const state = { q: new URLSearchParams(location.search).get("q") || "", type: "" };
+  const extrait = (texte, mots) => {
+    if (!texte) return "";
+    const n = U.norm(texte); let i = -1;
+    for (const m of mots){ i = n.indexOf(m); if (i >= 0) break; }
+    if (i < 0) return "";
+    const d = Math.max(0, i - 60), f = Math.min(texte.length, i + 120);
+    return (d > 0 ? "… " : "") + texte.slice(d, f) + (f < texte.length ? " …" : "");
+  };
+
+  function chercher(){
+    const mots = U.norm(state.q).split(/\s+/).filter(m => m.length > 1);
+    const box = U.$("#res"), filtres = U.$("#filtres");
+    history.replaceState(null, "", state.q ? `?q=${encodeURIComponent(state.q)}` : location.pathname);
+    if (!mots.length){
+      filtres.innerHTML = "";
+      box.innerHTML = `<p class="rech-vide">Tape au moins un mot. Quelques idées :</p>
+        <div class="rech-idees">${["routeur", "mot de passe", "capteur", "débit", "algorithme", "chaîne d'énergie", "SUMO"].map(m => `<button class="chip" data-idee="${m}">${m}</button>`).join("")}</div>`;
+      return;
+    }
+    const trouves = INDEX.map(r => {
+      if (!mots.every(m => r._n.includes(m))) return null;
+      const nt = U.norm(r.titre); let score = 0;
+      mots.forEach(m => { if (nt.includes(m)) score += 10; if (nt.startsWith(m)) score += 5; });
+      return { ...r, score };
+    }).filter(Boolean).sort((a, b) => b.score - a.score);
+    const parType = Object.keys(TYPES).map(t => ({ t, liste: trouves.filter(r => r.type === t) })).filter(g => g.liste.length);
+    if (state.type && !parType.some(g => g.t === state.type)) state.type = "";
+    filtres.innerHTML = parType.length > 1 ? [`<button class="chip" data-type="" aria-pressed="${!state.type}">Tout (${trouves.length})</button>`,
+      ...parType.map(g => `<button class="chip" data-type="${g.t}" aria-pressed="${state.type === g.t}">${TYPES[g.t].label} (${g.liste.length})</button>`)].join("") : "";
+    if (!trouves.length){ box.innerHTML = `<p class="rech-vide">Aucun résultat pour « ${U.esc(state.q)} ». Essaie un autre mot, ou un mot plus court.</p>`; return; }
+    box.innerHTML = parType.filter(g => !state.type || g.t === state.type).map(g => `
+      <section class="rech-groupe"><h2>${U.icon(TYPES[g.t].icone)}${TYPES[g.t].label} <small>${g.liste.length}</small></h2>
+        <div class="rech-liste">${g.liste.slice(0, state.type ? 100 : 8).map(r => `
+          <a class="rech-res" href="${U.esc(r.url)}"${r.externe ? ' target="_blank" rel="noopener"' : ""}>
+            <b>${U.highlight(r.titre, state.q)}</b>${r.externe ? " ↗" : ""}<span class="ou">${U.esc(r.ou)}</span>
+            ${(() => { const e = extrait(r.texte, mots); return e && !mots.every(m => U.norm(r.titre).includes(m)) ? `<p>${U.highlight(e, mots.find(m => U.norm(e).includes(m)) || "")}</p>` : ""; })()}
+          </a>`).join("")}
+          ${!state.type && g.liste.length > 8 ? `<button class="chip" data-type="${g.t}">Voir les ${g.liste.length} résultats</button>` : ""}
+        </div></section>`).join("");
+  }
+
+  U.$("#q").value = state.q;
+  U.$("#q").addEventListener("input", e => { state.q = e.target.value; chercher(); });
+  document.addEventListener("click", e => {
+    const t = e.target.closest("[data-type]"); if (t){ state.type = t.dataset.type; chercher(); return; }
+    const i = e.target.closest("[data-idee]"); if (i){ state.q = i.dataset.idee; U.$("#q").value = state.q; chercher(); }
+  });
+  chercher();
+</script>
+</body>
+</html>
