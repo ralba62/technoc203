@@ -8,17 +8,17 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0A1020">
 <title>Chapitres — TechnoC203</title>
-<link rel="stylesheet" href="assets/css/polices.css?v=20261201161420">
-<link rel="stylesheet" href="assets/css/style.css?v=20261201161420">
-<script src="assets/js/site.js?v=20261201161420"></script>
-<script src="assets/js/data/connaissances.js?v=20261201161420"></script>
-<script src="assets/js/data/chapitres/liste.js?v=20261201161420"></script>
-<script src="assets/js/data/visibilite.js?v=20261201161420"></script>
-<script src="assets/js/verrou.js?v=20261201161420"></script>
-<script src="assets/js/data/corrections.js?v=20261201161420"></script>
-<script src="assets/js/data/corrections-ouvertes.js?v=20261201161420"></script>
-<script src="assets/js/data/distance.js?v=20261201161420"></script>
-<script src="assets/js/data/dnb.js?v=20261201161420"></script>
+<link rel="stylesheet" href="assets/css/polices.css?v=20261201163519">
+<link rel="stylesheet" href="assets/css/style.css?v=20261201163519">
+<script src="assets/js/site.js?v=20261201163519"></script>
+<script src="assets/js/data/connaissances.js?v=20261201163519"></script>
+<script src="assets/js/data/chapitres/liste.js?v=20261201163519"></script>
+<script src="assets/js/data/visibilite.js?v=20261201163519"></script>
+<script src="assets/js/verrou.js?v=20261201163519"></script>
+<script src="assets/js/data/corrections.js?v=20261201163519"></script>
+<script src="assets/js/data/corrections-ouvertes.js?v=20261201163519"></script>
+<script src="assets/js/data/distance.js?v=20261201163519"></script>
+<script src="assets/js/data/dnb.js?v=20261201163519"></script>
 <style>
   .prob{--k:var(--accent); border:1px solid color-mix(in srgb, var(--k) 40%, transparent); background:color-mix(in srgb, var(--k) 8%, var(--surface)); border-radius:14px; padding:16px 20px; margin:18px 0 6px; font-size:18px; font-family:var(--f-display); font-weight:500}
   .prob small{display:block; font-family:var(--f-mono); font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--k); margin-bottom:4px}
@@ -189,6 +189,17 @@
   /* correction : à part, discrète */
   .act details.corr{margin-top:16px; border:1px solid var(--line); border-radius:10px; padding:10px 14px; background:var(--bg-2)}
   .act details.corr summary{color:var(--muted)}
+  .corr-groupe{margin:12px 0 0; padding:12px 14px; border-radius:10px; border:1px solid var(--line); background:var(--surface)}
+  .corr-groupe .btns{margin:0}
+  .corr-titre{display:flex; align-items:center; gap:8px; margin:0 0 4px; font:600 12px var(--f-mono); letter-spacing:.1em; text-transform:uppercase}
+  .corr-aide{margin:0 0 10px; font-size:14px; color:var(--muted)}
+  .corr-classe{border-color:color-mix(in srgb, var(--ok) 45%, transparent)}
+  .corr-classe .corr-titre{color:var(--ok)}
+  .corr-distance{border-color:color-mix(in srgb, var(--information) 45%, transparent); background:color-mix(in srgb, var(--information) 6%, var(--surface))}
+  .corr-distance .corr-titre{color:var(--information)}
+  .corr-capture{margin:10px 0 0}
+  .corr-capture figcaption{font:600 14.5px var(--f-display); margin:0 0 6px}
+  .corr-capture img{display:block; max-width:100%; height:auto; border-radius:8px; background:#fff; padding:8px; border:1px solid var(--line)}
   /* trace écrite */
   .bloc-trace{padding:22px; border-radius:16px; border:1px solid var(--line); background:var(--surface)}
   .trace-tete{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap}
@@ -227,6 +238,20 @@
   const noteSources = liste => [...new Set(liste.map(l => l.source).filter(k => U.SOURCES?.[k]))]
     .map(k => `<p class="source-doc">* Fiches de connaissances : <a href="${U.esc(U.SOURCES[k].url)}" target="_blank" rel="noopener" title="${U.esc(U.SOURCES[k].nom)}">${U.esc(U.SOURCES[k].court)}</a></p>`).join("");
   // bouton de document ; une fiche reprise d'un autre site porte sa source en petit dans le bouton
+  /* correction en deux parties : en classe (fichiers) / à distance (captures Vittascience, affichées en image) */
+  function rendreCorr(liens){
+    const dist = liens.filter(l => /vittascience/i.test(l.url + " " + l.label)), classe = liens.filter(l => !dist.includes(l));
+    const image = u => /\.(png|jpe?g|webp|svg)$/i.test(u);
+    if (!dist.length) return `<div class="btns" style="margin:10px 0 0">${liens.map(l => btn(l)).join("")}</div>`;   // correction ordinaire
+    return (classe.length ? `<div class="corr-groupe corr-classe"><p class="corr-titre">${IC_ECOLE}En classe — avec le robot</p>
+        <p class="corr-aide">Les fichiers de la séance : programme mBlock et fiche corrigée.</p>
+        <div class="btns">${classe.map(l => btn(l)).join("")}</div></div>` : "")
+      + (dist.length ? `<div class="corr-groupe corr-distance"><p class="corr-titre">${IC_MAISON}À distance — dans Vittascience</p>
+        <p class="corr-aide">Compare avec ton programme. Pour le tester dans le simulateur, pense au bloc « non » autour du bouton.</p>
+        ${dist.map(l => image(l.url) ? `<figure class="corr-capture"><figcaption>${U.esc(l.label)}</figcaption>
+          <a href="${U.esc(l.url)}" target="_blank" rel="noopener" title="Ouvrir l'image en grand"><img src="${U.esc(l.url)}" alt="Correction en blocs Vittascience : ${U.esc(l.label)}" loading="lazy"></a></figure>`
+          : `<div class="btns">${btn(l)}</div>`).join("")}</div>` : "");
+  }
   const btn = (l, cls = "btn small doc") => {
     const b = U.linkBtn(l.url, l.label, cls), src = U.SOURCES?.[l.source];
     return src ? b.replace(/<\/a>$/, `<sup class="btn-src" title="Source : ${U.esc(src.nom)}">*</sup></a>`) : b;
@@ -242,6 +267,7 @@
   }
   const IC_Q = `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>`;
   const IC_CRAYON = `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>`;
+  const IC_ECOLE = `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M10 21v-5h4v5"/><path d="M12 5V2h3"/></svg>`;
   const IC_MAISON = `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>`;
   const IC_IDEE = `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>`;
   const IC_OK = `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`;
@@ -414,7 +440,7 @@
                   <button class="btn small" type="submit">Débloquer</button></div><p class="unlock-msg" aria-live="polite"></p></form>
                 <div class="btns liens-corr" style="margin:10px 0 0"></div></details>`;
               const cs = [].concat(act.corrections || [], act.correction || []);
-              return cs.length ? `<details class="corr"><summary>Correction — à ouvrir seulement après avoir essayé !</summary><div class="btns" style="margin:10px 0 0">${cs.map(c => btn(c)).join("")}</div></details>` : "";
+              return cs.length ? `<details class="corr"><summary>Correction — à ouvrir seulement après avoir essayé !</summary>${rendreCorr(cs)}</details>` : "";
             })()}
             <p class="question-prof no-print">💬 Une question ? <a href="${U.esc(SITE.ent || "https://enthdf.fr")}" target="_blank" rel="noopener">Écris à ton professeur par la messagerie de l'ENT ↗</a></p>
           </div>
@@ -550,7 +576,7 @@
       const msg = U.$(".unlock-msg", form), zone = form.parentElement.querySelector(".liens-corr");
       try {
         const liens = await Verrou.dechiffrer(Verrou.normaliser(code), window.CORRECTIONS[form.dataset.cle]);
-        zone.innerHTML = liens.map(l => btn(l)).join("");
+        zone.innerHTML = rendreCorr(liens); zone.classList.remove("btns");
         form.hidden = true;
         form.parentElement.querySelector("summary").textContent = "🔓 Correction — débloquée";
         const d = store(CODES); d[form.dataset.cle] = code; save(CODES, d);
