@@ -350,4 +350,20 @@
 .corr-cahier figure{margin:8px 0 0}
 .corr-cahier figcaption{font-weight:700; margin:0 0 6px}
 .corr-cahier figure img{display:block; max-width:100%; height:auto; border:1px solid #e2e8f0; border-radius:6px; background:#fff; padding:6px}
-@media print{ .corr-cahier{display:none !important} }
+.corr-choix{margin:10px 0 0; padding:10px 12px; border:1px solid #cbd5e1; border-radius:8px; background:#fff}
+.corr-choix legend{font-weight:700; padding:0 4px}
+.corr-choix label{display:inline-flex; align-items:center; gap:6px; margin:4px 18px 4px 0; cursor:pointer}
+.corr-choix input[type=radio]{appearance:auto; -webkit-appearance:radio; width:17px; height:17px; margin:0; accent-color:#1d4ed8}
+.corr-vue{margin-top:10px}
+.corr-vide{margin:8px 0 0; color:#475569}
+/* impression : la correction débloquée est imprimée (choix fait), sans le cadre de saisie */
+@media print{
+  .corr-cahier{border:1.5px solid #16a34a; background:#fff; break-inside:auto}
+  .corr-cahier:not(.ouverte), .corr-cahier:not(.choisi){display:none !important}
+  .corr-cahier details > summary{list-style:none}
+  .corr-cahier details > summary::-webkit-details-marker{display:none}
+  .corr-cahier .corr-unlock, .corr-cahier .corr-choix{display:none !important}
+  .corr-cahier:has(.corr-vide){display:none !important}
+  .corr-cahier figure{break-inside:avoid}
+  .corr-cahier figure img{max-height:230mm; width:auto; max-width:100%}
+}

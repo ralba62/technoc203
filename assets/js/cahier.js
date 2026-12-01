@@ -267,24 +267,32 @@
         <button type="submit">Débloquer</button></div><p class="corr-msg" aria-live="polite"></p></form>
       <div class="corr-contenu"></div></details></aside>`;
   }
-  function corrRendu(liens){
-    const dist = liens.filter(l => /vittascience/i.test(l.url + " " + l.label)), classe = liens.filter(l => !dist.includes(l));
-    const lien = l => `<a class="corr-lien" href="${U.esc(l.url)}" target="_blank" rel="noopener">${U.esc(l.label)} ↗</a>`;
+  // Dans le cahier : uniquement des images (imprimables), jamais de liens.
+  // En classe : la correction PDF découpée en image, même nom que le PDF suivi de « -1.png ».
+  // À la maison : les captures Vittascience. L'élève choisit ; son choix est gardé avec ses réponses.
+  function corrRendu(liens, cle){
     const image = u => /\.(png|jpe?g|webp|svg)$/i.test(u);
-    if (!dist.length) return `<div class="corr-liens">${liens.map(lien).join("")}</div>`;
-    return (classe.length ? `<div class="corr-part corr-classe"><p class="corr-tt">🏫 En classe — avec le robot</p><div class="corr-liens">${classe.map(lien).join("")}</div></div>` : "")
-      + `<div class="corr-part corr-dist"><p class="corr-tt">🏠 À distance — dans Vittascience</p>${dist.map(l => image(l.url)
-          ? `<figure><figcaption>${U.esc(l.label)}</figcaption><a href="${U.esc(l.url)}" target="_blank" rel="noopener"><img src="${U.esc(l.url)}" alt="Correction en blocs Vittascience : ${U.esc(l.label)}" loading="lazy"></a></figure>`
-          : `<div class="corr-liens">${lien(l)}</div>`).join("")}</div>`;
+    const dist = liens.filter(l => image(l.url) && /vittascience/i.test(l.url));
+    const classe = liens.filter(l => /\.pdf$/i.test(l.url)).map(l => ({ label: l.label.replace(/\s*\(PDF\)\s*/i, ""), url: l.url.replace(/\.pdf$/i, "-1.png") }));
+    const fig = (l, alt) => `<figure><figcaption>${U.esc(l.label)}</figcaption><img src="${U.esc(l.url)}" alt="${U.esc(alt + l.label)}" loading="lazy" onload="this.style.width=Math.round(this.naturalWidth/2.2)+'px'" onerror="this.closest('figure').remove()"></figure>`;
+    if (!dist.length) return classe.map(l => fig(l, "Correction : ")).join("") || `<p class="corr-vide">La correction est sur la page de l'activité.</p>`;
+    const lieu = rep["corr-lieu:" + cle] || "";
+    const nom = "lieu-" + cle.replace(/[^a-z0-9]/gi, "-");
+    return `<fieldset class="corr-choix"><legend>Où as-tu fait cette activité ?</legend>
+        <label><input type="radio" name="${nom}" value="classe"${lieu === "classe" ? " checked" : ""}> 🏫 En classe, avec le robot</label>
+        <label><input type="radio" name="${nom}" value="maison"${lieu === "maison" ? " checked" : ""}> 🏠 À la maison, dans Vittascience</label></fieldset>
+      <div class="corr-vue" data-lieu="classe"${lieu === "classe" ? "" : " hidden"}><p class="corr-tt">🏫 Correction — en classe, avec le robot (mBlock)</p>${classe.map(l => fig(l, "Correction en classe : ")).join("")}</div>
+      <div class="corr-vue" data-lieu="maison"${lieu === "maison" ? "" : " hidden"}><p class="corr-tt">🏠 Correction — à la maison, dans Vittascience</p>${dist.map(l => fig(l, "Correction en blocs Vittascience : ")).join("")}</div>`;
   }
   async function corrOuvrir(aside, code, silencieux){
     const cle = aside.dataset.corr, msg = aside.querySelector(".corr-msg");
     try {
       const liens = await Verrou.dechiffrer(Verrou.normaliser(code), window.CORRECTIONS[cle]);
-      aside.querySelector(".corr-contenu").innerHTML = corrRendu(liens);
+      aside.querySelector(".corr-contenu").innerHTML = corrRendu(liens, cle);
       aside.querySelector(".corr-unlock").hidden = true;
       aside.querySelector("summary").textContent = "🔓 Correction — débloquée";
       aside.classList.add("ouverte");
+      if (!aside.querySelector(".corr-choix") || rep["corr-lieu:" + cle]) aside.classList.add("choisi");
       const d = lireCodes(); if (d[cle] !== code){ d[cle] = code; try { localStorage.setItem(CODES, JSON.stringify(d)); } catch(e){} }
     } catch(e){
       if (!silencieux && msg){ msg.textContent = "Code incorrect. Vérifie l'orthographe ou demande à ton professeur."; msg.className = "corr-msg ko"; }
@@ -344,8 +352,16 @@
     const msg = f.querySelector(".corr-msg"); msg.textContent = "Vérification…"; msg.className = "corr-msg";
     corrOuvrir(f.closest(".corr-cahier"), code);
   });
+  root.addEventListener("change", e => {
+    const r = e.target.closest(".corr-choix input[type=radio]"); if (!r) return;
+    const aside = r.closest(".corr-cahier");
+    rep["corr-lieu:" + aside.dataset.corr] = r.value; sauver();
+    aside.querySelectorAll(".corr-vue").forEach(v => v.hidden = v.dataset.lieu !== r.value);
+    aside.classList.add("choisi");
+  });
   corrInit();
-  window.addEventListener("storage", e => { if (e.key === CODES) corrInit(); });   // débloquée sur le site, dans l'autre onglet
+  window.addEventListener("storage", e => { if (e.key === CODES) corrInit(); });
+  window.addEventListener("beforeprint", () => document.querySelectorAll(".corr-cahier.ouverte.choisi details").forEach(d => d.open = true));   // la correction choisie s'imprime   // débloquée sur le site, dans l'autre onglet
 
   function dessinerOnglets(){
     tabs.innerHTML = `<button role="tab" type="button" data-p="couverture" style="--k:#0B1426"><span class="num">★</span><b>Couverture</b></button>`
