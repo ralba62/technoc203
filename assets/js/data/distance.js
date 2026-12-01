@@ -10,7 +10,7 @@ window.SIMULATEUR_MBOT = [
   "Ouvre <b>Vittascience</b> avec le bouton « Ouvrir le simulateur Vittascience » et programme en <b>mode blocs</b>.",
   "Le simulateur s'affiche à droite : la carte du mBot et un terrain avec le robot. (Sinon, clique sur <b>▶ Démarrer le simulateur</b>, en haut à droite.)",
   "Clique sur <b>Jouer</b> pour lancer ton programme et observe le robot. <b>Rejouer</b> recommence depuis le début ; <b>pas à pas</b> exécute un bloc à la fois pour trouver une erreur.",
-  "⚠️ Le simulateur gère mal le bouton de la carte : il le considère comme déjà appuyé, donc le robot part tout de suite. Pour tester, <b>détache le bloc « attendre jusqu'à bouton pressé »</b> (pose-le à côté), lance la simulation, puis <b>remets-le en place</b> avant d'enregistrer ou de rendre ton programme. L'appui sur le bouton se vérifiera en classe sur le vrai robot.",
+  "⚠️ Le simulateur inverse le bouton de la carte : il le considère comme appuyé dès le départ, donc le robot part tout de suite. Pour tester, place le bloc <b>« non »</b> (catégorie Logique) autour de « bouton est pressé » : <b>attendre jusqu'à non [bouton est pressé]</b>. Lance la simulation : le robot attend. Sous le terrain, dans la carte <b>« Bouton »</b>, passe le curseur sur <b>ON</b> : c'est ton appui, le robot démarre. <b>Avant de rendre ton programme ou de le tester sur le vrai robot, enlève le bloc « non »</b>.",
 ];
 
 window.DISTANCE = {
@@ -102,7 +102,7 @@ window.DISTANCE = {
     duree: "≈ 45 min",
     simulateur: true,
     distance: [
-      "Vérifie dans le simulateur (sans le bloc du bouton) : le robot avance 5 secondes puis s'arrête.",
+      "Vérifie dans le simulateur (avec le bloc « non » et le curseur du bouton sur ON) : le robot avance 5 secondes puis s'arrête.",
     ],
     pouces: [
       "Un algorithme précis dit quoi faire, à quelle vitesse et pendant combien de temps.",
