@@ -273,8 +273,10 @@
   function corrRendu(liens, cle){
     const image = u => /\.(png|jpe?g|webp|svg)$/i.test(u);
     const dist = liens.filter(l => image(l.url) && /vittascience/i.test(l.url));
-    const classe = liens.filter(l => /\.pdf$/i.test(l.url)).map(l => ({ label: l.label.replace(/\s*\(PDF\)\s*/i, ""), url: l.url.replace(/\.pdf$/i, "-1.png") }));
-    const fig = (l, alt) => `<figure><figcaption>${U.esc(l.label)}</figcaption><img src="${U.esc(l.url)}" alt="${U.esc(alt + l.label)}" loading="lazy" onload="this.style.width=Math.round(this.naturalWidth/2.2)+'px'" onerror="this.closest('figure').remove()"></figure>`;
+    // un PDF de correction = jusqu'à 4 pages en image : nom-du-pdf-1.png, -2.png… (les pages absentes disparaissent)
+    const classe = liens.filter(l => /\.pdf$/i.test(l.url)).map(l => ({ label: l.label.replace(/\s*\(PDF\)\s*/i, ""), urls: [1, 2, 3, 4].map(n => l.url.replace(/\.pdf$/i, `-${n}.png`)) }));
+    const img = (u, alt, n) => `<img src="${U.esc(u)}" alt="${U.esc(alt)}${n > 1 ? ` (page ${n})` : ""}" loading="lazy" onload="this.style.width=Math.round(this.naturalWidth/2.2)+'px'" onerror="const f=this.closest('figure'); this.remove(); if (!f.querySelector('img')) f.remove()">`;
+    const fig = (l, alt) => `<figure><figcaption>${U.esc(l.label)}</figcaption>${(l.urls || [l.url]).map((u, i) => img(u, alt + l.label, i + 1)).join("")}</figure>`;
     if (!dist.length) return classe.map(l => fig(l, "Correction : ")).join("") || `<p class="corr-vide">La correction est sur la page de l'activité.</p>`;
     const lieu = rep["corr-lieu:" + cle] || "";
     const nom = "lieu-" + cle.replace(/[^a-z0-9]/gi, "-");
