@@ -145,6 +145,7 @@
   const triad = `<span class="triad"><i style="background:#E2600E"></i><i style="background:#D9A400"></i><i style="background:#0A84C6"></i></span>`;
   const marque = `<span class="couv-brand"><span class="chip">${ICONS.chip}</span><span>Techno<b>C203</b></span></span>`;
 
+  window.name = "techno-cahier";   // les boutons « Répondre dans mon cahier » du site réutilisent cet onglet
   /* ---------- chapitres et activités visibles ---------- */
   const CH = U.prepChapitres();
   const chapitres = CA.chapitres.map(d => {
@@ -262,7 +263,10 @@
       ${c.situation.map(bloc).join("")}</article>`;
     c.visibles.forEach(a => {
       h += `<article class="feuille" ${style(c)} data-cle="${U.esc(U.cleActivite(c.id, a.site || a.titre))}">
-        <div class="act-band"><div class="n">Activité<b>${a._n}</b></div><div class="t"><small>${U.esc(c.site.num)} · ${U.esc(a.partie || c.site.titre)}</small><h2>${U.esc(a.titre)}</h2></div></div>
+        <div class="act-band"><div class="n">Activité<b>${a._n}</b></div><div class="t"><small>${U.esc(c.site.num)} · ${U.esc(a.partie || c.site.titre)}</small><h2>${U.esc(a.titre)}</h2>${(() => {
+          const i = c.site.activites.findIndex(x => x.titre === a.site);
+          return i < 0 ? "" : `<a class="vers-consignes" href="chapitre.html?c=${c.id}#a${i + 1}" target="techno-site">📄 Consignes et documents de l'activité ↗</a>`;
+        })()}</div></div>
         ${a.blocs.map(bloc).join("")}
         ${a.bilan ? bilan(a.bilan) : ""}
       </article>`;
@@ -322,6 +326,13 @@
   const [depart, cleDepart] = decodeURIComponent((location.hash || "").slice(1)).split("~");
   montrer(depart || (chapitres.find(c => c.site.statut === "en-cours") || chapitres[0] || { id:"couverture" }).id);
   if (cleDepart) setTimeout(() => U.$(`.panel.actif [data-cle="${CSS.escape(cleDepart)}"]`)?.scrollIntoView({ block:"start" }), 120);   // venant d'une activité du site
+  // onglet du cahier déjà ouvert : un nouveau clic sur ✏️ ne change que l'ancre
+  addEventListener("hashchange", () => {
+    const [p, cle] = decodeURIComponent(location.hash.slice(1)).split("~");
+    if (!cle) return;
+    montrer(p);
+    setTimeout(() => U.$(`.panel.actif [data-cle="${CSS.escape(cle)}"]`)?.scrollIntoView({ block:"start" }), 60);
+  });
 
   tabs.addEventListener("click", e => { const b = e.target.closest("[data-p]"); if (b) montrer(b.dataset.p, true); });
 

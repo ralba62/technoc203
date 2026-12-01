@@ -8,16 +8,16 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0A1020">
 <title>Chapitres — TechnoC203</title>
-<link rel="stylesheet" href="assets/css/polices.css?v=20261201070351">
-<link rel="stylesheet" href="assets/css/style.css?v=20261201070351">
-<script src="assets/js/site.js?v=20261201070351"></script>
-<script src="assets/js/data/connaissances.js?v=20261201070351"></script>
-<script src="assets/js/data/chapitres/liste.js?v=20261201070351"></script>
-<script src="assets/js/data/visibilite.js?v=20261201070351"></script>
-<script src="assets/js/verrou.js?v=20261201070351"></script>
-<script src="assets/js/data/corrections.js?v=20261201070351"></script>
-<script src="assets/js/data/corrections-ouvertes.js?v=20261201070351"></script>
-<script src="assets/js/data/dnb.js?v=20261201070351"></script>
+<link rel="stylesheet" href="assets/css/polices.css?v=20261201070932">
+<link rel="stylesheet" href="assets/css/style.css?v=20261201070932">
+<script src="assets/js/site.js?v=20261201070932"></script>
+<script src="assets/js/data/connaissances.js?v=20261201070932"></script>
+<script src="assets/js/data/chapitres/liste.js?v=20261201070932"></script>
+<script src="assets/js/data/visibilite.js?v=20261201070932"></script>
+<script src="assets/js/verrou.js?v=20261201070932"></script>
+<script src="assets/js/data/corrections.js?v=20261201070932"></script>
+<script src="assets/js/data/corrections-ouvertes.js?v=20261201070932"></script>
+<script src="assets/js/data/dnb.js?v=20261201070932"></script>
 <style>
   .prob{--k:var(--accent); border:1px solid color-mix(in srgb, var(--k) 40%, transparent); background:color-mix(in srgb, var(--k) 8%, var(--surface)); border-radius:14px; padding:16px 20px; margin:18px 0 6px; font-size:18px; font-family:var(--f-display); font-weight:500}
   .prob small{display:block; font-family:var(--f-mono); font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--k); margin-bottom:4px}
@@ -354,7 +354,7 @@
           <div class="act-body">
             <div class="act-zones${act.illustration ? " avec-img" : ""}">
               <div>
-                ${(act.docs?.length || act.outils?.length) ? `<div class="zone"><p class="zone-lbl">${ICONS.doc}Documents et outils</p><div class="btns"><a class="btn small cahier-lien" href="cahier.html#${ch.id}~${encodeURIComponent(act._cle)}">✏️ Répondre dans mon cahier</a>${(act.docs || []).map(d => btn(d, "btn small")).join("")}${(act.outils || []).map(o => btn(o)).join("")}</div>${noteSources([...(act.docs || []), ...(act.outils || [])])}</div>` : ""}
+                ${(act.docs?.length || act.outils?.length) ? `<div class="zone"><p class="zone-lbl">${ICONS.doc}Documents et outils</p><div class="btns"><a class="btn small cahier-lien" href="cahier.html#${ch.id}~${encodeURIComponent(act._cle)}" target="techno-cahier" title="Le cahier s'ouvre dans un autre onglet : garde les consignes à côté">✏️ Répondre dans mon cahier ↗</a>${(act.docs || []).map(d => btn(d, "btn small")).join("")}${(act.outils || []).map(o => btn(o)).join("")}</div>${noteSources([...(act.docs || []), ...(act.outils || [])])}</div>` : ""}
                 ${act.chezMoi?.length ? `<div class="zone"><p class="zone-lbl">${ICONS.play}Étapes</p><ol class="steps">${act.chezMoi.map(s => `<li><span>${s}</span></li>`).join("")}</ol></div>` : ""}
               </div>
               ${figure(act.illustration)}
@@ -525,6 +525,7 @@
     U.$$(".unlock").forEach(f => { const code = deja[f.dataset.cle] || ouvertes[f.dataset.cle]; if (code) ouvrir(f, code, true); });   // déjà débloquée ici, ou ouverte à tous par le professeur
   }
 
+  window.name = "techno-site";   // le cahier peut renvoyer vers cet onglet (« Consignes et documents »)
   const id = new URLSearchParams(location.search).get("c");
   const ch = C.find(x => x.id === id);
   if (ch) renderChapitre(ch);

@@ -309,3 +309,8 @@
 .rd-alerte{color:var(--ko); font-weight:600}
 .rd-note{margin:16px 0 0; color:var(--muted); font-size:13.5px}
 @media print{ .rendre-dlg{display:none !important} }
+
+/* lien vers les consignes de l'activité sur le site (onglet du site) */
+.vers-consignes{display:inline-block; margin-top:6px; font:600 13px var(--f-mono); color:var(--k); text-decoration:none}
+.vers-consignes:hover{text-decoration:underline}
+@media print{ .vers-consignes{display:none !important} }
