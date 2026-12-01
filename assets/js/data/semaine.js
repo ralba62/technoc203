@@ -8,8 +8,8 @@
      fin      : "AAAA-MM-JJ" : après cette date, le bandeau disparaît tout seul ("" = jamais)
    ========================================================== */
 window.SEMAINE = {
-  activite: "",
+  activite: "chap2/48-h-apres-l-attaque",
   rappels: [],
   echeance: null,
-  fin: "",
+  fin: "2026-12-04",
 };
