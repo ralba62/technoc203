@@ -256,6 +256,46 @@
     </article>`;
   }
 
+  /* ---------- correction : visible seulement une fois débloquée (écran seulement, jamais dans le PDF) ---------- */
+  const CODES = "codes-corrections";
+  const lireCodes = () => { try { return JSON.parse(localStorage.getItem(CODES)) || {}; } catch(e){ return {}; } };
+  function corrEncadre(cle){
+    if (!(window.CORRECTIONS || {})[cle] || !window.Verrou) return "";
+    return `<aside class="corr-cahier" data-corr="${U.esc(cle)}"><details><summary>🔒 Correction — protégée par un code</summary>
+      <form class="corr-unlock"><p>Ton professeur te donne le code quand tu as terminé l'activité. <b>À distance ?</b> Demande-le-lui par la messagerie de l'ENT.</p>
+        <div class="corr-ligne"><input type="text" name="code" placeholder="Code de la correction" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Code de la correction">
+        <button type="submit">Débloquer</button></div><p class="corr-msg" aria-live="polite"></p></form>
+      <div class="corr-contenu"></div></details></aside>`;
+  }
+  function corrRendu(liens){
+    const dist = liens.filter(l => /vittascience/i.test(l.url + " " + l.label)), classe = liens.filter(l => !dist.includes(l));
+    const lien = l => `<a class="corr-lien" href="${U.esc(l.url)}" target="_blank" rel="noopener">${U.esc(l.label)} ↗</a>`;
+    const image = u => /\.(png|jpe?g|webp|svg)$/i.test(u);
+    if (!dist.length) return `<div class="corr-liens">${liens.map(lien).join("")}</div>`;
+    return (classe.length ? `<div class="corr-part corr-classe"><p class="corr-tt">🏫 En classe — avec le robot</p><div class="corr-liens">${classe.map(lien).join("")}</div></div>` : "")
+      + `<div class="corr-part corr-dist"><p class="corr-tt">🏠 À distance — dans Vittascience</p>${dist.map(l => image(l.url)
+          ? `<figure><figcaption>${U.esc(l.label)}</figcaption><a href="${U.esc(l.url)}" target="_blank" rel="noopener"><img src="${U.esc(l.url)}" alt="Correction en blocs Vittascience : ${U.esc(l.label)}" loading="lazy"></a></figure>`
+          : `<div class="corr-liens">${lien(l)}</div>`).join("")}</div>`;
+  }
+  async function corrOuvrir(aside, code, silencieux){
+    const cle = aside.dataset.corr, msg = aside.querySelector(".corr-msg");
+    try {
+      const liens = await Verrou.dechiffrer(Verrou.normaliser(code), window.CORRECTIONS[cle]);
+      aside.querySelector(".corr-contenu").innerHTML = corrRendu(liens);
+      aside.querySelector(".corr-unlock").hidden = true;
+      aside.querySelector("summary").textContent = "🔓 Correction — débloquée";
+      aside.classList.add("ouverte");
+      const d = lireCodes(); if (d[cle] !== code){ d[cle] = code; try { localStorage.setItem(CODES, JSON.stringify(d)); } catch(e){} }
+    } catch(e){
+      if (!silencieux && msg){ msg.textContent = "Code incorrect. Vérifie l'orthographe ou demande à ton professeur."; msg.className = "corr-msg ko"; }
+    }
+  }
+  // corrections déjà débloquées (ici ou sur le site), ou ouvertes à tous par le professeur
+  function corrInit(){
+    const d = lireCodes(), ouv = window.CORRECTIONS_OUVERTES || {};
+    document.querySelectorAll(".corr-cahier:not(.ouverte)").forEach(a => { const code = d[a.dataset.corr] || ouv[a.dataset.corr]; if (code) corrOuvrir(a, code, true); });
+  }
+
   function feuillesChapitre(c){
     let h = couvertureChapitre(c);
     h += `<article class="feuille" ${style(c)}>
@@ -269,6 +309,7 @@
         })()}</div></div>
         ${a.blocs.map(bloc).join("")}
         ${a.bilan ? bilan(a.bilan) : ""}
+        ${corrEncadre(U.cleActivite(c.id, a.site || a.titre))}
       </article>`;
     });
     if (c.fiches && c.fiches.length && c.visibles.length){
@@ -296,6 +337,15 @@
   const root = U.$("#cahier"), tabs = U.$("#tabs");
   root.innerHTML = `<section class="panel" id="p-couverture" data-p="couverture">${couvertureGenerale()}${sommaire()}</section>`
     + chapitres.map(c => `<section class="panel" id="p-${c.id}" data-p="${c.id}">${feuillesChapitre(c)}</section>`).join("");
+  root.addEventListener("submit", e => {
+    const f = e.target.closest(".corr-unlock"); if (!f) return;
+    e.preventDefault();
+    const code = f.code.value.trim(); if (!code) return;
+    const msg = f.querySelector(".corr-msg"); msg.textContent = "Vérification…"; msg.className = "corr-msg";
+    corrOuvrir(f.closest(".corr-cahier"), code);
+  });
+  corrInit();
+  window.addEventListener("storage", e => { if (e.key === CODES) corrInit(); });   // débloquée sur le site, dans l'autre onglet
 
   function dessinerOnglets(){
     tabs.innerHTML = `<button role="tab" type="button" data-p="couverture" style="--k:#0B1426"><span class="num">★</span><b>Couverture</b></button>`

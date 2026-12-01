@@ -325,3 +325,29 @@
 .focus-bar{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:0 0 16px; padding:12px 16px; border-radius:12px; border:1px solid color-mix(in srgb, var(--ok) 55%, transparent); background:color-mix(in srgb, var(--ok) 12%, var(--surface)); font-size:15px}
 .focus-bar span{flex:1 1 260px}
 .focus-bar[hidden], .feuille[hidden]{display:none !important}
+
+/* ---------- correction débloquée (écran seulement) ---------- */
+.corr-cahier{margin:18px 0 0; border:1.5px dashed #94a3b8; border-radius:10px; padding:10px 14px; background:#f8fafc; color:#1f2a44; font-size:15px}
+.corr-cahier summary{cursor:pointer; font-weight:700; color:#475569}
+.corr-cahier.ouverte{border-style:solid; border-color:#16a34a; background:#f0fdf4}
+.corr-cahier.ouverte summary{color:#15803d}
+.corr-unlock p{margin:8px 0}
+.corr-ligne{display:flex; gap:8px; flex-wrap:wrap}
+.corr-ligne input{flex:1 1 180px; padding:8px 10px; border:1px solid #94a3b8; border-radius:8px; font:inherit; text-transform:uppercase; background:#fff; color:#1f2a44}
+.corr-ligne button{padding:8px 14px; border:0; border-radius:8px; background:#1d4ed8; color:#fff; font:inherit; font-weight:700; cursor:pointer}
+.corr-msg{margin:6px 0 0; font-size:14px}
+.corr-msg.ko{color:#b91c1c}
+.corr-contenu{margin-top:8px}
+.corr-part{margin:10px 0 0; padding:10px 12px; border-radius:8px; background:#fff; border:1px solid #cbd5e1}
+.corr-classe{border-color:#86efac}
+.corr-dist{border-color:#93c5fd}
+.corr-tt{margin:0 0 8px; font-weight:700; font-size:13px; letter-spacing:.06em; text-transform:uppercase}
+.corr-classe .corr-tt{color:#15803d}
+.corr-dist .corr-tt{color:#1d4ed8}
+.corr-liens{display:flex; flex-wrap:wrap; gap:8px}
+.corr-lien{display:inline-block; padding:6px 12px; border-radius:8px; border:1px solid #cbd5e1; background:#fff; color:#1d4ed8; text-decoration:none; font-weight:600}
+.corr-lien:hover{border-color:#1d4ed8}
+.corr-cahier figure{margin:8px 0 0}
+.corr-cahier figcaption{font-weight:700; margin:0 0 6px}
+.corr-cahier figure img{display:block; max-width:100%; height:auto; border:1px solid #e2e8f0; border-radius:6px; background:#fff; padding:6px}
+@media print{ .corr-cahier{display:none !important} }
