@@ -8,7 +8,7 @@
      fin      : "AAAA-MM-JJ" : après cette date, le bandeau disparaît tout seul ("" = jamais)
    ========================================================== */
 window.SEMAINE = {
-  activite: "chap1/adresse-ip-debit-et-table-de-routage",
+  activite: "",
   rappels: [],
   echeance: null,
   fin: "2026-12-03",
