@@ -13,7 +13,25 @@ window.SITE = {
   ent: "https://enthdf.fr",          // ENT des élèves (messagerie pour rendre le travail)
   // dépôt GitHub du site : utilisé par le bouton « Publier en ligne » de la page enseignant
   github: { owner: "ralba62", repo: "technoc203", branch: "main" },
+  // mesure d'audience anonyme, sans cookie (goatcounter.com) : code du compte, ou "" pour la désactiver
+  goatcounter: "technoc203",
 };
+
+/* ---------- Compteur de visites (anonyme, sans cookie) ----------
+   Une requête par page vue vers GoatCounter : adresse de la page, titre, site d'origine, largeur d'écran.
+   Rien n'est enregistré sur l'appareil. Pas de comptage en local, ni sur la page enseignant,
+   ni sur un appareil où la page enseignant a été ouverte (pour ne pas compter le professeur). */
+(function compterVisite(){
+  const code = window.SITE.goatcounter;
+  if (!code || !/github\.io$/.test(location.hostname) || /prof\.html$/.test(location.pathname)) return;
+  try { if (localStorage.getItem("stats-off")) return; } catch(e){}
+  const c = new URLSearchParams(location.search).get("c");       // chapitre.html?c=chap1 : seul paramètre gardé
+  const chemin = location.pathname.replace(/^\/technoc203/, "") + (c ? "?c=" + c : "");
+  const ref = document.referrer && !document.referrer.includes(location.host) ? document.referrer : "";
+  const q = new URLSearchParams({ p: chemin, t: document.title, r: ref, s: String(screen.width), rnd: Math.random().toString(36).slice(2) });
+  const envoyer = () => { new Image().src = `https://${code}.goatcounter.com/count?${q}`; };
+  if (document.readyState === "complete") envoyer(); else addEventListener("load", envoyer);
+})();
 
 const NAV = [
   { href: "index.html",      label: "Accueil" },
