@@ -30,7 +30,8 @@ window.SITE = {
   const ref = document.referrer && !document.referrer.includes(location.host) ? document.referrer : "";
   const q = new URLSearchParams({ p: chemin, t: document.title, r: ref, s: String(screen.width), rnd: Math.random().toString(36).slice(2) });
   const envoyer = () => { new Image().src = `https://${code}.goatcounter.com/count?${q}`; };
-  if (document.readyState === "complete") envoyer(); else addEventListener("load", envoyer);
+  const plusTard = () => setTimeout(envoyer, 800);   // laisse la page écrire son vrai titre (ex. « Chapitre 1 : … »)
+  if (document.readyState === "complete") plusTard(); else addEventListener("load", plusTard);
 })();
 
 const NAV = [
