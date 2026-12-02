@@ -26,7 +26,7 @@
 window.CAHIER = {
   annee: "2026-2027",
   professeur: "M. ALBA",
-  classes: ["3C", "3D", "3E", "3F", "3G"],
+  classes: ["3B", "3C", "3D", "3E", "3F", "3G"],
 
   chapitres: [
     /* ======================= CHAPITRE 1 ======================= */
