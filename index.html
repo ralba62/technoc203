@@ -9,15 +9,33 @@
 <meta name="theme-color" content="#0A1020">
 <title>TechnoC203 — Accueil</title>
 <meta name="description" content="Le site de technologie des élèves de 3e : les chapitres avec activités, ressources et connaissances, le glossaire, l'entraînement au DNB, les logiciels et le concours Blaise Robotics.">
-<link rel="stylesheet" href="assets/css/polices.css?v=20261202215123">
-<link rel="stylesheet" href="assets/css/style.css?v=20261202215123">
-<script src="assets/js/site.js?v=20261202215216"></script>
-<script src="assets/js/data/connaissances.js?v=20261202215123"></script>
-<script src="assets/js/data/chapitres/liste.js?v=20261202215123"></script>
-<script src="assets/js/data/visibilite.js?v=20261202215123"></script>
-<script src="assets/js/data/semaine.js?v=20261202215123"></script>
-<script src="assets/js/data/glossaire.js?v=20261202215123"></script>
+<link rel="stylesheet" href="assets/css/polices.css?v=20261208202107">
+<link rel="stylesheet" href="assets/css/style.css?v=20261208202107">
+<script src="assets/js/site.js?v=20261208202107"></script>
+<script src="assets/js/data/connaissances.js?v=20261208202107"></script>
+<script src="assets/js/data/chapitres/liste.js?v=20261208202107"></script>
+<script src="assets/js/data/visibilite.js?v=20261208202107"></script>
+<script src="assets/js/data/semaine.js?v=20261208202107"></script>
+<script src="assets/js/data/glossaire.js?v=20261208202107"></script>
 <style>
+  .parcours{margin:6px 0 34px; padding:20px; border-radius:20px; border:1px solid var(--line-2); background:var(--surface)}
+  .pc-etiq{margin:0 0 12px; font:700 13px var(--f-mono); letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
+  .pc-go{display:flex; align-items:center; gap:16px; padding:18px 22px; border-radius:16px; background:var(--accent); color:#06121f; text-decoration:none; box-shadow:0 10px 30px -12px color-mix(in srgb, var(--accent) 80%, transparent)}
+  .pc-go:hover{filter:brightness(1.06)}
+  .pc-go .pc-play{flex:none; width:52px; height:52px; border-radius:50%; background:#06121f; color:var(--accent); display:grid; place-items:center; font-size:22px}
+  .pc-go .pc-verbe{display:block; font:800 22px/1.15 var(--f-display)}
+  .pc-go .pc-ou{display:block; margin-top:3px; font:600 15.5px/1.35 var(--f-body)}
+  .pc-go.fini{background:var(--ok)}
+  .pc-liste{list-style:none; margin:16px 0 0; padding:0; display:grid; gap:8px; grid-template-columns:repeat(auto-fit, minmax(min(100%, 230px), 1fr))}
+  .pc-liste a{display:grid; grid-template-columns:34px 1fr; gap:4px 10px; align-items:center; padding:12px 14px; border-radius:14px; border:1px solid var(--line); background:var(--bg-2, var(--surface)); color:var(--ink); text-decoration:none}
+  .pc-liste a:hover{border-color:var(--c)}
+  .pc-rond{grid-row:1 / span 2; width:34px; height:34px; border-radius:50%; display:grid; place-items:center; font:700 15px var(--f-mono); border:2px solid var(--c); color:var(--c)}
+  .pc-liste .complet .pc-rond{background:var(--c); color:#06121f}
+  .pc-liste .actuel a{border:2px solid var(--c)}
+  .pc-nom{font:600 15.5px/1.25 var(--f-display)}
+  .pc-nom small{display:block; font:500 12px var(--f-mono); color:var(--muted); margin-top:2px}
+  .pc-barre{grid-column:2; height:6px; border-radius:99px; background:var(--line); overflow:hidden}
+  .pc-barre i{display:block; height:100%; background:var(--c)}
   .semaine{margin:6px 0 30px; padding:18px 20px; border-radius:18px; border:2px solid var(--accent); background:color-mix(in srgb, var(--accent) 8%, var(--surface))}
   .sem-etiq{display:flex; align-items:center; gap:8px; margin:0 0 12px; font:700 13px var(--f-mono); letter-spacing:.1em; text-transform:uppercase; color:var(--accent)}
   .sem-etiq .ico{width:17px; height:17px}
@@ -40,6 +58,9 @@
   <!-- ============ HERO ============ -->
   <!-- ============ CETTE SEMAINE (réglé dans la page enseignant) ============ -->
   <section class="semaine" id="semaine" hidden aria-label="Cette semaine"></section>
+
+  <!-- ============ MON PARCOURS : où j'en suis, et le bouton pour continuer ============ -->
+  <section class="parcours" id="parcours" hidden aria-label="Mon parcours"></section>
 
   <section class="hero">
     <div class="reveal-up">
@@ -236,6 +257,37 @@
           <b>${U.esc(ech.label)}</b>
           <span>${ech.d.toLocaleDateString("fr-FR", { weekday:"long", day:"numeric", month:"long" })} · <strong>${quand(ech.n)}</strong></span></div>` : ""}
       </div>`;
+    el.hidden = false;
+  })();
+
+  /* --- Mon parcours : le prochain travail à faire, et l'avancement de chaque chapitre --- */
+  (function parcours(){
+    const CHS = U.chapitresVisibles().filter(ch => ch._ouvert);
+    let f = {}; try { f = JSON.parse(localStorage.getItem("activites-faites")) || {}; } catch(e){}
+    const lignes = CHS.map(ch => {
+      const vis = ch.activites.map((a, i) => ({ a, i })).filter(({ a }) => a._ouvert);
+      return { ch, vis, n: vis.filter(({ i }) => f[`${ch.id}.${i}`]).length };
+    }).filter(l => l.vis.length);
+    if (!lignes.length) return;
+    const commence = lignes.some(l => l.n);
+    const actuelle = lignes.find(l => l.n < l.vis.length);
+    const prochaine = actuelle && actuelle.vis.find(({ i }) => !f[`${actuelle.ch.id}.${i}`]);
+    const num = (ch, a, i) => ch.parties ? `Activité ${a._partie + 1}.${a._num}` : `Activité ${i + 1}`;
+    const el = U.$("#parcours");
+    el.innerHTML = `<p class="pc-etiq">Mon parcours</p>
+      ${prochaine ? `<a class="pc-go" href="chapitre.html?c=${actuelle.ch.id}#a${prochaine.i + 1}">
+          <span class="pc-play">▶</span>
+          <span><span class="pc-verbe">${commence ? "Je continue" : "Je commence"}</span>
+          <span class="pc-ou">${U.esc(actuelle.ch.num)} · ${num(actuelle.ch, prochaine.a, prochaine.i)} — ${U.esc(prochaine.a.titre)}</span></span></a>`
+        : `<a class="pc-go fini" href="cahier.html?rendre"><span class="pc-play">✓</span>
+          <span><span class="pc-verbe">Tout est terminé, bravo !</span><span class="pc-ou">Pense à rendre ton travail depuis ton cahier.</span></span></a>`}
+      <ol class="pc-liste">${lignes.map(l => {
+        const complet = l.n === l.vis.length, pct = Math.round(l.n / l.vis.length * 100);
+        return `<li class="${complet ? "complet" : l === actuelle ? "actuel" : ""}" style="--c:${U.themeColor(l.ch.theme)}"><a href="chapitre.html?c=${l.ch.id}">
+          <span class="pc-rond">${complet ? "✓" : lignes.indexOf(l) + 1}</span>
+          <span class="pc-nom">${U.esc(l.ch.titre)}<small>${U.esc(l.ch.num)} · ${l.n}/${l.vis.length} activités</small></span>
+          <span class="pc-barre"><i style="width:${pct}%"></i></span></a></li>`;
+      }).join("")}</ol>`;
     el.hidden = false;
   })();
 

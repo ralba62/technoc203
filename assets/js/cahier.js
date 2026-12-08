@@ -200,8 +200,8 @@
       case "partie": return `<div class="b-partie"><span class="pn">${U.esc(b.n)}</span><h3>${U.esc(b.titre)}</h3></div>`;
       case "liste": return `<ul class="b-liste">${b.items.map(i => `<li>${i}</li>`).join("")}</ul>`;
       case "q": return b.html
-        ? `<div class="q"><div class="q-enonce"><span class="q-num">${U.esc(b.num)}</span><span class="q-txt">${b.html}</span></div>${reponse(b)}</div>`
-        : `<div class="q q-inline"><span class="q-num">${U.esc(b.num)}</span><div class="q-body">${reponse(b)}</div></div>`;
+        ? `<div class="q" data-q="${U.esc(b.id)}"><div class="q-enonce"><span class="q-num">${U.esc(b.num)}</span><span class="q-txt">${b.html}</span></div>${reponse(b)}</div>`
+        : `<div class="q q-inline" data-q="${U.esc(b.id)}"><span class="q-num">${U.esc(b.num)}</span><div class="q-body">${reponse(b)}</div></div>`;
     }
     return "";
   }
@@ -258,6 +258,57 @@
   }
 
   /* ---------- correction : visible seulement une fois débloquée (écran seulement, jamais dans le PDF) ---------- */
+  /* ---------- « J'ai fini l'activité » : un seul parcours pour terminer ----------
+     Vérifie les questions oubliées, marque l'activité comme faite (même mémoire que la case « faite » du site),
+     puis indique la suite : recopier le bilan, la correction, l'activité suivante. */
+  const FAITES = "activites-faites";
+  const lireFaites = () => { try { return JSON.parse(localStorage.getItem(FAITES)) || {}; } catch(e){ return {}; } };
+  const cleFaite = (c, a) => { const i = c.site.activites.findIndex(x => x.titre === a.site); return i < 0 ? null : `${c.id}.${i}`; };
+  const repondue = id => Object.keys(rep).some(k => (k === id || k.startsWith(id + ":")) && rep[k] !== "" && rep[k] !== false && rep[k] != null);
+  function finiZone(c, a){
+    const k = cleFaite(c, a); if (!k) return "";
+    return `<section class="fini-zone" data-fini-k="${k}" data-chap="${c.id}" data-act="${U.esc(a.site || a.titre)}"></section>`;
+  }
+  function etatFini(zone, demande){
+    const c = chapitres.find(x => x.id === zone.dataset.chap), a = c?.acts.find(x => (x.site || x.titre) === zone.dataset.act);
+    if (!a) return;
+    const fait = !!lireFaites()[zone.dataset.finiK];
+    const feuille = zone.closest(".feuille");
+    if (!fait && !demande){
+      zone.className = "fini-zone";
+      zone.innerHTML = `<button type="button" class="fini-btn" data-fini-action="verifier">✅ J'ai fini l'activité</button>`;
+      return;
+    }
+    if (!fait && demande === "verifier"){
+      const manquent = a.blocs.filter(b => b.t === "q" && !repondue(b.id));
+      if (manquent.length){
+        zone.className = "fini-zone attention";
+        zone.innerHTML = `<p><b>Attends : ${manquent.length === 1 ? "il te reste 1 question" : `il te reste ${manquent.length} questions`} sans réponse</b> (${manquent.map(b => U.esc(b.num)).join(", ")}).</p>
+          <div class="fini-actions"><button type="button" class="fini-btn" data-fini-action="completer">Je les complète</button>
+          <button type="button" class="fini-lien" data-fini-action="quand-meme">J'ai fini quand même</button></div>`;
+        feuille.querySelectorAll(".q.manque").forEach(q => q.classList.remove("manque"));
+        manquent.forEach(b => feuille.querySelector(`.q[data-q="${CSS.escape(b.id)}"]`)?.classList.add("manque"));
+        return;
+      }
+      demande = "quand-meme";
+    }
+    if (!fait && demande === "quand-meme"){ const d = lireFaites(); d[zone.dataset.finiK] = true; try { localStorage.setItem(FAITES, JSON.stringify(d)); } catch(e){} }
+    // activité terminée : la suite
+    feuille.querySelectorAll(".q.manque").forEach(q => q.classList.remove("manque"));
+    const i = c.visibles.indexOf(a), suivante = c.visibles[i + 1];
+    const corr = feuille.querySelector(".corr-cahier");
+    zone.className = "fini-zone fait";
+    zone.innerHTML = `<p class="fini-titre">🎉 Activité terminée !</p>
+      <ol class="fini-suite">
+        ${a.bilan ? `<li>Recopie le <b>bilan</b> ci-dessus dans ton cahier papier.</li>` : ""}
+        ${corr ? `<li>Vérifie tes réponses avec la <b>correction</b> : <button type="button" class="fini-lien" data-fini-action="correction">ouvrir la correction</button> (code donné par ton professeur).</li>` : ""}
+        <li>${suivante ? `Passe à la suite : <button type="button" class="fini-btn" data-fini-action="suivante" data-suivante="${U.esc(U.cleActivite(c.id, suivante.site || suivante.titre))}">Activité ${U.esc(suivante._n)} : ${U.esc(suivante.titre)} →</button>`
+          : `Chapitre terminé ! <button type="button" class="fini-btn" data-fini-action="rendre">📨 Rendre mon travail</button>`}</li>
+      </ol>
+      <button type="button" class="fini-annuler" data-fini-action="annuler">Je n'avais pas fini</button>`;
+  }
+  const majFinis = () => document.querySelectorAll(".fini-zone").forEach(z => etatFini(z));
+
   const CODES = "codes-corrections";
   const lireCodes = () => { try { return JSON.parse(localStorage.getItem(CODES)) || {}; } catch(e){ return {}; } };
   function corrEncadre(cle){
@@ -320,6 +371,7 @@
         })()}</div></div>
         ${a.blocs.map(bloc).join("")}
         ${a.bilan ? bilan(a.bilan) : ""}
+        ${finiZone(c, a)}
         ${corrEncadre(U.cleActivite(c.id, a.site || a.titre))}
       </article>`;
     });
@@ -348,6 +400,22 @@
   const root = U.$("#cahier"), tabs = U.$("#tabs");
   root.innerHTML = `<section class="panel" id="p-couverture" data-p="couverture">${couvertureGenerale()}${sommaire()}</section>`
     + chapitres.map(c => `<section class="panel" id="p-${c.id}" data-p="${c.id}">${feuillesChapitre(c)}</section>`).join("");
+  majFinis();
+  root.addEventListener("click", e => {
+    const b = e.target.closest("[data-fini-action]"); if (!b) return;
+    const zone = b.closest(".fini-zone"), act = b.dataset.finiAction;
+    if (act === "completer"){ const q = zone.closest(".feuille").querySelector(".q.manque"); q?.scrollIntoView({ behavior:"smooth", block:"center" }); q?.querySelector("textarea, input, select")?.focus({ preventScroll:true }); etatFini(zone); return; }
+    if (act === "correction"){ const corr = zone.closest(".feuille").querySelector(".corr-cahier"); corr.querySelector("details").open = true; corr.scrollIntoView({ behavior:"smooth", block:"start" }); return; }
+    if (act === "suivante"){ location.hash = `${zone.dataset.chap}~${encodeURIComponent(b.dataset.suivante)}`; scrollTo(0, 0); return; }
+    if (act === "rendre"){ document.getElementById("rendre")?.click(); return; }
+    if (act === "annuler"){ const d = lireFaites(); delete d[zone.dataset.finiK]; try { localStorage.setItem(FAITES, JSON.stringify(d)); } catch(e){} etatFini(zone); return; }
+    etatFini(zone, act);
+  });
+  // une réponse donnée efface le repère « question oubliée »
+  root.addEventListener("input", e => e.target.closest(".q.manque")?.classList.remove("manque"));
+  root.addEventListener("change", e => e.target.closest(".q.manque")?.classList.remove("manque"));
+  window.addEventListener("storage", e => { if (e.key === FAITES) majFinis(); });   // case « faite » cochée sur le site
+
   root.addEventListener("submit", e => {
     const f = e.target.closest(".corr-unlock"); if (!f) return;
     e.preventDefault();

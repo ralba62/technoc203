@@ -386,3 +386,19 @@
   .corr-cahier figure img{break-inside:avoid}
   .corr-cahier figure img{max-height:230mm; width:auto; max-width:100%}
 }
+
+/* ---------- « J'ai fini l'activité » ---------- */
+.fini-zone{margin:20px 0 0; padding:14px 16px; border-radius:12px; border:2px dashed #16a34a; background:#f0fdf4; color:#1f2a44; font-size:16px}
+.fini-zone p{margin:0 0 8px}
+.fini-btn{display:inline-block; padding:10px 18px; border:0; border-radius:10px; background:#16a34a; color:#fff; font:inherit; font-weight:700; cursor:pointer}
+.fini-btn:hover{background:#15803d}
+.fini-zone > .fini-btn:only-child{width:100%; font-size:17px; padding:14px}
+.fini-lien{border:0; background:none; padding:0; color:#1d4ed8; font:inherit; font-weight:600; text-decoration:underline; cursor:pointer}
+.fini-actions{display:flex; flex-wrap:wrap; gap:14px; align-items:center}
+.fini-zone.attention{border-style:solid; border-color:#f59e0b; background:#fffbeb}
+.fini-zone.fait{border-style:solid}
+.fini-titre{font-size:19px; font-weight:700; color:#15803d}
+.fini-suite{margin:0 0 6px; padding-left:22px; display:grid; gap:8px}
+.fini-annuler{border:0; background:none; padding:0; color:#64748b; font-size:13px; text-decoration:underline; cursor:pointer}
+.q.manque{outline:3px solid #f59e0b; outline-offset:4px; border-radius:6px}
+@media print{ .fini-zone{display:none !important} .q.manque{outline:0} }

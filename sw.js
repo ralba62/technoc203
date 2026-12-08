@@ -15,7 +15,7 @@ const ESSENTIEL = [
   "assets/js/data/chapitres/liste.js", "assets/js/data/chapitres/chap1.js", "assets/js/data/chapitres/chap2.js",
   "assets/js/data/chapitres/projet-br.js", "assets/js/data/visibilite.js", "assets/js/data/semaine.js",
   "assets/js/data/cahier.js", "assets/js/data/connaissances.js", "assets/js/data/glossaire.js",
-  "assets/js/data/dnb.js", "assets/js/data/logiciels.js", "assets/js/data/concours.js", "assets/js/data/corrections.js", "assets/js/data/corrections-ouvertes.js", "assets/js/data/distance.js",
+  "assets/js/data/dnb.js", "assets/js/data/logiciels.js", "assets/js/data/concours.js", "assets/js/data/corrections.js", "assets/js/data/corrections-ouvertes.js", "assets/js/data/distance.js", "assets/js/data/etapes.js",
   "assets/img/icones/icone-192.png",
   // polices du site
    "assets/fonts/atkinson-hyperlegible-502071.woff2",   "assets/fonts/atkinson-hyperlegible-dc4fa2.woff2",   "assets/fonts/audiowide-21aea1.woff2",   "assets/fonts/inter-1ab1ad.woff2",   "assets/fonts/jetbrains-mono-1cd702.woff2",   "assets/fonts/patrick-hand-f8005c.woff2",   "assets/fonts/space-grotesk-a57c94.woff2",

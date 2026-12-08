@@ -8,17 +8,18 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0A1020">
 <title>Chapitres — TechnoC203</title>
-<link rel="stylesheet" href="assets/css/polices.css?v=20261202215123">
-<link rel="stylesheet" href="assets/css/style.css?v=20261202215123">
-<script src="assets/js/site.js?v=20261202215216"></script>
-<script src="assets/js/data/connaissances.js?v=20261202215123"></script>
-<script src="assets/js/data/chapitres/liste.js?v=20261202215123"></script>
-<script src="assets/js/data/visibilite.js?v=20261202215123"></script>
-<script src="assets/js/verrou.js?v=20261202215123"></script>
-<script src="assets/js/data/corrections.js?v=20261202215123"></script>
-<script src="assets/js/data/corrections-ouvertes.js?v=20261202215123"></script>
-<script src="assets/js/data/distance.js?v=20261202215123"></script>
-<script src="assets/js/data/dnb.js?v=20261202215123"></script>
+<link rel="stylesheet" href="assets/css/polices.css?v=20261208202107">
+<link rel="stylesheet" href="assets/css/style.css?v=20261208202107">
+<script src="assets/js/site.js?v=20261208202107"></script>
+<script src="assets/js/data/connaissances.js?v=20261208202107"></script>
+<script src="assets/js/data/chapitres/liste.js?v=20261208202107"></script>
+<script src="assets/js/data/visibilite.js?v=20261208202107"></script>
+<script src="assets/js/verrou.js?v=20261208202107"></script>
+<script src="assets/js/data/corrections.js?v=20261208202107"></script>
+<script src="assets/js/data/corrections-ouvertes.js?v=20261208202107"></script>
+<script src="assets/js/data/etapes.js?v=20261208202107"></script>
+<script src="assets/js/data/distance.js?v=20261208202107"></script>
+<script src="assets/js/data/dnb.js?v=20261208202107"></script>
 <style>
   .prob{--k:var(--accent); border:1px solid color-mix(in srgb, var(--k) 40%, transparent); background:color-mix(in srgb, var(--k) 8%, var(--surface)); border-radius:14px; padding:16px 20px; margin:18px 0 6px; font-size:18px; font-family:var(--f-display); font-weight:500}
   .prob small{display:block; font-family:var(--f-mono); font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--k); margin-bottom:4px}
@@ -54,6 +55,18 @@
   .btn.doc{background:transparent; color:var(--ink); border-color:var(--line-2); box-shadow:none}
   .btn.doc:hover{border-color:var(--k); color:var(--k)}
   .steps{margin:0; padding:0; list-style:none; counter-reset:s; display:grid; gap:8px}
+  /* activité pas à pas : chaque étape avec ses boutons */
+  .pas{margin:0; padding:0; list-style:none; counter-reset:p; display:grid; gap:0}
+  .pas > li{counter-increment:p; position:relative; display:grid; grid-template-columns:38px 1fr; column-gap:12px; padding:0 0 16px}
+  .pas > li::before{content:counter(p); grid-row:1 / span 2; width:32px; height:32px; border-radius:50%; display:grid; place-items:center; font:700 15px var(--f-mono); color:#fff; background:var(--k); position:relative; z-index:1}
+  .pas > li:not(:last-child)::after{content:""; position:absolute; left:15px; top:34px; bottom:2px; width:2px; background:color-mix(in srgb, var(--k) 30%, transparent)}
+  .pas > li.pas-fin::before{content:"✓"; background:var(--ok); color:#06210f}
+  .pas-txt{font-size:16px; line-height:1.5; padding-top:4px}
+  .pas-btns{margin:8px 0 0 !important; display:flex; flex-wrap:wrap; gap:8px}
+  .pas-btns .btn{margin:0}
+  .plus-res{margin:4px 0 0 50px; font-size:14.5px}
+  .plus-res summary{cursor:pointer; color:var(--muted); font-weight:600}
+  .plus-res .btns{margin-top:8px}
   .steps li{counter-increment:s; display:grid; grid-template-columns:30px 1fr; gap:10px; align-items:start; font-size:15.5px}
   .steps li::before{content:counter(s); font-family:var(--f-mono); font-weight:700; font-size:13px; width:26px; height:26px; border-radius:50%; display:grid; place-items:center; color:var(--k); border:1px solid color-mix(in srgb, var(--k) 45%, transparent)}
   .act details{margin-top:12px; border-top:1px dashed var(--line-2); padding-top:10px}
@@ -149,6 +162,7 @@
   .obj{font:600 11.5px var(--f-mono); letter-spacing:.08em; text-transform:uppercase; color:var(--k); margin-right:4px}
   .act-zones{display:grid; gap:20px; align-items:start}
   .act-zones.avec-img{grid-template-columns:minmax(0, 1.25fr) minmax(0, 1fr)}
+  @media (max-width:760px){ .act-zones.avec-img{grid-template-columns:1fr} .act-zones.avec-img .illus{max-width:420px} }
   .zone{margin:0 0 16px}
   .zone-lbl{display:flex; align-items:center; gap:7px; margin:0 0 10px; padding-bottom:6px; border-bottom:1px solid var(--line); font:600 12px var(--f-mono); letter-spacing:.1em; text-transform:uppercase; color:var(--k)}
   .zone-lbl .ico{width:15px; height:15px}
@@ -291,6 +305,24 @@
     return `<div class="zone zone-pouces"><p class="zone-lbl">${IC_IDEE}Coups de pouce <span class="pouce-aide">— à ouvrir seulement si tu bloques, un par un</span></p>
       ${p.map((t, k) => `<details class="pouce"${k ? " hidden" : ""} data-pouce="${k}"><summary>Coup de pouce ${k + 1}</summary><p>${t}</p></details>`).join("")}</div>`;
   }
+  /* ---- activité pas à pas (données : etapes.js) ---- */
+  function zoneEtapes(ch, act){
+    const liens = [...(act.docs || []).map(d => ({ ...d, _cls:"btn small" })), ...(act.outils || [])];
+    const cahierBtn = `<a class="btn small cahier-lien" href="cahier.html#${ch.id}~${encodeURIComponent(act._cle)}" target="techno-cahier" title="Le cahier s'ouvre dans un autre onglet : garde les consignes à côté">✏️ Mon cahier ↗</a>`;
+    const E = (window.ETAPES || {})[act._cle];
+    if (!E){   // affichage simple : documents puis étapes
+      return `${liens.length ? `<div class="zone"><p class="zone-lbl">${ICONS.doc}Documents et outils</p><div class="btns">${cahierBtn}${liens.map(l => btn(l, l._cls)).join("")}</div>${noteSources(liens)}</div>` : ""}
+        ${act.chezMoi?.length ? `<div class="zone"><p class="zone-lbl">${ICONS.play}Étapes</p><ol class="steps">${act.chezMoi.map(s => `<li><span>${s}</span></li>`).join("")}</ol></div>` : ""}`;
+    }
+    const pris = new Set(E.flatMap(e => e.l || []));
+    const autres = liens.filter((_, k) => !pris.has(k));
+    const avecCahier = E.some(e => e.cahier);
+    return `<div class="zone zone-etapes"><p class="zone-lbl">${ICONS.play}Ce que tu dois faire, dans l'ordre</p>
+      <ol class="pas">${E.map(e => `<li><div class="pas-txt">${e.t}</div>${(e.l?.length || e.cahier) ? `<div class="btns pas-btns">${e.cahier ? cahierBtn : ""}${(e.l || []).map(k => liens[k] ? btn(liens[k], liens[k]._cls) : "").join("")}</div>` : ""}</li>`).join("")}
+        <li class="pas-fin"><div class="pas-txt">C'est terminé ? Clique sur <b>« J'ai fini l'activité »</b> ${avecCahier ? "en bas de ton cahier" : "ci-dessous"}.</div></li></ol>
+      ${autres.length ? `<details class="plus-res no-print"><summary>Plus de ressources (${autres.length})</summary><div class="btns">${autres.map(l => btn(l, l._cls)).join("")}</div></details>` : ""}
+      ${noteSources(liens)}</div>`;
+  }
   const numAct = (ch, act, i) => ch.parties ? `Activité ${act._partie + 1}.${act._num}` : `Activité ${i + 1}`;
   const nAcquises = (conn, known) => conn.filter(c => known[c.id]).length;
   // regroupe les connaissances par partie du programme (la partie n'est écrite qu'une fois)
@@ -399,7 +431,7 @@
 
       <section class="section" id="activites" style="scroll-margin-top:90px">
         <p class="bloc-etiq" style="--k:${k}"><span class="be-num">3</span>${ICONS.wrench}Activités</p>
-        <h2>${parts.length ? "Le projet en " + parts.length + " parties" : "Les activités"}</h2>
+        <h2>${parts.length > 1 ? "Le projet en " + parts.length + " parties" : "Les activités"}</h2>
         ${visibles(ch).length ? "" : `<div class="empty">Les activités de ce chapitre seront bientôt ouvertes.</div>`}
         ${parts.length ? `<div class="ptabs-chap" role="tablist" style="--k:${k}">${parts.map(({ p, pi }) => {
           const [num, ...reste] = p.titre.split(" — ");
@@ -417,8 +449,7 @@
           <div class="act-body">
             <div class="act-zones${act.illustration ? " avec-img" : ""}">
               <div>
-                ${(act.docs?.length || act.outils?.length) ? `<div class="zone"><p class="zone-lbl">${ICONS.doc}Documents et outils</p><div class="btns"><a class="btn small cahier-lien" href="cahier.html#${ch.id}~${encodeURIComponent(act._cle)}" target="techno-cahier" title="Le cahier s'ouvre dans un autre onglet : garde les consignes à côté">✏️ Répondre dans mon cahier ↗</a>${(act.docs || []).map(d => btn(d, "btn small")).join("")}${(act.outils || []).map(o => btn(o)).join("")}</div>${noteSources([...(act.docs || []), ...(act.outils || [])])}</div>` : ""}
-                ${act.chezMoi?.length ? `<div class="zone"><p class="zone-lbl">${ICONS.play}Étapes</p><ol class="steps">${act.chezMoi.map(s => `<li><span>${s}</span></li>`).join("")}</ol></div>` : ""}
+                ${zoneEtapes(ch, act)}
               </div>
               ${figure(act.illustration)}
             </div>
@@ -499,6 +530,13 @@
       U.$$(`[data-recopier="${key}"], [data-trace="${key}"]`).forEach(el => el.hidden = !voir);
       U.$$(`[data-verrou="${key}"], [data-fini="${key}"]`).forEach(el => el.hidden = voir);
     }
+
+    window.addEventListener("storage", e => {
+      if (e.key !== ACT) return;
+      const d = store(ACT);
+      U.$$("[data-act]").forEach(cb => { const v = !!d[cb.dataset.act]; if (cb.checked !== v) marquer(cb.dataset.act, v); });
+      compterParties();
+    });
 
     U.$("#app").addEventListener("toggle", e => {
       const d = e.target; if (!d.matches?.("details.pouce") || !d.open) return;
