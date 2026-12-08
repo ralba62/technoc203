@@ -291,6 +291,42 @@ U.progression = {
     a.download = `ma-progression-techno-${new Date().toISOString().slice(0, 10)}.json`;
     document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    const info = this.info(); info.date = Date.now(); info.sig = this.signature(); delete info.plusTard; this.noter(info);
+    document.querySelectorAll(".rappel-sauv").forEach(r => r.remove());
+  },
+  /* ---- rappel : « Tu n'as pas sauvegardé depuis… » ----
+     On garde la date de la dernière sauvegarde et une empreinte du travail à ce moment-là.
+     Le rappel s'affiche si le travail a changé depuis, et que la dernière sauvegarde a plus de 7 jours
+     (ou, sans sauvegarde, que le travail a commencé il y a plus de 3 jours). « Plus tard » le masque 2 jours. */
+  info(){ try { return JSON.parse(localStorage.getItem("sauvegarde-info")) || {}; } catch(e){ return {}; } },
+  noter(info){ try { localStorage.setItem("sauvegarde-info", JSON.stringify(info)); } catch(e){} },
+  signature(){
+    let s = ""; ["activites-faites", "etapes-faites", "cahier-reponses-v1"].forEach(k => { try { s += localStorage.getItem(k) || ""; } catch(e){} });
+    let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0;
+    return s.length + ":" + h;
+  },
+  aDuTravail(){
+    const lire = k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch(e){ return {}; } };
+    const rep = Object.values(lire("cahier-reponses-v1")).filter(v => v !== "" && v !== false && v != null).length;
+    return rep >= 3 || Object.values(lire("activites-faites")).some(Boolean);
+  },
+  rappel(ou){
+    if (!ou || !this.aDuTravail()) return;
+    const info = this.info(), J = 864e5, now = Date.now();
+    if (!info.depuis){ info.depuis = now; this.noter(info); }
+    if (info.plusTard && now < info.plusTard) return;
+    if (info.sig && info.sig === this.signature()) return;          // rien de nouveau depuis la dernière sauvegarde
+    const ref = info.date || info.depuis, jours = Math.floor((now - ref) / J);
+    if (info.date ? jours < 7 : jours < 3) return;
+    const div = document.createElement("div");
+    div.className = "rappel-sauv noprint no-print"; div.setAttribute("role", "status");
+    div.innerHTML = `<span class="rs-ico">💾</span><span class="rs-txt"><b>${info.date ? `Ta dernière sauvegarde date de ${jours} jours.` : "Tu n'as jamais sauvegardé ton travail."}</b> Il est enregistré seulement sur cet appareil : garde-le aussi dans un fichier, au cas où.</span>
+      <button class="btn small" type="button" data-sauv-maintenant>Sauvegarder maintenant</button><button class="rs-plus-tard" type="button" data-sauv-tard>Plus tard</button>`;
+    div.addEventListener("click", e => {
+      if (e.target.closest("[data-sauv-maintenant]")) U.progression.exporter();
+      if (e.target.closest("[data-sauv-tard]")){ const i = U.progression.info(); i.plusTard = Date.now() + 2 * J; U.progression.noter(i); div.remove(); }
+    });
+    ou.before(div);
   },
   async importer(f){
     let d;

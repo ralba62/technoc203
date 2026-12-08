@@ -9,15 +9,28 @@
 <meta name="theme-color" content="#0A1020">
 <title>TechnoC203 — Accueil</title>
 <meta name="description" content="Le site de technologie des élèves de 3e : les chapitres avec activités, ressources et connaissances, le glossaire, l'entraînement au DNB, les logiciels et le concours Blaise Robotics.">
-<link rel="stylesheet" href="assets/css/polices.css?v=20261208204927">
-<link rel="stylesheet" href="assets/css/style.css?v=20261208204927">
-<script src="assets/js/site.js?v=20261208204927"></script>
-<script src="assets/js/data/connaissances.js?v=20261208204927"></script>
-<script src="assets/js/data/chapitres/liste.js?v=20261208204927"></script>
-<script src="assets/js/data/visibilite.js?v=20261208204927"></script>
-<script src="assets/js/data/semaine.js?v=20261208204927"></script>
-<script src="assets/js/data/glossaire.js?v=20261208204927"></script>
+<link rel="stylesheet" href="assets/css/polices.css?v=20261208205332">
+<link rel="stylesheet" href="assets/css/style.css?v=20261208205332">
+<script src="assets/js/site.js?v=20261208205332"></script>
+<script src="assets/js/data/connaissances.js?v=20261208205332"></script>
+<script src="assets/js/data/chapitres/liste.js?v=20261208205332"></script>
+<script src="assets/js/data/visibilite.js?v=20261208205332"></script>
+<script src="assets/js/data/semaine.js?v=20261208205332"></script>
+<script src="assets/js/data/glossaire.js?v=20261208205332"></script>
 <style>
+  /* accueil simplifié : la devise en bandeau, les rubriques en petites tuiles */
+  .hero{display:block; min-height:0; margin:0 0 30px; padding:16px 20px; border:1px solid var(--line); border-radius:16px; background:var(--surface)}
+  .hero .reveal-up{animation:none}
+  .hero-visual, .hero .terminal, .hero-actions, .hero .eyebrow{display:none}
+  .hero h1.motto{font-size:clamp(20px, 2.6vw, 28px); margin:0 0 4px}
+  .hero h1.motto .l{display:inline; white-space:normal}
+  .hero h1.motto .l + .l::before{content:" · "; color:var(--muted)}
+  .hero .lead{margin:0; font-size:15.5px}
+  #sections{grid-template-columns:repeat(auto-fill, minmax(min(100%, 170px), 1fr)); gap:10px}
+  #sections .card{padding:14px 16px; min-height:0}
+  #sections .card p, #sections .card-num, #sections .arrow{display:none}
+  #sections .card-icon{width:36px; height:36px; margin-bottom:8px}
+  #sections .card h3{font-size:16px; margin:0}
   .parcours{margin:6px 0 34px; padding:20px; border-radius:20px; border:1px solid var(--line-2); background:var(--surface)}
   .pc-etiq{margin:0 0 12px; font:700 13px var(--f-mono); letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
   .pc-go{display:flex; align-items:center; gap:16px; padding:18px 22px; border-radius:16px; background:var(--accent); color:#06121f; text-decoration:none; box-shadow:0 10px 30px -12px color-mix(in srgb, var(--accent) 80%, transparent)}
@@ -289,6 +302,9 @@
           <span class="pc-barre"><i style="width:${pct}%"></i></span></a></li>`;
       }).join("")}</ol>`;
     el.hidden = false;
+    // le parcours montre déjà les chapitres : on masque la liste en double
+    const lc = U.$("#chapitres"); if (lc){ lc.style.display = "none"; lc.previousElementSibling.style.display = "none"; }
+    U.progression.rappel(el);
   })();
 
   /* --- Chapitres (le chapitre « en cours » est mis en avant) --- */

@@ -401,6 +401,7 @@
   root.innerHTML = `<section class="panel" id="p-couverture" data-p="couverture">${couvertureGenerale()}${sommaire()}</section>`
     + chapitres.map(c => `<section class="panel" id="p-${c.id}" data-p="${c.id}">${feuillesChapitre(c)}</section>`).join("");
   majFinis();
+  U.progression.rappel(U.$("#focusBar"));
   root.addEventListener("click", e => {
     const b = e.target.closest("[data-fini-action]"); if (!b) return;
     const zone = b.closest(".fini-zone"), act = b.dataset.finiAction;
