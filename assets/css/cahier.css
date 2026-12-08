@@ -28,7 +28,12 @@
 .more-menu button, .more-menu label{all:unset; cursor:pointer; padding:9px 12px; border-radius:8px; font-size:14.5px; color:var(--ink)}
 .more-menu button:hover, .more-menu label:hover{background:var(--surface-3)}
 .more-menu .danger{color:var(--ko)}
-.pdf-hint{font-size:13.5px; color:var(--muted); margin:0 4px 22px}
+.cahier-tete{display:flex; align-items:baseline; gap:6px 16px; flex-wrap:wrap; margin:4px 0 12px}
+.cahier-tete h1{margin:0; font-size:clamp(24px, 3vw, 32px)}
+.cahier-tete p{margin:0; color:var(--muted); font-size:15px}
+.more-menu .mm-titre{margin:6px 12px 2px; font:700 11px var(--f-mono); letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
+.more-menu .mm-aide{margin:2px 12px 8px; font-size:12.5px; line-height:1.4; color:var(--muted)}
+.cahier-bar + .focus-bar, .cahier-bar + #cahier{margin-top:14px}
 
 /* ---------- la feuille ---------- */
 .panel{display:none}
@@ -228,8 +233,21 @@
   .ctabs{flex-wrap:nowrap; overflow-x:auto; width:100%; padding-bottom:2px; scrollbar-width:none}
   .ctabs button{flex:none; padding:7px 10px}
   .ctabs button b{font-size:14px}
-  .cactions{width:100%}
+  .cactions{width:100%; flex-wrap:nowrap}
   .cactions .btn{flex:1 1 auto; justify-content:center}
+  .cactions .more{flex:none}
+  .cactions .saved{display:none}
+  .more-menu{min-width:min(290px, calc(100vw - 40px))}
+  .cahier-tete p{font-size:14px}
+  .focus-bar{padding:8px 12px; font-size:14px; flex-wrap:nowrap !important}
+  .focus-bar > span{flex:1 1 auto}
+  .focus-bar .fb-plus{display:none}
+  .focus-bar .btn{flex:none; padding:6px 10px; font-size:12.5px}
+  .cahier-bar{position:relative; top:auto; z-index:40}
+  .act-band .n{padding:8px 12px; font-size:10px}
+  .act-band .n b{font-size:28px}
+  .act-band .t{padding:10px 12px}
+  .act-band .t h2{font-size:18px}
   .saved{order:9; width:100%}
   .feuille{padding:30px 16px 30px 40px}
   .feuille::before{left:28px}
@@ -341,7 +359,8 @@
 
 /* ---------- mode activité (venant du bouton ✏️ d'une activité) ---------- */
 .focus-bar{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:0 0 16px; padding:12px 16px; border-radius:12px; border:1px solid color-mix(in srgb, var(--ok) 55%, transparent); background:color-mix(in srgb, var(--ok) 12%, var(--surface)); font-size:15px}
-.focus-bar span{flex:1 1 260px}
+.focus-bar > span{flex:1 1 260px}
+.fb-plus{color:var(--muted)}
 .focus-bar[hidden], .feuille[hidden]{display:none !important}
 
 /* ---------- correction débloquée (écran seulement) ---------- */

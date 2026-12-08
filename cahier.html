@@ -8,23 +8,22 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0A1020">
 <title>Mon cahier — TechnoC203</title>
-<link rel="stylesheet" href="assets/css/polices.css?v=20261208204013">
-<link rel="stylesheet" href="assets/css/style.css?v=20261208204013">
-<link rel="stylesheet" href="assets/css/cahier.css?v=20261208204013">
-<script src="assets/js/site.js?v=20261208204013"></script>
-<script src="assets/js/data/chapitres/liste.js?v=20261208204013"></script>
-<script src="assets/js/data/visibilite.js?v=20261208204013"></script>
-<script src="assets/js/data/cahier.js?v=20261208204013"></script>
-<script src="assets/js/verrou.js?v=20261208204013"></script>
-<script src="assets/js/data/corrections.js?v=20261208204013"></script>
-<script src="assets/js/data/corrections-ouvertes.js?v=20261208204013"></script>
+<link rel="stylesheet" href="assets/css/polices.css?v=20261208204927">
+<link rel="stylesheet" href="assets/css/style.css?v=20261208204927">
+<link rel="stylesheet" href="assets/css/cahier.css?v=20261208204936">
+<script src="assets/js/site.js?v=20261208204927"></script>
+<script src="assets/js/data/chapitres/liste.js?v=20261208204927"></script>
+<script src="assets/js/data/visibilite.js?v=20261208204927"></script>
+<script src="assets/js/data/cahier.js?v=20261208204927"></script>
+<script src="assets/js/verrou.js?v=20261208204927"></script>
+<script src="assets/js/data/corrections.js?v=20261208204927"></script>
+<script src="assets/js/data/corrections-ouvertes.js?v=20261208204927"></script>
 </head>
 <body>
 <main>
-  <header class="page-head noprint">
-    <span class="eyebrow">Mon cahier</span>
-    <h1>Mon cahier de technologie</h1>
-    <p class="lead">Ton cahier en ligne : écris tes réponses directement dans les cases. Elles sont enregistrées <b>sur cet appareil uniquement</b> (rien n'est envoyé sur Internet). Tu peux ensuite télécharger ton cahier en PDF.</p>
+  <header class="cahier-tete noprint">
+    <h1>Mon cahier</h1>
+    <p>Écris dans les cases : tes réponses s'enregistrent toutes seules, sur cet appareil.</p>
   </header>
 
   <div class="cahier-bar noprint">
@@ -32,19 +31,21 @@
     <div class="cactions">
       <span class="saved" id="saved" aria-live="polite"></span>
       <button class="btn small rendre-btn" id="rendre" type="button">📨 Rendre mon travail</button>
-      <button class="btn small" id="pdfChap" type="button">PDF de ce chapitre</button>
-      <button class="btn small ghost" id="pdfTout" type="button">PDF du cahier complet</button>
+      <button class="btn small ghost" id="exporter" type="button" title="Enregistre tout ton travail dans un fichier, pour le garder ou changer d'ordinateur">💾 Sauvegarder</button>
       <details class="more">
         <summary class="btn small ghost" aria-label="Autres actions">•••</summary>
         <div class="more-menu">
-          <button type="button" id="exporter">Sauvegarder ma progression dans un fichier</button>
-          <label>Reprendre une sauvegarde<input type="file" id="importer" accept=".json,application/json" hidden></label>
+          <p class="mm-titre">Faire un PDF</p>
+          <button type="button" id="pdfChap">PDF de ce chapitre</button>
+          <button type="button" id="pdfTout">PDF du cahier complet</button>
+          <p class="mm-aide">Dans la fenêtre qui s'ouvre, choisis « Enregistrer au format PDF » (sur Safari : bouton PDF en bas à gauche) et décoche « En-têtes et bas de page ».</p>
+          <p class="mm-titre">Mon travail</p>
+          <label>📂 Reprendre une sauvegarde<input type="file" id="importer" accept=".json,application/json" hidden></label>
           <button type="button" id="effacer" class="danger">Effacer toutes mes réponses</button>
         </div>
       </details>
     </div>
   </div>
-  <p class="pdf-hint noprint">Pour le PDF : dans la fenêtre qui s'ouvre, choisis <b>« Enregistrer au format PDF »</b> comme imprimante (sur Safari : bouton <b>PDF</b> en bas à gauche) et décoche <b>« En-têtes et bas de page »</b>. Tu changes d'ordinateur ? Utilise <b>•••</b> pour sauvegarder ta progression (cahier, activités, corrections) dans un fichier.</p>
 
   <div class="focus-bar noprint" id="focusBar" hidden></div>
   <div id="cahier"></div>
@@ -70,6 +71,6 @@
   </dialog>
 </main>
 
-<script src="assets/js/cahier.js?v=20261208204013"></script>
+<script src="assets/js/cahier.js?v=20261208204927"></script>
 </body>
 </html>

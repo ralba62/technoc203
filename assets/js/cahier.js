@@ -460,7 +460,7 @@
     U.$$(".panel .feuille").forEach(f => { f.hidden = !!focus && f.closest(".panel").dataset.p === p && f.dataset.cle !== focus; });
     const af = actFocus(), bandeau = U.$("#focusBar");
     bandeau.hidden = !af;
-    if (af) bandeau.innerHTML = `<span>✏️ Tu travailles sur <b>l'activité ${U.esc(af.a._n)} — ${U.esc(af.a.titre)}</b>. Les autres pages du chapitre sont cachées.</span>
+    if (af) bandeau.innerHTML = `<span>✏️ Tu travailles sur <b>l'activité ${U.esc(af.a._n)}</b> <span class="fb-plus">(les autres pages du chapitre sont cachées)</span></span>
       <button class="btn small ghost" type="button" id="toutChap">Voir tout le chapitre</button>`;
     U.$("#pdfChap").textContent = p === "couverture" ? "PDF de la couverture" : af ? "PDF de cette activité" : "PDF de ce chapitre";
     history.replaceState(null, "", "#" + p + (focus ? "~" + encodeURIComponent(focus) : ""));
