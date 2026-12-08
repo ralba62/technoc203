@@ -274,6 +274,7 @@ U.citerSources = (elements, debut = "Source :") => {
 U.progression = {
   cles: {
     "activites-faites":   "activités faites",
+    "etapes-faites":      "étapes cochées",
     "connaissances-3e":   "connaissances cochées",
     "codes-corrections":  "corrections débloquées",
     "cahier-reponses-v1": "réponses du cahier",

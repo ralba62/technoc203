@@ -8,18 +8,18 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0A1020">
 <title>Chapitres — TechnoC203</title>
-<link rel="stylesheet" href="assets/css/polices.css?v=20261208202107">
-<link rel="stylesheet" href="assets/css/style.css?v=20261208202107">
-<script src="assets/js/site.js?v=20261208202107"></script>
-<script src="assets/js/data/connaissances.js?v=20261208202107"></script>
-<script src="assets/js/data/chapitres/liste.js?v=20261208202107"></script>
-<script src="assets/js/data/visibilite.js?v=20261208202107"></script>
-<script src="assets/js/verrou.js?v=20261208202107"></script>
-<script src="assets/js/data/corrections.js?v=20261208202107"></script>
-<script src="assets/js/data/corrections-ouvertes.js?v=20261208202107"></script>
-<script src="assets/js/data/etapes.js?v=20261208202107"></script>
-<script src="assets/js/data/distance.js?v=20261208202107"></script>
-<script src="assets/js/data/dnb.js?v=20261208202107"></script>
+<link rel="stylesheet" href="assets/css/polices.css?v=20261208203226">
+<link rel="stylesheet" href="assets/css/style.css?v=20261208203226">
+<script src="assets/js/site.js?v=20261208203226"></script>
+<script src="assets/js/data/connaissances.js?v=20261208203226"></script>
+<script src="assets/js/data/chapitres/liste.js?v=20261208203226"></script>
+<script src="assets/js/data/visibilite.js?v=20261208203226"></script>
+<script src="assets/js/verrou.js?v=20261208203226"></script>
+<script src="assets/js/data/corrections.js?v=20261208203226"></script>
+<script src="assets/js/data/corrections-ouvertes.js?v=20261208203226"></script>
+<script src="assets/js/data/etapes.js?v=20261208203226"></script>
+<script src="assets/js/data/distance.js?v=20261208203226"></script>
+<script src="assets/js/data/dnb.js?v=20261208203226"></script>
 <style>
   .prob{--k:var(--accent); border:1px solid color-mix(in srgb, var(--k) 40%, transparent); background:color-mix(in srgb, var(--k) 8%, var(--surface)); border-radius:14px; padding:16px 20px; margin:18px 0 6px; font-size:18px; font-family:var(--f-display); font-weight:500}
   .prob small{display:block; font-family:var(--f-mono); font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--k); margin-bottom:4px}
@@ -55,16 +55,64 @@
   .btn.doc{background:transparent; color:var(--ink); border-color:var(--line-2); box-shadow:none}
   .btn.doc:hover{border-color:var(--k); color:var(--k)}
   .steps{margin:0; padding:0; list-style:none; counter-reset:s; display:grid; gap:8px}
-  /* activité pas à pas : chaque étape avec ses boutons */
-  .pas{margin:0; padding:0; list-style:none; counter-reset:p; display:grid; gap:0}
-  .pas > li{counter-increment:p; position:relative; display:grid; grid-template-columns:38px 1fr; column-gap:12px; padding:0 0 16px}
-  .pas > li::before{content:counter(p); grid-row:1 / span 2; width:32px; height:32px; border-radius:50%; display:grid; place-items:center; font:700 15px var(--f-mono); color:#fff; background:var(--k); position:relative; z-index:1}
-  .pas > li:not(:last-child)::after{content:""; position:absolute; left:15px; top:34px; bottom:2px; width:2px; background:color-mix(in srgb, var(--k) 30%, transparent)}
-  .pas > li.pas-fin::before{content:"✓"; background:var(--ok); color:#06210f}
+  /* activité pas à pas : chaque étape avec ses boutons, à cocher */
+  .pas{margin:0; padding:0; list-style:none; display:grid; gap:0}
+  .pas > li{position:relative; display:grid; grid-template-columns:40px 1fr; column-gap:12px; padding:0 0 16px}
+  .pas > li:not(:last-child)::after{content:""; position:absolute; left:17px; top:38px; bottom:2px; width:2px; background:color-mix(in srgb, var(--k) 30%, transparent)}
+  .pas-n{width:36px; height:36px; border-radius:50%; display:grid; place-items:center; font:700 15px var(--f-mono); color:#fff; background:var(--k); border:2px solid var(--k); cursor:pointer; padding:0; position:relative; z-index:1}
+  .pas-n:hover{filter:brightness(1.12)}
+  .pas-n[aria-pressed="true"]{background:var(--ok); border-color:var(--ok); color:#06210f}
+  .pas-n[aria-pressed="true"] span{font-size:0}
+  .pas-n[aria-pressed="true"] span::before{content:"✓"; font-size:18px}
+  .pas > li.cochee .pas-txt{color:var(--muted)}
+  .pas-n.fin{cursor:default; background:transparent; color:var(--ok); border-color:var(--ok)}
+  .pas-fin.prete .pas-n.fin{background:var(--ok); color:#06210f}
+  .pas-fin.prete .pas-txt{font-weight:600}
+  .pas-compte{margin-left:auto; font:600 12.5px var(--f-mono); letter-spacing:0; color:var(--muted)}
+  .pas-aide{margin:-4px 0 12px; font-size:13.5px; color:var(--muted)}
   .pas-txt{font-size:16px; line-height:1.5; padding-top:4px}
   .pas-btns{margin:8px 0 0 !important; display:flex; flex-wrap:wrap; gap:8px}
   .pas-btns .btn{margin:0}
-  .plus-res{margin:4px 0 0 50px; font-size:14.5px}
+  /* page du chapitre en tuiles */
+  .retour{font-family:var(--f-mono); font-size:14px; text-decoration:none}
+  .chap-tete{display:flex; gap:20px; align-items:flex-end; flex-wrap:wrap; margin:6px 0 14px}
+  .ct-gauche{flex:1 1 420px; min-width:0}
+  .chap-tete h1{margin:6px 0 10px}
+  .gq{margin:0; font-size:17px; line-height:1.5; padding:10px 14px; border-left:4px solid var(--k); background:color-mix(in srgb, var(--k) 8%, transparent); border-radius:0}
+  .gq span{display:block; font:700 11.5px var(--f-mono); letter-spacing:.1em; text-transform:uppercase; color:var(--k); margin-bottom:2px}
+  .histoire{margin:0 0 20px; border:1px solid var(--line); border-radius:12px; padding:10px 16px; background:var(--surface)}
+  .histoire summary{cursor:pointer; font-weight:600}
+  .histoire summary span{font-weight:400; color:var(--muted); font-size:14px}
+  .histoire .bloc-grid{margin-top:12px}
+  .histoire-img{margin-top:12px; max-width:520px}
+  .t-partie{font-size:17px; margin:18px 0 10px; color:var(--muted)}
+  .tuiles{display:grid; gap:12px; grid-template-columns:repeat(auto-fill, minmax(min(100%, 230px), 1fr))}
+  .tuile{display:flex; flex-direction:column; gap:4px; padding:14px 16px; border-radius:14px; border:1px solid var(--line-2); background:var(--surface); color:var(--ink); text-decoration:none; min-height:128px; transition:border-color .15s, transform .15s}
+  .tuile:hover{border-color:var(--k); transform:translateY(-2px)}
+  .t-etat{font:700 11.5px var(--f-mono); letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
+  .t-num{font:600 12.5px var(--f-mono); color:var(--k)}
+  .t-titre{font:600 17px/1.3 var(--f-display)}
+  .t-meta{margin-top:auto; font-size:13px; color:var(--muted)}
+  .t-barre{height:5px; border-radius:99px; background:var(--line); overflow:hidden}
+  .t-barre i{display:block; height:100%; background:var(--k)}
+  .tuile.actuelle{border:2px solid var(--k); background:color-mix(in srgb, var(--k) 10%, var(--surface))}
+  .tuile.actuelle .t-etat{color:var(--k)}
+  .tuile.faite{border-color:color-mix(in srgb, var(--ok) 55%, transparent); background:color-mix(in srgb, var(--ok) 8%, var(--surface))}
+  .tuile.faite .t-etat{color:var(--ok)}
+  .pastilles{display:flex; flex-wrap:wrap; gap:8px; margin:22px 0 12px}
+  .replis{display:grid; gap:10px; margin-top:22px}
+  .repli{border:1px solid var(--line); border-radius:12px; padding:10px 16px; background:var(--surface); scroll-margin-top:90px}
+  .repli > summary{cursor:pointer; font-weight:600; display:flex; gap:10px; align-items:center}
+  .repli > summary span{margin-left:auto; font:500 12.5px var(--f-mono); color:var(--muted)}
+  .repli[open] > summary{margin-bottom:12px}
+  .repli .soft-row{display:flex; flex-wrap:wrap; gap:8px}
+  .soft-notes{margin:12px 0 0; padding-left:18px; font-size:14.5px; color:var(--muted)}
+  @media (max-width:600px){ .chap-tete .chap-logo{max-height:56px; width:auto} .chap-tete .chap-progress{text-align:left; width:100%} .tuile{min-height:0} }
+  /* activité seule */
+  .act.seule .act-head h1.act-titre{font-size:clamp(22px, 3vw, 30px); margin:0 0 6px}
+  .aide-titre{margin:22px 0 6px; font:700 12px var(--f-mono); letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
+  .act-pager{margin-top:18px}
+  .plus-res{margin:4px 0 0 52px; font-size:14.5px}
   .plus-res summary{cursor:pointer; color:var(--muted); font-weight:600}
   .plus-res .btns{margin-top:8px}
   .steps li{counter-increment:s; display:grid; grid-template-columns:30px 1fr; gap:10px; align-items:start; font-size:15.5px}
@@ -317,9 +365,11 @@
     const pris = new Set(E.flatMap(e => e.l || []));
     const autres = liens.filter((_, k) => !pris.has(k));
     const avecCahier = E.some(e => e.cahier);
-    return `<div class="zone zone-etapes"><p class="zone-lbl">${ICONS.play}Ce que tu dois faire, dans l'ordre</p>
-      <ol class="pas">${E.map(e => `<li><div class="pas-txt">${e.t}</div>${(e.l?.length || e.cahier) ? `<div class="btns pas-btns">${e.cahier ? cahierBtn : ""}${(e.l || []).map(k => liens[k] ? btn(liens[k], liens[k]._cls) : "").join("")}</div>` : ""}</li>`).join("")}
-        <li class="pas-fin"><div class="pas-txt">C'est terminé ? Clique sur <b>« J'ai fini l'activité »</b> ${avecCahier ? "en bas de ton cahier" : "ci-dessous"}.</div></li></ol>
+    const et = store(ETAP), fait = n => !!et[`${act._cle}#${n}`], nf = E.filter((_, n) => fait(n)).length;
+    return `<div class="zone zone-etapes"><p class="zone-lbl">${ICONS.play}Ce que tu dois faire, dans l'ordre <span class="pas-compte">${nf}/${E.length}</span></p>
+      <p class="pas-aide no-print">Clique sur le numéro d'une étape quand tu l'as faite.</p>
+      <ol class="pas">${E.map((e, n) => `<li${fait(n) ? ' class="cochee"' : ""}><button type="button" class="pas-n" data-etape="${U.esc(act._cle)}#${n}" aria-pressed="${fait(n)}" aria-label="Étape ${n + 1} : cocher quand elle est faite"><span>${n + 1}</span></button><div><div class="pas-txt">${e.t}</div>${(e.l?.length || e.cahier) ? `<div class="btns pas-btns">${e.cahier ? cahierBtn : ""}${(e.l || []).map(k => liens[k] ? btn(liens[k], liens[k]._cls) : "").join("")}</div>` : ""}</div></li>`).join("")}
+        <li class="pas-fin${nf === E.length ? " prete" : ""}"><span class="pas-n fin">✓</span><div class="pas-txt">C'est terminé ? Clique sur <b>« J'ai fini l'activité »</b> ${avecCahier ? "en bas de ton cahier" : "plus bas"}.</div></li></ol>
       ${autres.length ? `<details class="plus-res no-print"><summary>Plus de ressources (${autres.length})</summary><div class="btns">${autres.map(l => btn(l, l._cls)).join("")}</div></details>` : ""}
       ${noteSources(liens)}</div>`;
   }
@@ -367,271 +417,254 @@
       <p style="margin-top:26px"><a class="btn ghost" href="connaissances.html">Voir tout le programme de 3e</a></p>`;
   }
 
-  /* ---------- Un chapitre ---------- */
+  /* ---------- Un chapitre : la page en tuiles, ou une activité seule (?c=chap1&a=2) ---------- */
+  const ETAP = "etapes-faites";   // étapes cochées par l'élève : { "chap1/titre#0": true, … }
+  let CUR = null;                 // chapitre affiché
+
+  function choixActivite(ch){
+    const p = new URLSearchParams(location.search), h = (location.hash.match(/^#a(\d+)$/) || [])[1];
+    const n = +(p.get("a") || h || 0);
+    return n ? visibles(ch).find(v => v.i === n - 1) || null : null;
+  }
+  const lienAct = (ch, i) => `chapitre.html?c=${ch.id}&a=${i + 1}`;
+  const nbEtapes = act => ((window.ETAPES || {})[act._cle] || []).length;
+  const nbCochees = (act, et) => ((window.ETAPES || {})[act._cle] || []).filter((_, n) => et[`${act._cle}#${n}`]).length;
+
   function renderChapitre(ch){
+    CUR = ch;
+    const sel = choixActivite(ch);
+    if (sel) renderActivite(ch, sel); else renderTuiles(ch);
+    debloquerCorrections();
+  }
+
+  /* ---- la page du chapitre : un écran, une tuile par activité ---- */
+  function renderTuiles(ch){
     document.title = `${ch.num} : ${ch.titre} — TechnoC203`;
     const idx = C.indexOf(ch), k = U.themeColor(ch.theme);
-    const done = store(ACT), known = store(KNOW);
-    const conn = connaissancesDe(ch);
-    const entr = entrainementDe(ch);
-    const traceActs = visibles(ch).filter(({ act }) => act.retenir?.length);
+    const done = store(ACT), known = store(KNOW), et = store(ETAP);
+    const conn = connaissancesDe(ch), entr = entrainementDe(ch);
+    const vis = visibles(ch);
+    const traceActs = vis.filter(({ act }) => act.retenir?.length);
     const voirRetenir = key => APERCU || !!done[key];
     const a = avancement(ch);
-    const parts = ch.parties ? ch.parties.map((p, pi) => ({ p, pi, n: visibles(ch).filter(v => v.act._partie === pi).length })).filter(x => x.n) : [];
+    const actuelle = vis.find(({ i }) => !done[`${ch.id}.${i}`]);
+    const tuile = ({ act, i }) => {
+      const fait = !!done[`${ch.id}.${i}`], ici = actuelle && actuelle.i === i;
+      const ne = nbEtapes(act), nc = nbCochees(act, et);
+      return `<a class="tuile${fait ? " faite" : ici ? " actuelle" : ""}" href="${lienAct(ch, i)}">
+        <span class="t-etat">${fait ? "✓ Faite" : ici ? "▶ À faire maintenant" : "À faire"}</span>
+        <span class="t-num">${ch.parties ? `Activité ${act._partie + 1}.${act._num}` : `Activité ${i + 1}`}</span>
+        <b class="t-titre">${U.esc(act.titre)}</b>
+        <span class="t-meta">${DIST(act).duree ? `⏱ ${U.esc(DIST(act).duree)}` : ""}${ne && !fait ? `${DIST(act).duree ? " · " : ""}${nc}/${ne} étapes` : ""}</span>
+        ${ne && !fait && nc ? `<span class="t-barre"><i style="width:${Math.round(nc / ne * 100)}%"></i></span>` : ""}
+      </a>`;
+    };
+    const parts = ch.parties ? ch.parties.map((p, pi) => ({ p, pi, acts: vis.filter(v => v.act._partie === pi) })).filter(x => x.acts.length) : [];
+    const groupesT = parts.length ? parts : [{ acts: vis }];
+    const pastilles = [
+      traceActs.length && ["trace", "✏️ Ce que je retiens"],
+      ch.logiciels?.length && ["logiciels", "💻 Logiciels"],
+      ["vocabulaire", "📖 Vocabulaire"],
+      conn.length && ["connaissances", "🎯 Connaissances"],
+      entr.length && ["entrainement", "📝 S'entraîner au DNB"],
+    ].filter(Boolean);
 
     U.$("#app").innerHTML = `
-      <p class="no-print"><a href="chapitre.html" style="font-family:var(--f-mono); font-size:14px; text-decoration:none">← tous les chapitres</a></p>
-      <header class="page-head">
-        <span class="eyebrow">${U.esc(ch.num)} ${statutTag(ch.statut)} ${ch._ouvert ? "" : badgeMasque()}</span>
-        <div class="chap-titre${ch.logo ? " avec-logo" : ""}"><h1>${U.esc(ch.titre)}</h1>${ch.logo ? `<img class="chap-logo" src="${U.esc(ch.logo)}" alt="Logo du concours ${U.esc(ch.titre)}">` : ""}</div>
+      <p class="no-print"><a class="retour" href="chapitre.html">← tous les chapitres</a></p>
+      <header class="chap-tete" style="--k:${k}">
+        <div class="ct-gauche">
+          <span class="eyebrow">${U.esc(ch.num)} ${statutTag(ch.statut)} ${ch._ouvert ? "" : badgeMasque()}</span>
+          <div class="chap-titre${ch.logo ? " avec-logo" : ""}"><h1>${U.esc(ch.titre)}</h1>${ch.logo ? `<img class="chap-logo" src="${U.esc(ch.logo)}" alt="Logo du concours ${U.esc(ch.titre)}">` : ""}</div>
+          <p class="gq"><span>La grande question</span>${U.esc(ch.problematique)}</p>
+        </div>
+        <div class="chap-progress">Mon avancement<div class="progress"><div style="width:${a.pct}%"></div></div><span>${a.n}/${a.total} activités</span></div>
       </header>
+      <details class="histoire" style="--k:${k}"><summary>📖 L'histoire du chapitre <span>(à lire au début)</span></summary>
+        <div class="bloc-grid${ch.illustration ? " avec-img" : ""}"><p class="bloc-txt">${U.esc(ch.situation)}</p>${figure(ch.illustration)}</div>
+        ${ch.illusProbleme ? `<div class="histoire-img">${figure(ch.illusProbleme)}</div>` : ""}
+      </details>
 
-      <section class="bloc bloc-situation">
-        <p class="bloc-etiq"><span class="be-num">1</span>${ICONS.flag}Situation de départ</p>
-        <div class="bloc-grid${ch.illustration ? " avec-img" : ""}">
-          <p class="bloc-txt">${U.esc(ch.situation)}</p>
-          ${figure(ch.illustration)}
+      <section id="activites" class="tuiles-zone" style="--k:${k}">
+        ${vis.length ? "" : `<div class="empty">Les activités de ce chapitre seront bientôt ouvertes.</div>`}
+        ${groupesT.map(g => `${g.p ? `<h2 class="t-partie">${U.esc(g.p.titre)}</h2>` : ""}<div class="tuiles">${g.acts.map(tuile).join("")}</div>`).join("")}
+      </section>
+
+
+      <div class="replis" style="--k:${k}">
+      ${traceActs.length ? `<details class="repli bloc-trace" id="trace"><summary>✏️ Ce que je retiens <span>${traceActs.filter(({ i }) => done[`${ch.id}.${i}`]).length}/${traceActs.length} bilans</span></summary>
+        <div class="trace-tete"><p class="trace-aide no-print">Tout ce que tu dois avoir recopié dans ton cahier pour ce chapitre. Un bilan apparaît quand tu as fini l'activité.</p>
+          <button class="btn small ghost no-print" type="button" id="imprTrace">${ICONS.doc} Imprimer / PDF</button></div>
+        <div class="trace-page">
+          <p class="tp-titre">${U.esc(ch.num)} — ${U.esc(ch.titre)}</p>
+          ${traceActs.map(({ act, i }) => `<div class="trace-act"${voirRetenir(`${ch.id}.${i}`) ? "" : " hidden"}>
+            <p class="ta-titre">${U.esc(numAct(ch, act, i))} — ${U.esc(act.titre)}</p>
+            <ul>${act.retenir.map(r => `<li>${r}</li>`).join("")}</ul></div>
+          <p class="trace-verrou no-print"${voirRetenir(`${ch.id}.${i}`) ? " hidden" : ""}>${ICONS.lock} ${U.esc(numAct(ch, act, i))} : termine l'activité pour voir son bilan.</p>`).join("")}
         </div>
-      </section>
+      </details>` : ""}
 
-      <section class="bloc bloc-prob">
-        <p class="bloc-etiq"><span class="be-num">2</span>${IC_Q}Problématique</p>
-        <div class="bloc-grid${ch.illusProbleme ? " avec-img" : ""}">
-          <p class="prob-txt">${U.esc(ch.problematique)}</p>
-          ${figure(ch.illusProbleme)}
-        </div>
-      </section>
-
-      <section class="absent no-print">
-        <div class="ico-big">${ICONS.book}</div>
-        <div><strong>Absent ou en retard ? Fais le chapitre chez toi.</strong>
-          <ol><li>Ouvre les logiciels du chapitre.</li><li>Pour chaque activité, suis les étapes et réponds dans <b>ton cahier en ligne</b> (bouton ✏️), sans rien imprimer.</li>
-          <li>Clique sur « J'ai fini l'activité », puis recopie l'encadré <b>« À recopier dans ton cahier »</b>.</li><li>À la fin, vérifie ton cahier avec <b>« Ma trace écrite »</b>, puis <a href="cahier.html?rendre#${ch.id}"><b>rends ton travail</b></a> par la messagerie de l'ENT.</li></ol></div>
-        <div class="chap-progress">Mon avancement<div class="progress"><div id="chapProg" style="width:${a.pct}%"></div></div><span id="chapTxt">${a.n}/${a.total} activités</span></div>
-      </section>
-
-      <nav class="jump chips no-print">
-        <a class="chip" href="#activites">Activités</a>
-        ${traceActs.length ? `<a class="chip" href="#trace">Ma trace écrite</a>` : ""}
-        ${conn.length ? `<a class="chip" href="#connaissances">Connaissances</a>` : ""}<a class="chip" href="#vocabulaire">Vocabulaire</a>
-        ${entr.length ? `<a class="chip" href="#entrainement">S'entraîner</a>` : ""}
-      </nav>
-
-      ${ch.logiciels?.length ? `<section class="soft-bar" id="logiciels" style="--k:${k}">
-        <div class="soft-row"><span class="label" style="margin:0 6px 0 0">Logiciels et outils</span>
+      ${ch.logiciels?.length ? `<details class="repli" id="logiciels"><summary>💻 Logiciels et outils du chapitre</summary>
+        <div class="soft-row">
           ${ch.logiciels.map(l => {
             const ico = l.logo ? U.logo(l.logo, l.icone) : `<span class="logo-box no-logo">${U.icon(l.icone || "terminal")}</span>`;
             return l.url ? `<a class="soft-pill" href="${U.esc(l.url)}" title="${U.esc(l.note)}">${ico}<span>${U.esc(l.nom)}</span></a>`
                          : `<span class="soft-pill" title="${U.esc(l.note)}">${ico}<span>${U.esc(l.nom)}</span></span>`;
           }).join("")}
         </div>
-        <details class="soft-help"><summary>Comment les installer ou les ouvrir ?</summary>
-          <ul>${ch.logiciels.map(l => `<li><b>${U.esc(l.nom)}</b> : ${U.esc(l.note)}</li>`).join("")}</ul></details>
-      </section>` : ""}
+        <ul class="soft-notes">${ch.logiciels.map(l => `<li><b>${U.esc(l.nom)}</b> : ${U.esc(l.note)}</li>`).join("")}</ul>
+      </details>` : ""}
 
-      <section class="section" id="activites" style="scroll-margin-top:90px">
-        <p class="bloc-etiq" style="--k:${k}"><span class="be-num">3</span>${ICONS.wrench}Activités</p>
-        <h2>${parts.length > 1 ? "Le projet en " + parts.length + " parties" : "Les activités"}</h2>
-        ${visibles(ch).length ? "" : `<div class="empty">Les activités de ce chapitre seront bientôt ouvertes.</div>`}
-        ${parts.length ? `<div class="ptabs-chap" role="tablist" style="--k:${k}">${parts.map(({ p, pi }) => {
-          const [num, ...reste] = p.titre.split(" — ");
-          return `<button role="tab" type="button" data-partie="${pi}" aria-selected="false"><b>${U.esc(num)}</b><span>${U.esc(reste.join(" — ") || "")}</span><em class="pcount" data-count="${pi}"></em></button>`;
-        }).join("")}</div>` : ""}
-        ${parts.map(({ p, pi }) => p.note ? `<div class="partie" data-p="${pi}" id="partie${pi + 1}" style="--k:${k}"><p>${p.note}</p></div>` : `<span data-p="${pi}" id="partie${pi + 1}"></span>`).join("")}
-        ${visibles(ch).map(({ act, i }) => `
-        <article class="act closed${done[`${ch.id}.${i}`] ? " done" : ""}" id="a${i + 1}" style="--k:${k}"${parts.length ? ` data-p="${act._partie}"` : ""}>
-          <div class="act-head">
-            <span class="act-num">${ch.parties ? `${act._partie + 1}.${act._num}` : `A${i + 1}`}</span>
-            <div><h3>${U.esc(act.titre)} ${act._ouvert ? "" : badgeMasque()}</h3>${act.objectif ? `<p><b class="obj">Objectif</b> ${U.esc(act.objectif)}</p>` : ""}${DIST(act).duree ? `<p class="duree">⏱ ${U.esc(DIST(act).duree)}</p>` : ""}</div>
-            <label class="act-done no-print"><input type="checkbox" data-act="${ch.id}.${i}"${done[`${ch.id}.${i}`] ? " checked" : ""}> faite</label>
-            <button class="act-toggle no-print" type="button" aria-expanded="false" aria-label="Ouvrir ou fermer l'activité">${ICONS.arrow}</button>
-          </div>
-          <div class="act-body">
-            <div class="act-zones${act.illustration ? " avec-img" : ""}">
-              <div>
-                ${zoneEtapes(ch, act)}
-              </div>
-              ${figure(act.illustration)}
-            </div>
-            ${zoneDistance(act)}
-            ${zonePouces(act)}
-            ${act.retenir?.length ? `<div class="zone zone-retenir">
-              <button class="btn fini no-print" type="button" data-fini="${ch.id}.${i}"${voirRetenir(`${ch.id}.${i}`) ? " hidden" : ""}>${IC_OK} J'ai fini l'activité : voir ce que je dois recopier</button>
-              <div class="recopier" data-recopier="${ch.id}.${i}"${voirRetenir(`${ch.id}.${i}`) ? "" : " hidden"}>
-                <p class="rc-lbl">${IC_CRAYON} À recopier dans ton cahier</p>
-                <p class="rc-titre">${U.esc(numAct(ch, act, i))} — ${U.esc(act.titre)}</p>
-                <ul>${act.retenir.map(r => `<li>${r}</li>`).join("")}</ul>
-              </div>
-            </div>` : ""}
-            ${(() => {
-              const cleA = Verrou.cleActivite(ch.id, act.titre);
-              if ((window.CORRECTIONS || {})[cleA]) return `<details class="corr"><summary>🔒 Correction — protégée par un code</summary>
-                <form class="unlock" data-cle="${cleA}"><p>Ton professeur te donne le code quand tu as terminé l'activité. <b>À distance ?</b> Demande-le-lui par la messagerie de l'ENT.</p>
-                  <div class="unlock-row"><input type="text" name="code" placeholder="Code de la correction" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Code de la correction">
-                  <button class="btn small" type="submit">Débloquer</button></div><p class="unlock-msg" aria-live="polite"></p></form>
-                <div class="btns liens-corr" style="margin:10px 0 0"></div></details>`;
-              const cs = [].concat(act.corrections || [], act.correction || []);
-              return cs.length ? `<details class="corr"><summary>Correction — à ouvrir seulement après avoir essayé !</summary>${rendreCorr(cs)}</details>` : "";
-            })()}
-            <p class="question-prof no-print">💬 Une question ? <a href="${U.esc(SITE.ent || "https://enthdf.fr")}" target="_blank" rel="noopener">Écris à ton professeur par la messagerie de l'ENT ↗</a></p>
-          </div>
-        </article>`).join("")}
-      </section>
+      <details class="repli" id="vocabulaire"><summary>📖 Le vocabulaire du chapitre</summary>
+        <div class="words">${ch.mots.map(m => `<a href="glossaire.html?q=${encodeURIComponent(m)}">${U.esc(m)}</a>`).join("")}</div>
+      </details>
 
-      ${traceActs.length ? `<section class="section bloc-trace" id="trace" style="scroll-margin-top:90px; --k:${k}">
-        <p class="bloc-etiq" style="--k:#e0a800"><span class="be-num">4</span>${IC_CRAYON}Bilan</p>
-        <div class="trace-tete"><h2>Ma trace écrite</h2>
-          <button class="btn small ghost no-print" type="button" id="imprTrace">${ICONS.doc} Imprimer / PDF</button></div>
-        <p class="trace-aide no-print">Tout ce que tu dois avoir recopié dans ton cahier pour ce chapitre. Un bilan apparaît quand tu as fini l'activité.</p>
-        <div class="trace-page">
-          <p class="tp-titre">${U.esc(ch.num)} — ${U.esc(ch.titre)}</p>
-          ${traceActs.map(({ act, i }) => `<div class="trace-act" data-trace="${ch.id}.${i}"${voirRetenir(`${ch.id}.${i}`) ? "" : " hidden"}>
-            <p class="ta-titre">${U.esc(numAct(ch, act, i))} — ${U.esc(act.titre)}</p>
-            <ul>${act.retenir.map(r => `<li>${r}</li>`).join("")}</ul></div>
-          <p class="trace-verrou no-print" data-verrou="${ch.id}.${i}"${voirRetenir(`${ch.id}.${i}`) ? " hidden" : ""}>${ICONS.lock} ${U.esc(numAct(ch, act, i))} : termine l'activité pour voir son bilan.</p>`).join("")}
-        </div>
-      </section>` : ""}
-
-      <p class="plus-loin" style="--k:${k}">Pour aller plus loin</p>
-
-      ${conn.length ? `<details class="section kfold" id="connaissances" style="scroll-margin-top:90px; --k:${k}">
-        <summary><span class="kf-titre">Les connaissances du programme</span><span class="kf-compte" id="kCompte">${nAcquises(conn, known)}/${conn.length} acquises</span></summary>
+      ${conn.length ? `<details class="repli" id="connaissances"><summary>🎯 Les connaissances du programme <span id="kCompte">${nAcquises(conn, known)}/${conn.length} acquises</span></summary>
         <p class="kf-aide">Ce que tu dois maîtriser à la fin du chapitre. Coche quand c'est acquis : c'est enregistré aussi dans la page <a href="connaissances.html">Connaissances</a>.</p>
         ${groupes(conn).map(g => `<h3 class="kf-partie">${U.esc(g.partie)}</h3>
         <ul class="klist">${g.items.map(c => `<li><label><input type="checkbox" data-k="${c.id}"${known[c.id] ? " checked" : ""}><span>${U.esc(c.k)}</span></label></li>`).join("")}</ul>`).join("")}
       </details>` : ""}
 
-      <section class="section" id="vocabulaire" style="scroll-margin-top:90px">
-        <h2>Le vocabulaire du chapitre</h2>
-        <div class="words">${ch.mots.map(m => `<a href="glossaire.html?q=${encodeURIComponent(m)}">${U.esc(m)}</a>`).join("")}</div>
-      </section>
-
-      ${entr.length ? `<section class="section" id="entrainement" style="scroll-margin-top:90px">
-        <h2>S'entraîner sur des sujets du DNB</h2>
+      ${entr.length ? `<details class="repli" id="entrainement"><summary>📝 S'entraîner sur des sujets du DNB</summary>
         <div class="dnb-cartes">${entr.map(e => `<div class="dnb-carte" style="--c:${U.themeColor(e.s.theme)}">
           <a class="dc-titre" href="dnb.html#${U.esc(e.s.id)}">${U.esc(e.s.titre)}</a>
           ${e.s.source ? `<span class="dc-source">${U.esc(e.s.source.split(" · ")[0])}</span>` : ""}
           <div class="dc-q">${e.questions.map(q => `<a class="dc-pastille" href="dnb.html#${U.esc(e.s.id)}/q${q.n}" title="Question ${q.n} : ${U.esc(q.label)}" aria-label="Question ${q.n} : ${U.esc(q.label)}">Q${q.n}</a>`).join("")}</div>
         </div>`).join("")}</div>
-      </section>` : ""}
+      </details>` : ""}
+      </div>
 
       <nav class="pager no-print">
         ${idx > 0 ? `<a class="btn ghost" href="chapitre.html?c=${C[idx - 1].id}">← ${U.esc(C[idx - 1].num)}</a>` : "<span></span>"}
         ${idx < C.length - 1 ? `<a class="btn ghost" href="chapitre.html?c=${C[idx + 1].id}">${U.esc(C[idx + 1].num)} : ${U.esc(C[idx + 1].titre)} →</a>` : ""}
       </nav>`;
+    const h = location.hash.slice(1);
+    if (h && U.$(`details#${CSS.escape(h)}`)){ U.$(`details#${CSS.escape(h)}`).open = true; setTimeout(() => document.getElementById(h)?.scrollIntoView(), 50); }
+  }
 
-    // activité faite : mémorise, met à jour l'avancement et affiche (ou masque) ce qu'il faut recopier
-    function marquer(key, val){
-      const d = store(ACT); d[key] = val; save(ACT, d);
-      const cb = U.$(`[data-act="${key}"]`); if (cb) cb.checked = val;
-      cb?.closest(".act").classList.toggle("done", val);
-      const a = avancement(ch); U.$("#chapProg").style.width = a.pct + "%"; U.$("#chapTxt").textContent = `${a.n}/${a.total} activités`;
-      const voir = APERCU || val;
-      U.$$(`[data-recopier="${key}"], [data-trace="${key}"]`).forEach(el => el.hidden = !voir);
-      U.$$(`[data-verrou="${key}"], [data-fini="${key}"]`).forEach(el => el.hidden = voir);
+  /* ---- une activité seule ---- */
+  function renderActivite(ch, { act, i }){
+    const k = U.themeColor(ch.theme), done = store(ACT), vis = visibles(ch);
+    const voirRetenir = key => APERCU || !!done[key];
+    const pos = vis.findIndex(v => v.i === i), prec = vis[pos - 1], suiv = vis[pos + 1];
+    const num = numAct(ch, act, i);
+    document.title = `${num} : ${act.titre} — TechnoC203`;
+    U.$("#app").innerHTML = `
+      <p class="no-print"><a class="retour" href="chapitre.html?c=${ch.id}">← ${U.esc(ch.num)} : ${U.esc(ch.titre)}</a></p>
+      <article class="act seule${done[`${ch.id}.${i}`] ? " done" : ""}" id="a${i + 1}" style="--k:${k}">
+        <div class="act-head">
+          <span class="act-num">${ch.parties ? `${act._partie + 1}.${act._num}` : `A${i + 1}`}</span>
+          <div><h1 class="act-titre">${U.esc(act.titre)} ${act._ouvert ? "" : badgeMasque()}</h1>${act.objectif ? `<p><b class="obj">Objectif</b> ${U.esc(act.objectif)}</p>` : ""}${DIST(act).duree ? `<p class="duree">⏱ ${U.esc(DIST(act).duree)}</p>` : ""}</div>
+          <label class="act-done no-print"><input type="checkbox" data-act="${ch.id}.${i}"${done[`${ch.id}.${i}`] ? " checked" : ""}> faite</label>
+        </div>
+        <div class="act-body">
+          <div class="act-zones${act.illustration ? " avec-img" : ""}">
+            <div>${zoneEtapes(ch, act)}</div>
+            ${figure(act.illustration)}
+          </div>
+          <p class="aide-titre no-print">Besoin d'aide ?</p>
+          ${zonePouces(act)}
+          ${zoneDistance(act)}
+          <p class="question-prof no-print">💬 Une question ? <a href="${U.esc(SITE.ent || "https://enthdf.fr")}" target="_blank" rel="noopener">Écris à ton professeur par la messagerie de l'ENT ↗</a></p>
+          ${act.retenir?.length ? `<div class="zone zone-retenir">
+            <button class="btn fini no-print" type="button" data-fini="${ch.id}.${i}"${voirRetenir(`${ch.id}.${i}`) ? " hidden" : ""}>${IC_OK} J'ai fini l'activité : voir ce que je dois recopier</button>
+            <div class="recopier" data-recopier="${ch.id}.${i}"${voirRetenir(`${ch.id}.${i}`) ? "" : " hidden"}>
+              <p class="rc-lbl">${IC_CRAYON} À recopier dans ton cahier</p>
+              <p class="rc-titre">${U.esc(num)} — ${U.esc(act.titre)}</p>
+              <ul>${act.retenir.map(r => `<li>${r}</li>`).join("")}</ul>
+            </div>
+          </div>` : ""}
+          ${(() => {
+            const cleA = Verrou.cleActivite(ch.id, act.titre);
+            if ((window.CORRECTIONS || {})[cleA]) return `<details class="corr"><summary>🔒 Correction — protégée par un code</summary>
+              <form class="unlock" data-cle="${cleA}"><p>Ton professeur te donne le code quand tu as terminé l'activité. <b>À distance ?</b> Demande-le-lui par la messagerie de l'ENT.</p>
+                <div class="unlock-row"><input type="text" name="code" placeholder="Code de la correction" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Code de la correction">
+                <button class="btn small" type="submit">Débloquer</button></div><p class="unlock-msg" aria-live="polite"></p></form>
+              <div class="btns liens-corr" style="margin:10px 0 0"></div></details>`;
+            const cs = [].concat(act.corrections || [], act.correction || []);
+            return cs.length ? `<details class="corr"><summary>Correction — à ouvrir seulement après avoir essayé !</summary>${rendreCorr(cs)}</details>` : "";
+          })()}
+        </div>
+      </article>
+      <nav class="pager act-pager no-print">
+        ${prec ? `<a class="btn ghost" href="${lienAct(ch, prec.i)}">← ${U.esc(numAct(ch, prec.act, prec.i))}</a>` : `<a class="btn ghost" href="chapitre.html?c=${ch.id}">← Le chapitre</a>`}
+        ${suiv ? `<a class="btn" href="${lienAct(ch, suiv.i)}">${U.esc(numAct(ch, suiv.act, suiv.i))} : ${U.esc(suiv.act.titre)} →</a>` : `<a class="btn" href="chapitre.html?c=${ch.id}">Retour au chapitre →</a>`}
+      </nav>`;
+  }
+
+  // activité faite : mémorise et affiche (ou masque) ce qu'il faut recopier
+  function marquer(key, val){
+    const d = store(ACT); d[key] = val; save(ACT, d);
+    const cb = U.$(`[data-act="${key}"]`); if (cb) cb.checked = val;
+    cb?.closest(".act")?.classList.toggle("done", val);
+    const voir = APERCU || val;
+    U.$$(`[data-recopier="${key}"]`).forEach(el => el.hidden = !voir);
+    U.$$(`[data-fini="${key}"]`).forEach(el => el.hidden = voir);
+  }
+  // étape cochée / décochée
+  function cocherEtape(b){
+    const d = store(ETAP), k = b.dataset.etape, v = !d[k];
+    if (v) d[k] = true; else delete d[k];
+    save(ETAP, d);
+    b.setAttribute("aria-pressed", v); b.closest("li").classList.toggle("cochee", v);
+    const ol = b.closest(".pas"), toutes = [...ol.querySelectorAll(".pas-n[data-etape]")], n = toutes.filter(x => x.getAttribute("aria-pressed") === "true").length;
+    const fin = ol.querySelector(".pas-fin"); if (fin) fin.classList.toggle("prete", n === toutes.length);
+    const cpt = ol.closest(".zone-etapes")?.querySelector(".pas-compte"); if (cpt) cpt.textContent = `${n}/${toutes.length}`;
+  }
+
+  /* ---- événements (une seule fois, pour toutes les vues) ---- */
+  U.$("#app").addEventListener("toggle", e => {
+    const d = e.target; if (!d.matches?.("details.pouce") || !d.open) return;
+    const suivant = d.parentElement.querySelector(`[data-pouce="${+d.dataset.pouce + 1}"]`); if (suivant) suivant.hidden = false;
+  }, true);
+  U.$("#app").addEventListener("change", e => {
+    const t = e.target;
+    if (t.dataset.act) marquer(t.dataset.act, t.checked);
+    if (t.dataset.k && CUR){
+      const d = store(KNOW); d[t.dataset.k] = t.checked; save(KNOW, d);
+      const conn = connaissancesDe(CUR), kc = U.$("#kCompte"); if (kc) kc.textContent = `${nAcquises(conn, d)}/${conn.length} acquises`;
     }
+  });
+  U.$("#app").addEventListener("click", e => {
+    const et = e.target.closest("[data-etape]"); if (et){ cocherEtape(et); return; }
+    const fini = e.target.closest("[data-fini]");
+    if (fini){ const key = fini.dataset.fini; marquer(key, true); U.$(`[data-recopier="${key}"]`)?.scrollIntoView({ behavior:"smooth", block:"nearest" }); return; }
+    if (e.target.closest("#imprTrace")){ document.body.classList.add("imprime-trace"); window.print(); return; }
+    const ouv = e.target.closest("[data-ouvrir]"); if (ouv){ const d = document.getElementById(ouv.dataset.ouvrir); if (d) d.open = true; }
+  });
+  // le cahier (autre onglet) a marqué une activité ou une étape : on met la page à jour
+  window.addEventListener("storage", e => {
+    if (!CUR || (e.key !== ACT && e.key !== ETAP)) return;
+    const y = scrollY, ouverts = U.$$("#app details[open]").map(d => d.id).filter(Boolean);
+    renderChapitre(CUR);
+    ouverts.forEach(id => { const d = document.getElementById(id); if (d) d.open = true; });
+    scrollTo(0, y);
+  });
 
-    window.addEventListener("storage", e => {
-      if (e.key !== ACT) return;
-      const d = store(ACT);
-      U.$$("[data-act]").forEach(cb => { const v = !!d[cb.dataset.act]; if (cb.checked !== v) marquer(cb.dataset.act, v); });
-      compterParties();
-    });
-
-    U.$("#app").addEventListener("toggle", e => {
-      const d = e.target; if (!d.matches?.("details.pouce") || !d.open) return;
-      const suivant = d.parentElement.querySelector(`[data-pouce="${+d.dataset.pouce + 1}"]`); if (suivant) suivant.hidden = false;
-    }, true);
-
-    U.$("#app").addEventListener("change", e => {
-      const t = e.target;
-      if (t.dataset.act) marquer(t.dataset.act, t.checked);
-      if (t.dataset.k){
-        const d = store(KNOW); d[t.dataset.k] = t.checked; save(KNOW, d);
-        const kc = U.$("#kCompte"); if (kc) kc.textContent = `${nAcquises(conn, d)}/${conn.length} acquises`;
-      }
-      if (t.dataset.act){
-        compterParties();
-        // activité terminée : on la replie et on ouvre la suivante
-        if (t.checked){ const art = t.closest(".act"); ouvrirAct(art, false); ouvrirSuivante(); }
-      }
-    });
-
-    /* ---- activités repliables et onglets des parties ---- */
-    const arts = U.$$(".act");
-    function ouvrirAct(art, o){ art.classList.toggle("closed", !o); U.$(".act-toggle", art).setAttribute("aria-expanded", o); }
-    function ouvrirSuivante(){
-      const vis = arts.filter(x => !x.hidden);
-      if (vis.some(x => !x.classList.contains("closed"))) return;
-      const cible = vis.find(x => !x.classList.contains("done"));
-      if (cible) ouvrirAct(cible, true);
+  /* ---- corrections verrouillées : le bon code déchiffre les liens ---- */
+  const CODES = "codes-corrections";
+  async function ouvrir(form, code, silencieux){
+    const msg = U.$(".unlock-msg", form), zone = form.parentElement.querySelector(".liens-corr");
+    try {
+      const liens = await Verrou.dechiffrer(Verrou.normaliser(code), window.CORRECTIONS[form.dataset.cle]);
+      zone.innerHTML = rendreCorr(liens); zone.classList.remove("btns");
+      form.hidden = true;
+      form.parentElement.querySelector("summary").textContent = "🔓 Correction — débloquée";
+      const d = store(CODES); d[form.dataset.cle] = code; save(CODES, d);
+    } catch(e){
+      if (!silencieux){ msg.textContent = "Code incorrect. Vérifie l'orthographe ou demande à ton professeur."; msg.className = "unlock-msg ko"; }
     }
-    function montrerPartie(pi, majAdresse){
-      U.$$("[data-p]").forEach(el => el.hidden = el.dataset.p !== String(pi));
-      U.$$(".ptabs-chap [data-partie]").forEach(b => b.setAttribute("aria-selected", b.dataset.partie === String(pi)));
-      if (majAdresse) history.replaceState(null, "", location.pathname + location.search + "#partie" + (+pi + 1));
-      ouvrirSuivante();
-    }
-    function compterParties(){
-      U.$$(".ptabs-chap [data-count]").forEach(em => {
-        const as = arts.filter(x => x.dataset.p === em.dataset.count);
-        em.textContent = `${as.filter(x => x.classList.contains("done")).length}/${as.length} faites`;
-      });
-    }
-    U.$("#app").addEventListener("click", e => {
-      const fini = e.target.closest("[data-fini]");
-      if (fini){ const key = fini.dataset.fini; marquer(key, true); compterParties(); U.$(`[data-recopier="${key}"]`)?.scrollIntoView({ behavior:"smooth", block:"nearest" }); return; }
-      if (e.target.closest("#imprTrace")){ document.body.classList.add("imprime-trace"); window.print(); return; }
-      if (e.target.closest('a[href="#connaissances"]')) U.$("#connaissances")?.setAttribute("open", "");
-      const tab = e.target.closest(".ptabs-chap [data-partie]");
-      if (tab){ montrerPartie(tab.dataset.partie, true); return; }
-      const head = e.target.closest(".act-head");
-      if (!head || e.target.closest(".act-done")) return;
-      const art = head.closest(".act"); ouvrirAct(art, art.classList.contains("closed"));
-    });
-
-    // état de départ : adresse #aN ou #partieN, sinon la première partie (et activité) non terminée
-    const h = location.hash.slice(1), cibleA = /^a\d+$/.test(h) ? document.getElementById(h) : null;
-    if (parts.length){
-      let pi = cibleA ? cibleA.dataset.p : (/^partie\d+$/.test(h) ? String(+h.slice(6) - 1) : null);
-      if (pi === null || !parts.some(x => String(x.pi) === pi)){
-        const nonFinie = arts.find(x => !x.classList.contains("done"));
-        pi = nonFinie ? nonFinie.dataset.p : String(parts[0].pi);
-      }
-      if (cibleA) ouvrirAct(cibleA, true);
-      montrerPartie(pi, false);
-      compterParties();
-    } else {
-      if (cibleA) ouvrirAct(cibleA, true);
-      ouvrirSuivante();
-    }
-    if (cibleA) setTimeout(() => cibleA.scrollIntoView(), 50);
-    else if (/^partie\d+$/.test(h)) setTimeout(() => U.$("#activites").scrollIntoView(), 50);
-
-    /* ---- corrections verrouillées : le bon code déchiffre les liens ---- */
-    const CODES = "codes-corrections";
-    async function ouvrir(form, code, silencieux){
-      const msg = U.$(".unlock-msg", form), zone = form.parentElement.querySelector(".liens-corr");
-      try {
-        const liens = await Verrou.dechiffrer(Verrou.normaliser(code), window.CORRECTIONS[form.dataset.cle]);
-        zone.innerHTML = rendreCorr(liens); zone.classList.remove("btns");
-        form.hidden = true;
-        form.parentElement.querySelector("summary").textContent = "🔓 Correction — débloquée";
-        const d = store(CODES); d[form.dataset.cle] = code; save(CODES, d);
-      } catch(e){
-        if (!silencieux){ msg.textContent = "Code incorrect. Vérifie l'orthographe ou demande à ton professeur."; msg.className = "unlock-msg ko"; }
-      }
-    }
-    U.$("#app").addEventListener("submit", e => {
-      const form = e.target.closest(".unlock"); if (!form) return;
-      e.preventDefault();
-      const code = form.code.value.trim(); if (!code) return;
-      const msg = U.$(".unlock-msg", form); msg.textContent = "Vérification…"; msg.className = "unlock-msg";
-      ouvrir(form, code);
-    });
-    // corrections déjà débloquées sur cet appareil
+  }
+  U.$("#app").addEventListener("submit", e => {
+    const form = e.target.closest(".unlock"); if (!form) return;
+    e.preventDefault();
+    const code = form.code.value.trim(); if (!code) return;
+    const msg = U.$(".unlock-msg", form); msg.textContent = "Vérification…"; msg.className = "unlock-msg";
+    ouvrir(form, code);
+  });
+  // corrections déjà débloquées sur cet appareil, ou ouvertes à tous par le professeur
+  function debloquerCorrections(){
     const deja = store(CODES), ouvertes = window.CORRECTIONS_OUVERTES || {};
-    U.$$(".unlock").forEach(f => { const code = deja[f.dataset.cle] || ouvertes[f.dataset.cle]; if (code) ouvrir(f, code, true); });   // déjà débloquée ici, ou ouverte à tous par le professeur
+    U.$$(".unlock").forEach(f => { const code = deja[f.dataset.cle] || ouvertes[f.dataset.cle]; if (code) ouvrir(f, code, true); });
   }
 
   window.name = "techno-site";   // le cahier peut renvoyer vers cet onglet (« Consignes et documents »)

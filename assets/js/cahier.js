@@ -367,7 +367,7 @@
       h += `<article class="feuille" ${style(c)} data-cle="${U.esc(U.cleActivite(c.id, a.site || a.titre))}">
         <div class="act-band"><div class="n">Activité<b>${a._n}</b></div><div class="t"><small>${U.esc(c.site.num)} · ${U.esc(a.partie || c.site.titre)}</small><h2>${U.esc(a.titre)}</h2>${(() => {
           const i = c.site.activites.findIndex(x => x.titre === a.site);
-          return i < 0 ? "" : `<a class="vers-consignes" href="chapitre.html?c=${c.id}#a${i + 1}" target="techno-site">📄 Consignes et documents de l'activité ↗</a>`;
+          return i < 0 ? "" : `<a class="vers-consignes" href="chapitre.html?c=${c.id}&a=${i + 1}" target="techno-site">📄 Consignes et documents de l'activité ↗</a>`;
         })()}</div></div>
         ${a.blocs.map(bloc).join("")}
         ${a.bilan ? bilan(a.bilan) : ""}

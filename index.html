@@ -9,14 +9,14 @@
 <meta name="theme-color" content="#0A1020">
 <title>TechnoC203 — Accueil</title>
 <meta name="description" content="Le site de technologie des élèves de 3e : les chapitres avec activités, ressources et connaissances, le glossaire, l'entraînement au DNB, les logiciels et le concours Blaise Robotics.">
-<link rel="stylesheet" href="assets/css/polices.css?v=20261208202107">
-<link rel="stylesheet" href="assets/css/style.css?v=20261208202107">
-<script src="assets/js/site.js?v=20261208202107"></script>
-<script src="assets/js/data/connaissances.js?v=20261208202107"></script>
-<script src="assets/js/data/chapitres/liste.js?v=20261208202107"></script>
-<script src="assets/js/data/visibilite.js?v=20261208202107"></script>
-<script src="assets/js/data/semaine.js?v=20261208202107"></script>
-<script src="assets/js/data/glossaire.js?v=20261208202107"></script>
+<link rel="stylesheet" href="assets/css/polices.css?v=20261208203226">
+<link rel="stylesheet" href="assets/css/style.css?v=20261208203226">
+<script src="assets/js/site.js?v=20261208203226"></script>
+<script src="assets/js/data/connaissances.js?v=20261208203226"></script>
+<script src="assets/js/data/chapitres/liste.js?v=20261208203226"></script>
+<script src="assets/js/data/visibilite.js?v=20261208203226"></script>
+<script src="assets/js/data/semaine.js?v=20261208203226"></script>
+<script src="assets/js/data/glossaire.js?v=20261208203226"></script>
 <style>
   .parcours{margin:6px 0 34px; padding:20px; border-radius:20px; border:1px solid var(--line-2); background:var(--surface)}
   .pc-etiq{margin:0 0 12px; font:700 13px var(--f-mono); letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
@@ -248,7 +248,7 @@
     const el = U.$("#semaine");
     el.innerHTML = `<p class="sem-etiq">${ICONS.flag} Cette semaine</p>
       <div class="sem-blocs">
-        ${act ? `<a class="sem-bloc sem-act" href="chapitre.html?c=${act.ch.id}#a${act.i + 1}" style="--c:${U.themeColor(act.ch.theme)}">
+        ${act ? `<a class="sem-bloc sem-act" href="chapitre.html?c=${act.ch.id}&a=${act.i + 1}" style="--c:${U.themeColor(act.ch.theme)}">
           <span class="sem-lbl">Activité du moment · ${U.esc(act.ch.num)}</span>
           <b>${U.esc(act.a.titre)}</b><span class="sem-go">Y aller ${ICONS.arrow}</span></a>` : ""}
         ${rappels.length ? `<div class="sem-bloc sem-rappels"><span class="sem-lbl">À ne pas oublier</span>
@@ -275,7 +275,7 @@
     const num = (ch, a, i) => ch.parties ? `Activité ${a._partie + 1}.${a._num}` : `Activité ${i + 1}`;
     const el = U.$("#parcours");
     el.innerHTML = `<p class="pc-etiq">Mon parcours</p>
-      ${prochaine ? `<a class="pc-go" href="chapitre.html?c=${actuelle.ch.id}#a${prochaine.i + 1}">
+      ${prochaine ? `<a class="pc-go" href="chapitre.html?c=${actuelle.ch.id}&a=${prochaine.i + 1}">
           <span class="pc-play">▶</span>
           <span><span class="pc-verbe">${commence ? "Je continue" : "Je commence"}</span>
           <span class="pc-ou">${U.esc(actuelle.ch.num)} · ${num(actuelle.ch, prochaine.a, prochaine.i)} — ${U.esc(prochaine.a.titre)}</span></span></a>`
