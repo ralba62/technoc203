@@ -18,14 +18,14 @@
 <script src="assets/js/data/semaine.js?v=20261208205332"></script>
 <script src="assets/js/data/glossaire.js?v=20261208205332"></script>
 <style>
-  /* accueil simplifié : la devise en bandeau, les rubriques en petites tuiles */
-  .hero{display:block; min-height:0; margin:0 0 30px; padding:16px 20px; border:1px solid var(--line); border-radius:16px; background:var(--surface)}
-  .hero .reveal-up{animation:none}
-  .hero-visual, .hero .terminal, .hero-actions, .hero .eyebrow{display:none}
-  .hero h1.motto{font-size:clamp(20px, 2.6vw, 28px); margin:0 0 4px}
-  .hero h1.motto .l{display:inline; white-space:normal}
-  .hero h1.motto .l + .l::before{content:" · "; color:var(--muted)}
-  .hero .lead{margin:0; font-size:15.5px}
+  /* accueil : la devise et l'animation, en plus compact ; les rubriques en petites tuiles */
+  .hero{grid-template-columns:minmax(0, 1.5fr) minmax(0, 1fr); gap:20px; min-height:0; margin:0 0 30px; padding:18px 22px; border:1px solid var(--line); border-radius:18px; background:var(--surface)}
+  .hero h1.motto{font-size:clamp(24px, 3.2vw, 40px)}
+  .hero .lead{font-size:15.5px; margin-bottom:0}
+  .hero .terminal{margin:8px 0 12px}
+  .hero-actions{margin-top:14px}
+  .hero-visual svg{max-height:270px}
+  @media (max-width:880px){ .hero-visual{max-width:260px} }
   #sections{grid-template-columns:repeat(auto-fill, minmax(min(100%, 170px), 1fr)); gap:10px}
   #sections .card{padding:14px 16px; min-height:0}
   #sections .card p, #sections .card-num, #sections .arrow{display:none}
