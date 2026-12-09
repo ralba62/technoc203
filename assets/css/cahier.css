@@ -421,3 +421,7 @@
 .fini-annuler{border:0; background:none; padding:0; color:#64748b; font-size:13px; text-decoration:underline; cursor:pointer}
 .q.manque{outline:3px solid #f59e0b; outline-offset:4px; border-radius:6px}
 @media print{ .fini-zone{display:none !important} .q.manque{outline:0} }
+.feuille .ecoute{background:#fff; color:#475569; border-color:#cbd5e1}
+.feuille .ecoute:hover{color:#1d4ed8; border-color:#1d4ed8}
+.feuille .ecoute.en-cours{background:#1d4ed8; color:#fff; border-color:#1d4ed8}
+.feuille .glose:hover, .feuille .glose:focus-visible{color:#1d4ed8}

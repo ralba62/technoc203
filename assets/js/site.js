@@ -378,3 +378,99 @@ document.addEventListener("DOMContentLoaded", buildChrome);
   addEventListener("online", bandeau); addEventListener("offline", bandeau);
   document.addEventListener("DOMContentLoaded", bandeau);
 })();
+
+/* ---------- Aide à la lecture : écouter un texte, et les mots du glossaire expliqués ---------- */
+U.parole = {
+  ok: "speechSynthesis" in window && "SpeechSynthesisUtterance" in window,
+  btn: null,
+  voix(){
+    const v = speechSynthesis.getVoices();
+    return v.find(x => /^fr[-_]FR/i.test(x.lang) && /(Amélie|Audrey|Thomas|Google|Marie|Denise)/i.test(x.name)) || v.find(x => /^fr/i.test(x.lang)) || null;
+  },
+  arreter(){ try { speechSynthesis.cancel(); } catch(e){} if (this.btn) this.btn.classList.remove("en-cours"); this.btn = null; },
+  lire(texte, btn){
+    const meme = this.btn === btn;
+    this.arreter();
+    if (meme || !texte) return;          // second clic : on arrête
+    const u = new SpeechSynthesisUtterance(texte);
+    u.lang = "fr-FR"; u.rate = 0.92;
+    const v = this.voix(); if (v) u.voice = v;
+    u.onend = u.onerror = () => { if (this.btn === btn) this.arreter(); };
+    this.btn = btn; btn.classList.add("en-cours");
+    speechSynthesis.speak(u);
+  },
+};
+const IC_HP = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>`;
+// ajoute un bouton « écouter » à la fin de chaque élément (une seule fois)
+U.ajouterEcoute = (elements) => {
+  if (!U.parole.ok) return;
+  elements.forEach(el => {
+    if (!el || el.querySelector(":scope > .ecoute")) return;
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "ecoute no-print noprint"; b.title = "Écouter"; b.setAttribute("aria-label", "Écouter ce texte"); b.innerHTML = IC_HP;
+    el.append(b);
+  });
+};
+const texteALire = el => {
+  const c = el.cloneNode(true);
+  c.querySelectorAll(".ecoute, .glose-bulle, input, textarea, select, button:not(.glose)").forEach(x => x.remove());
+  return c.textContent.replace(/\s+/g, " ").trim();
+};
+
+// mots du glossaire : un mot souligné (sa première apparition dans chaque zone), sa définition au clic
+U.mots = null;
+function preparerMots(){
+  if (U.mots) return U.mots;
+  const echap = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  U.mots = (window.GLOSSAIRE || []).map(m => {
+    const base = m.mot.replace(/\s*\(.*\)\s*$/, "").trim();
+    if (base.length < 3) return null;
+    const motif = echap(base).replace(/['’]/g, "['’]").replace(/[-\s]+/g, "[-\\s]+");
+    return { m, cle: m.mot, re: new RegExp(`(?<![\\p{L}\\p{N}])${motif}(?:s|x)?(?![\\p{L}\\p{N}])`, "iu"), long: base.length };
+  }).filter(Boolean).sort((a, b) => b.long - a.long);
+  return U.mots;
+}
+U.gloser = (elements, deja = new Set()) => {
+  if (!(window.GLOSSAIRE || []).length) return;
+  const mots = preparerMots();
+  elements.forEach(el => {
+    if (!el) return;
+    const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: n =>
+      n.parentElement.closest("a, button, input, textarea, select, code, .glose, .ecoute") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+    const noeuds = []; while (tw.nextNode()) noeuds.push(tw.currentNode);
+    noeuds.forEach(n => {
+      let node = n;
+      for (const w of mots){
+        if (deja.has(w.cle)) continue;
+        const r = w.re.exec(node.nodeValue); if (!r) continue;
+        deja.add(w.cle);
+        const apres = node.splitText(r.index); const reste = apres.splitText(r[0].length);
+        const s = document.createElement("button");
+        s.type = "button"; s.className = "glose"; s.dataset.mot = w.cle; s.textContent = apres.nodeValue;
+        s.setAttribute("aria-label", `${apres.nodeValue} : voir la définition`);
+        apres.replaceWith(s); node = reste;
+      }
+    });
+  });
+};
+// bulle de définition
+document.addEventListener("click", e => {
+  const ec = e.target.closest(".ecoute");
+  if (ec){ e.preventDefault(); U.parole.lire(texteALire(ec.parentElement), ec); return; }
+  const g = e.target.closest(".glose");
+  document.querySelectorAll(".glose-bulle").forEach(b => b.remove());
+  if (!g) return;
+  e.preventDefault();
+  const m = (window.GLOSSAIRE || []).find(x => x.mot === g.dataset.mot); if (!m) return;
+  const b = document.createElement("div");
+  b.className = "glose-bulle"; b.setAttribute("role", "dialog");
+  b.innerHTML = `<b>${U.esc(m.mot)}</b><p>${U.esc(m.def)}</p>${m.ex ? `<p class="gb-ex">Exemple : ${U.esc(m.ex)}</p>` : ""}
+    <div class="gb-pied">${U.parole.ok ? `<button type="button" class="ecoute-bulle">${IC_HP} Écouter</button>` : ""}<a href="glossaire.html?q=${encodeURIComponent(m.mot)}">Glossaire →</a></div>`;
+  document.body.append(b);
+  const r = g.getBoundingClientRect(), l = Math.max(8, Math.min(r.left + scrollX, scrollX + innerWidth - b.offsetWidth - 8));
+  b.style.left = l + "px"; b.style.top = (r.bottom + scrollY + 6) + "px";
+  b.querySelector(".ecoute-bulle")?.addEventListener("click", ev => { ev.stopPropagation(); U.parole.lire(`${m.mot}. ${m.def}`, ev.currentTarget); });
+  b.addEventListener("click", ev => { if (!ev.target.closest("a")) ev.stopPropagation(); });
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape"){ document.querySelectorAll(".glose-bulle").forEach(b => b.remove()); U.parole.arreter(); } });
+window.addEventListener("pagehide", () => U.parole.arreter());

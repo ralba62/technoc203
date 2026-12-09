@@ -402,6 +402,12 @@
     + chapitres.map(c => `<section class="panel" id="p-${c.id}" data-p="${c.id}">${feuillesChapitre(c)}</section>`).join("");
   majFinis();
   U.progression.rappel(U.$("#focusBar"));
+  // aide à la lecture : mots du glossaire (une fois par page du cahier) et bouton « écouter »
+  document.querySelectorAll("#cahier .feuille").forEach(f => {
+    const zones = [...f.querySelectorAll(".q-txt, .b-consigne > div, :scope > p, .b-probleme")];
+    U.gloser(zones);
+    U.ajouterEcoute(zones);
+  });
   root.addEventListener("click", e => {
     const b = e.target.closest("[data-fini-action]"); if (!b) return;
     const zone = b.closest(".fini-zone"), act = b.dataset.finiAction;

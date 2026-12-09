@@ -406,3 +406,20 @@ html[data-lecture="dys"] body{word-spacing:.12em}
 .rappel-sauv .rs-txt{flex:1 1 280px}
 .rs-plus-tard{border:0; background:none; padding:0; color:var(--muted); font:inherit; font-size:14px; text-decoration:underline; cursor:pointer}
 @media print{ .rappel-sauv{display:none !important} }
+
+/* ---------- aide à la lecture ---------- */
+.ecoute{display:inline-grid; place-items:center; width:28px; height:28px; margin:0 0 0 6px; padding:0; vertical-align:middle; border-radius:50%; border:1px solid var(--line-2); background:var(--surface); color:var(--muted); cursor:pointer}
+.ecoute:hover{color:var(--accent); border-color:var(--accent)}
+.ecoute.en-cours{background:var(--accent); color:var(--bg); border-color:var(--accent); animation:pulse-ecoute 1.2s ease-in-out infinite}
+@keyframes pulse-ecoute{50%{box-shadow:0 0 0 6px color-mix(in srgb, var(--accent) 25%, transparent)}}
+.glose{all:unset; cursor:help; border-bottom:2px dotted currentColor; text-decoration:none}
+.glose:hover, .glose:focus-visible{color:var(--accent); border-bottom-style:solid}
+.glose-bulle{position:absolute; z-index:200; max-width:min(340px, calc(100vw - 16px)); padding:12px 14px; border-radius:12px; background:#0f1a2e; color:#e8eefc; border:1px solid #2b3d61; box-shadow:0 14px 30px -10px rgba(0,0,0,.55); font:400 14.5px/1.45 var(--f-body)}
+.glose-bulle b{display:block; font:600 16px var(--f-display); color:#7cc4ff; margin-bottom:4px}
+.glose-bulle p{margin:0 0 6px}
+.glose-bulle .gb-ex{color:#a9b6d0; font-size:13.5px}
+.gb-pied{display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:6px}
+.gb-pied a{color:#7cc4ff; font-size:13.5px}
+.ecoute-bulle{display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:99px; border:1px solid #2b3d61; background:transparent; color:#e8eefc; font:600 13px var(--f-body); cursor:pointer}
+.ecoute-bulle.en-cours{background:#7cc4ff; color:#0f1a2e}
+@media print{ .ecoute, .glose-bulle{display:none !important} .glose{border-bottom:0} }
