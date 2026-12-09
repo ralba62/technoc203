@@ -549,7 +549,13 @@
     U.$("#rdNom").innerHTML = manque.length ? `<span class="rd-alerte">à compléter : ${manque.join(", ")}</span>` : `<span class="rd-ok">✓ c'est fait</span>`;
     const c = chapitres.find(x => x.id === actif);
     const af = actFocus();
-    U.$("#rdObjet").textContent = `Techno – ${c ? c.site.num : "Cahier complet"}${af ? " – Activité " + af.a._n : ""} – ${nom || "Prénom NOM"}${val("identite:classe") ? " – " + val("identite:classe") : ""}`;
+    // avancement de l'élève, lisible d'un coup d'œil dans la boîte de réception : « Ch1 3/3 ✓ · Ch2 1/3 · Projet 0/6 »
+    const fa = lireFaites();
+    const avance = chapitres.map(ch => {
+      const ks = ch.visibles.map(a => cleFaite(ch, a)).filter(Boolean), n = ks.filter(k => fa[k]).length;
+      return ks.length ? `${ch.court === "P" ? "Projet" : "Ch" + ch.court} ${n}/${ks.length}${n === ks.length ? " ✓" : ""}` : "";
+    }).filter(Boolean).join(" · ");
+    U.$("#rdObjet").textContent = `Techno – ${c ? c.site.num : "Cahier complet"}${af ? " – Activité " + af.a._n : ""} – ${nom || "Prénom NOM"}${val("identite:classe") ? " – " + val("identite:classe") : ""}${avance ? " – " + avance : ""}`;
   }
   [["#rdNomF", "identite:nom"], ["#rdPrenomF", "identite:prenom"], ["#rdClasseF", "identite:classe"]].forEach(([sel, k]) => {
     U.$(sel).addEventListener(sel === "#rdClasseF" ? "change" : "input", e => {
