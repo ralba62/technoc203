@@ -358,12 +358,30 @@
     document.querySelectorAll(".corr-cahier:not(.ouverte)").forEach(a => { const code = d[a.dataset.corr] || ouv[a.dataset.corr]; if (code) corrOuvrir(a, code, true); });
   }
 
+  /* ---------- quiz du chapitre : meilleur score, à la fin de la dernière activité (imprimé dans le PDF) ---------- */
+  function quizZone(c){
+    if (!c.site.quiz?.length) return "";
+    return `<section class="quiz-zone" data-quiz="${c.id}">${quizTexte(c)}</section>`;
+  }
+  function quizTexte(c){
+    const s = U.quiz.de(c.id);
+    return `<span class="qzc-titre">❓ Quiz du chapitre</span>
+      <span class="qzc-score">${s ? `Meilleur score : <b>${s.meilleur} / ${s.total}</b> <small>(${new Date(s.date).toLocaleDateString("fr-FR")})</small>` : "Pas encore fait"}</span>
+      <a class="no-print noprint" href="chapitre.html?c=${c.id}&quiz" target="techno-site">${s ? "Refaire le quiz" : "Faire le quiz"} ↗</a>`;
+  }
+  function majQuiz(){
+    U.$$(".quiz-zone[data-quiz]").forEach(z => { const c = chapitres.find(x => x.id === z.dataset.quiz); if (c){ z.innerHTML = quizTexte(c); z.classList.toggle("fait", !!U.quiz.de(c.id)); } });
+  }
+  // le quiz se fait dans un autre onglet : le score se met à jour quand on revient au cahier
+  addEventListener("storage", e => { if (e.key === U.quiz.CLE){ majQuiz(); majIdent(); } });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden){ majQuiz(); majIdent(); } });
+
   function feuillesChapitre(c){
     let h = couvertureChapitre(c);
     h += `<article class="feuille" ${style(c)}>
       <div class="act-band"><div class="n">Situation<b>?</b></div><div class="t"><small>${U.esc(c.site.num)}</small><h2>La situation de départ</h2></div></div>
       ${c.situation.map(bloc).join("")}</article>`;
-    c.visibles.forEach(a => {
+    c.visibles.forEach((a, ai) => {
       h += `<article class="feuille" ${style(c)} data-cle="${U.esc(U.cleActivite(c.id, a.site || a.titre))}">
         <div class="act-band"><div class="n">Activité<b>${a._n}</b></div><div class="t"><small>${U.esc(c.site.num)} · ${U.esc(a.partie || c.site.titre)}</small><h2>${U.esc(a.titre)}</h2>${(() => {
           const i = c.site.activites.findIndex(x => x.titre === a.site);
@@ -373,6 +391,7 @@
         ${a.bilan ? bilan(a.bilan) : ""}
         ${finiZone(c, a)}
         ${corrEncadre(U.cleActivite(c.id, a.site || a.titre))}
+        ${ai === c.visibles.length - 1 ? quizZone(c) : ""}
       </article>`;
     });
     if (c.fiches && c.fiches.length && c.visibles.length){
@@ -401,6 +420,7 @@
   root.innerHTML = `<section class="panel" id="p-couverture" data-p="couverture">${couvertureGenerale()}${sommaire()}</section>`
     + chapitres.map(c => `<section class="panel" id="p-${c.id}" data-p="${c.id}">${feuillesChapitre(c)}</section>`).join("");
   majFinis();
+  majQuiz();
   U.progression.rappel(U.$("#focusBar"));
   // aide à la lecture : mots du glossaire (une fois par page du cahier) et bouton « écouter »
   document.querySelectorAll("#cahier .feuille").forEach(f => {
@@ -553,7 +573,7 @@
     const fa = lireFaites();
     const avance = chapitres.map(ch => {
       const ks = ch.visibles.map(a => cleFaite(ch, a)).filter(Boolean), n = ks.filter(k => fa[k]).length;
-      return ks.length ? `${ch.court === "P" ? "Projet" : "Ch" + ch.court} ${n}/${ks.length}${n === ks.length ? " ✓" : ""}` : "";
+      return ks.length ? `${ch.court === "P" ? "Projet" : "Ch" + ch.court} ${n}/${ks.length}${n === ks.length ? " ✓" : ""}${U.quiz.de(ch.id) ? " quiz " + U.quiz.texte(ch.id) : ""}` : "";
     }).filter(Boolean).join(" · ");
     U.$("#rdObjet").textContent = `Techno – ${c ? c.site.num : "Cahier complet"}${af ? " – Activité " + af.a._n : ""} – ${nom || "Prénom NOM"}${val("identite:classe") ? " – " + val("identite:classe") : ""}${avance ? " – " + avance : ""}`;
   }

@@ -289,6 +289,21 @@ U.citerSources = (elements, debut = "Source :") => {
 
 /* ---------- Ma progression : une seule sauvegarde pour tout le site ----------
    Seules ces clés partent dans le fichier (jamais les réglages enseignant). */
+/* ---------- Quiz de fin de chapitre : meilleur score, gardé sur l'appareil ----------
+   { chap1: { meilleur:7, total:8, dernier:6, date:"2026-12-10" } } */
+U.quiz = {
+  CLE: "quiz-scores",
+  tous(){ try { return JSON.parse(localStorage.getItem(this.CLE)) || {}; } catch(e){ return {}; } },
+  de(id){ return this.tous()[id] || null; },
+  noter(id, points, total){
+    const t = this.tous(), av = t[id];
+    t[id] = { meilleur: Math.max(points, av?.meilleur ?? 0), total, dernier: points, date: new Date().toISOString().slice(0, 10) };
+    try { localStorage.setItem(this.CLE, JSON.stringify(t)); } catch(e){}
+    return t[id];
+  },
+  texte(id){ const s = this.de(id); return s ? `${s.meilleur}/${s.total}` : ""; },
+};
+
 U.progression = {
   cles: {
     "activites-faites":   "activités faites",
@@ -300,6 +315,7 @@ U.progression = {
     "theme":              "thème clair ou sombre",
     "lecture":            "réglage de lecture",
     "taille":             "taille du texte",
+    "quiz-scores":        "scores des quiz",
   },
   exporter(){
     const donnees = {};

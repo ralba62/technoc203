@@ -425,3 +425,10 @@
 .feuille .ecoute:hover{color:#1d4ed8; border-color:#1d4ed8}
 .feuille .ecoute.en-cours{background:#1d4ed8; color:#fff; border-color:#1d4ed8}
 .feuille .glose:hover, .feuille .glose:focus-visible{color:#1d4ed8}
+
+/* quiz du chapitre : meilleur score, à la fin de la dernière activité */
+.quiz-zone{display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; margin:16px 0 0; padding:12px 16px; border-radius:12px; border:2px dashed #94a3b8; background:#f8fafc; color:#1f2a44; font-size:16px; break-inside:avoid}
+.quiz-zone.fait{border-style:solid; border-color:#2563eb; background:#eff6ff}
+.qzc-titre{font-weight:700}
+.qzc-score small{color:#64748b}
+.quiz-zone a{margin-left:auto; font-weight:600}

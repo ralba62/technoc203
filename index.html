@@ -9,14 +9,14 @@
 <meta name="theme-color" content="#0A1020">
 <title>TechnoC203 — Accueil</title>
 <meta name="description" content="Le site de technologie des élèves de 3e : les chapitres avec activités, ressources et connaissances, le glossaire, l'entraînement au DNB, les logiciels et le concours Blaise Robotics.">
-<link rel="stylesheet" href="assets/css/polices.css?v=20261210141202">
-<link rel="stylesheet" href="assets/css/style.css?v=20261210141202">
-<script src="assets/js/site.js?v=20261210141202"></script>
-<script src="assets/js/data/connaissances.js?v=20261210141202"></script>
-<script src="assets/js/data/chapitres/liste.js?v=20261210141202"></script>
-<script src="assets/js/data/visibilite.js?v=20261210141202"></script>
-<script src="assets/js/data/semaine.js?v=20261210141202"></script>
-<script src="assets/js/data/glossaire.js?v=20261210141202"></script>
+<link rel="stylesheet" href="assets/css/polices.css?v=20261210143339">
+<link rel="stylesheet" href="assets/css/style.css?v=20261210143339">
+<script src="assets/js/site.js?v=20261210143339"></script>
+<script src="assets/js/data/connaissances.js?v=20261210143339"></script>
+<script src="assets/js/data/chapitres/liste.js?v=20261210143339"></script>
+<script src="assets/js/data/visibilite.js?v=20261210143339"></script>
+<script src="assets/js/data/semaine.js?v=20261210143339"></script>
+<script src="assets/js/data/glossaire.js?v=20261210143339"></script>
 <style>
   /* accueil : la devise et l'animation, en plus compact ; les rubriques en petites tuiles */
   .hero{grid-template-columns:minmax(0, 1.5fr) minmax(0, 1fr); gap:20px; min-height:0; margin:0 0 30px; padding:18px 22px; border:1px solid var(--line); border-radius:18px; background:var(--surface)}
@@ -284,22 +284,24 @@
     }).filter(l => l.vis.length);
     if (!lignes.length) return;
     const commence = lignes.some(l => l.n);
-    const actuelle = lignes.find(l => l.n < l.vis.length);
-    const prochaine = actuelle && actuelle.vis.find(({ i }) => !f[`${actuelle.ch.id}.${i}`]);
+    // un chapitre est fini quand ses activités sont faites… et son quiz aussi, s'il en a un
+    const quizAFaire = l => !!l.ch.quiz?.length && !U.quiz.de(l.ch.id);
+    const actuelle = lignes.find(l => l.n < l.vis.length || quizAFaire(l));
+    const prochaine = actuelle && (actuelle.vis.find(({ i }) => !f[`${actuelle.ch.id}.${i}`]) || { quiz: true });
     const num = (ch, a, i) => ch.parties ? `Activité ${a._partie + 1}.${a._num}` : `Activité ${i + 1}`;
     const el = U.$("#parcours");
     el.innerHTML = `<p class="pc-etiq">Mon parcours</p>
-      ${prochaine ? `<a class="pc-go" href="chapitre.html?c=${actuelle.ch.id}&a=${prochaine.i + 1}">
+      ${prochaine ? `<a class="pc-go" href="chapitre.html?c=${actuelle.ch.id}${prochaine.quiz ? "&quiz" : `&a=${prochaine.i + 1}`}">
           <span class="pc-play">▶</span>
           <span><span class="pc-verbe">${commence ? "Je continue" : "Je commence"}</span>
-          <span class="pc-ou">${U.esc(actuelle.ch.num)} · ${num(actuelle.ch, prochaine.a, prochaine.i)} — ${U.esc(prochaine.a.titre)}</span></span></a>`
+          <span class="pc-ou">${U.esc(actuelle.ch.num)} · ${prochaine.quiz ? "Quiz du chapitre — Est-ce que j'ai compris ?" : `${num(actuelle.ch, prochaine.a, prochaine.i)} — ${U.esc(prochaine.a.titre)}`}</span></span></a>`
         : `<a class="pc-go fini" href="cahier.html?rendre"><span class="pc-play">✓</span>
           <span><span class="pc-verbe">Tout est terminé, bravo !</span><span class="pc-ou">Pense à rendre ton travail depuis ton cahier.</span></span></a>`}
       <ol class="pc-liste">${lignes.map(l => {
-        const complet = l.n === l.vis.length, pct = Math.round(l.n / l.vis.length * 100);
+        const complet = l.n === l.vis.length && !quizAFaire(l), pct = Math.round(l.n / l.vis.length * 100), sq = U.quiz.texte(l.ch.id);
         return `<li class="${complet ? "complet" : l === actuelle ? "actuel" : ""}" style="--c:${U.themeColor(l.ch.theme)}"><a href="chapitre.html?c=${l.ch.id}">
           <span class="pc-rond">${complet ? "✓" : lignes.indexOf(l) + 1}</span>
-          <span class="pc-nom">${U.esc(l.ch.titre)}<small>${U.esc(l.ch.num)} · ${l.n}/${l.vis.length} activités</small></span>
+          <span class="pc-nom">${U.esc(l.ch.titre)}<small>${U.esc(l.ch.num)} · ${l.n}/${l.vis.length} activités${sq ? ` · quiz ${sq}` : ""}</small></span>
           <span class="pc-barre"><i style="width:${pct}%"></i></span></a></li>`;
       }).join("")}</ol>`;
     el.hidden = false;

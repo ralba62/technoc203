@@ -8,19 +8,19 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0A1020">
 <title>Chapitres — TechnoC203</title>
-<link rel="stylesheet" href="assets/css/polices.css?v=20261210141202">
-<link rel="stylesheet" href="assets/css/style.css?v=20261210141202">
-<script src="assets/js/site.js?v=20261210141202"></script>
-<script src="assets/js/data/glossaire.js?v=20261210141202"></script>
-<script src="assets/js/data/connaissances.js?v=20261210141202"></script>
-<script src="assets/js/data/chapitres/liste.js?v=20261210141202"></script>
-<script src="assets/js/data/visibilite.js?v=20261210141202"></script>
-<script src="assets/js/verrou.js?v=20261210141202"></script>
-<script src="assets/js/data/corrections.js?v=20261210141202"></script>
-<script src="assets/js/data/corrections-ouvertes.js?v=20261210141202"></script>
-<script src="assets/js/data/etapes.js?v=20261210141202"></script>
-<script src="assets/js/data/distance.js?v=20261210141202"></script>
-<script src="assets/js/data/dnb.js?v=20261210141202"></script>
+<link rel="stylesheet" href="assets/css/polices.css?v=20261210143339">
+<link rel="stylesheet" href="assets/css/style.css?v=20261210143339">
+<script src="assets/js/site.js?v=20261210143339"></script>
+<script src="assets/js/data/glossaire.js?v=20261210143339"></script>
+<script src="assets/js/data/connaissances.js?v=20261210143339"></script>
+<script src="assets/js/data/chapitres/liste.js?v=20261210143339"></script>
+<script src="assets/js/data/visibilite.js?v=20261210143339"></script>
+<script src="assets/js/verrou.js?v=20261210143339"></script>
+<script src="assets/js/data/corrections.js?v=20261210143339"></script>
+<script src="assets/js/data/corrections-ouvertes.js?v=20261210143339"></script>
+<script src="assets/js/data/etapes.js?v=20261210143339"></script>
+<script src="assets/js/data/distance.js?v=20261210143339"></script>
+<script src="assets/js/data/dnb.js?v=20261210143339"></script>
 <style>
   .prob{--k:var(--accent); border:1px solid color-mix(in srgb, var(--k) 40%, transparent); background:color-mix(in srgb, var(--k) 8%, var(--surface)); border-radius:14px; padding:16px 20px; margin:18px 0 6px; font-size:18px; font-family:var(--f-display); font-weight:500}
   .prob small{display:block; font-family:var(--f-mono); font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--k); margin-bottom:4px}
@@ -146,6 +146,37 @@
   .act.seule .act-head h1.act-titre{font-size:clamp(22px, 3vw, 30px); margin:0 0 6px}
   .aide-titre{margin:22px 0 6px; font:700 12px var(--f-mono); letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
   .act-pager{margin-top:18px}
+  /* quiz de fin de chapitre */
+  .tuile-quiz .t-img{background:color-mix(in srgb, var(--k) 14%, var(--surface))}
+  .tuile-quiz .t-img svg{width:64px; height:64px}
+  .fil-points a.fp-quiz{border-style:dashed}
+  .quiz{margin-top:4px}
+  .qz-tete{margin-bottom:14px}
+  .qz-tete h1{font-size:clamp(22px, 3vw, 30px); margin:4px 0 6px}
+  .qz-intro{color:var(--muted); margin:0}
+  .qz-barre{display:flex; align-items:center; gap:12px; margin:0 0 14px; font:600 14px var(--f-mono)}
+  .qz-barre .progress{flex:1}
+  .qz-barre .progress > div{background:var(--k)}
+  .qz-carte{padding:20px 22px; border-radius:16px; border:1px solid var(--line-2); background:var(--surface)}
+  .qz-enonce{font:600 19px/1.4 var(--f-display); margin:0 0 14px}
+  .qz-carte .options{display:grid; gap:8px}
+  .qz-carte .vf-row{cursor:default; flex-wrap:wrap; justify-content:space-between; align-items:center}
+  .qz-carte .vf-row > span:first-child{flex:1 1 260px}
+  .qz-carte .vf-choix{display:flex; gap:16px}
+  .qz-carte .vf-choix label{display:flex; gap:6px; align-items:center; cursor:pointer}
+  .qz-carte .match-row{grid-template-columns:minmax(110px, 1fr) minmax(0, 2.4fr)}
+  .qz-carte .match-row select{width:100%}
+  .qz-carte .match-row.good select{border-color:var(--ok)}
+  .qz-carte .match-row.bad select{border-color:var(--ko)}
+  .qz-sol{font-size:14px; color:var(--ok); margin-top:4px}
+  .qz-actions{display:flex; justify-content:flex-end; margin-top:16px}
+  .qz-fin{text-align:center; padding:28px 22px}
+  .qz-score{font:700 clamp(46px, 9vw, 72px)/1 var(--f-display); color:var(--k); margin:6px 0}
+  .qz-score small{font-size:.45em; color:var(--muted)}
+  .qz-msg{font-size:18px; margin:6px 0 4px}
+  .qz-meilleur{color:var(--muted); font:600 14px var(--f-mono); margin:0 0 18px}
+  .qz-boutons{display:flex; flex-wrap:wrap; gap:10px; justify-content:center}
+  .qz-note{margin:16px 0 0; font-size:14px; color:var(--muted)}
   .act .aide-lien{margin:8px 0 0; font-size:14px; border-top:0; padding-top:0}
   .act .aide-lien summary{cursor:pointer; color:var(--muted); font:600 14px var(--f-body); text-transform:none; letter-spacing:0; display:inline-block}
   .aide-lien summary:hover{color:var(--accent)}
@@ -370,6 +401,7 @@
   const IC_ECOLE = `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M10 21v-5h4v5"/><path d="M12 5V2h3"/></svg>`;
   const IC_MAISON = `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>`;
   const IC_IDEE = `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>`;
+  const IC_QUIZ = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-6l-5 4v-4H6a2 2 0 0 1-2-2z"/><path d="M9.6 8a2.5 2.5 0 0 1 4.8.9c0 1.6-2.4 2.2-2.4 2.2"/><path d="M12 14h.01"/></svg>`;
   const IC_OK = `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`;
   // illustration cliquable (ouvre l'image en grand)
   const figure = ill => ill ? `<figure class="illus"><a href="${U.esc(ill.src)}" target="_blank" rel="noopener" title="Agrandir l'image"><img src="${U.esc(ill.src)}" alt="${U.esc(ill.alt || "")}" loading="lazy"></a></figure>` : "";
@@ -484,6 +516,7 @@
 
   function renderChapitre(ch){
     CUR = ch;
+    if (new URLSearchParams(location.search).has("quiz") && ch.quiz?.length){ renderQuiz(ch); return; }
     const sel = choixActivite(ch);
     if (sel) renderActivite(ch, sel); else renderTuiles(ch);
     debloquerCorrections();
@@ -513,6 +546,15 @@
         ${ne && !fait && nc ? `<span class="t-barre"><i style="width:${Math.round(nc / ne * 100)}%"></i></span>` : ""}
       </a>`;
     };
+    // le quiz : en dernier, « à faire maintenant » quand toutes les activités sont faites
+    const sq = U.quiz.de(ch.id), toutFait = a.total > 0 && a.n === a.total;
+    const tuileQuiz = ch.quiz?.length ? `<a class="tuile tuile-quiz${sq ? " faite" : toutFait ? " actuelle" : ""}" href="chapitre.html?c=${ch.id}&quiz">
+        <span class="t-img">${IC_QUIZ}</span>
+        <span class="t-etat">${sq ? `✓ Meilleur score : ${sq.meilleur}/${sq.total}` : toutFait ? "▶ À faire maintenant" : "À la fin du chapitre"}</span>
+        <span class="t-num">Quiz du chapitre</span>
+        <b class="t-titre">Est-ce que j'ai compris ?</b>
+        <span class="t-meta">${ch.quiz.length} questions · ⏱ 5 min</span>
+      </a>` : "";
     const parts = ch.parties ? ch.parties.map((p, pi) => ({ p, pi, acts: vis.filter(v => v.act._partie === pi) })).filter(x => x.acts.length) : [];
     const groupesT = parts.length ? parts : [{ acts: vis }];
     const pastilles = [
@@ -530,7 +572,7 @@
           <span class="eyebrow">${U.esc(ch.num)} ${statutTag(ch.statut)} ${ch._ouvert ? "" : badgeMasque()}</span>
           <div class="chap-titre${ch.logo ? " avec-logo" : ""}"><h1>${U.esc(ch.titre)}</h1>${ch.logo ? `<img class="chap-logo" src="${U.esc(ch.logo)}" alt="Logo du concours ${U.esc(ch.titre)}">` : ""}</div>
         </div>
-        <div class="chap-progress">Mon avancement<div class="progress"><div style="width:${a.pct}%"></div></div><span>${a.n}/${a.total} activités faites</span></div>
+        <div class="chap-progress">Mon avancement<div class="progress"><div style="width:${a.pct}%"></div></div><span>${a.n}/${a.total} activités faites${sq ? ` · quiz ${sq.meilleur}/${sq.total}` : ""}</span></div>
       </header>
 
       <section class="depart" style="--k:${k}">
@@ -549,7 +591,7 @@
       <section id="activites" class="tuiles-zone" style="--k:${k}">
         <p class="bloc-etiq"><span class="be-num">3</span>${ICONS.wrench}Activités</p>
         ${vis.length ? `<h2 class="t-compte">${vis.length === 1 ? "1 activité" : `${vis.length} activités`} dans ce chapitre <span>· ${a.n} faite${a.n > 1 ? "s" : ""}</span></h2>` : `<div class="empty">Les activités de ce chapitre seront bientôt ouvertes.</div>`}
-        ${groupesT.map(g => `${g.p ? `<h2 class="t-partie">${U.esc(g.p.titre)}</h2>` : ""}<div class="tuiles">${g.acts.map(tuile).join("")}</div>`).join("")}
+        ${groupesT.map((g, gi) => `${g.p ? `<h2 class="t-partie">${U.esc(g.p.titre)}</h2>` : ""}<div class="tuiles">${g.acts.map(tuile).join("")}${gi === groupesT.length - 1 && vis.length ? tuileQuiz : ""}</div>`).join("")}
       </section>
 
 
@@ -615,7 +657,7 @@
       <nav class="fil no-print" style="--k:${k}" aria-label="Où je suis">
         <a class="fil-chap" href="chapitre.html?c=${ch.id}"><span class="fil-retour">←</span><span><small>${U.esc(ch.num)}</small><b>${U.esc(ch.titre)}</b></span></a>
         <div class="fil-acts"><span class="fil-pos">${ch.parties ? `${U.esc(num)} · ${pos + 1} sur ${vis.length}` : `Activité ${pos + 1} sur ${vis.length}`}</span>
-          <span class="fil-points">${vis.map((v, j) => `<a href="${lienAct(ch, v.i)}" class="${j === pos ? "ici" : ""}${done[`${ch.id}.${v.i}`] ? " faite" : ""}" title="${U.esc(numAct(ch, v.act, v.i))} : ${U.esc(v.act.titre)}">${done[`${ch.id}.${v.i}`] && j !== pos ? "✓" : j + 1}</a>`).join("")}</span></div>
+          <span class="fil-points">${vis.map((v, j) => `<a href="${lienAct(ch, v.i)}" class="${j === pos ? "ici" : ""}${done[`${ch.id}.${v.i}`] ? " faite" : ""}" title="${U.esc(numAct(ch, v.act, v.i))} : ${U.esc(v.act.titre)}">${done[`${ch.id}.${v.i}`] && j !== pos ? "✓" : j + 1}</a>`).join("")}${ch.quiz?.length ? `<a href="chapitre.html?c=${ch.id}&quiz" class="fp-quiz${U.quiz.de(ch.id) ? " faite" : ""}" title="Quiz du chapitre" aria-label="Quiz du chapitre">?</a>` : ""}</span></div>
       </nav>
       <article class="act seule${done[`${ch.id}.${i}`] ? " done" : ""}" id="a${i + 1}" style="--k:${k}">
         <div class="act-head">
@@ -653,8 +695,121 @@
       </article>
       <nav class="pager act-pager no-print">
         ${prec ? `<a class="btn ghost" href="${lienAct(ch, prec.i)}">← ${U.esc(numAct(ch, prec.act, prec.i))}</a>` : `<a class="btn ghost" href="chapitre.html?c=${ch.id}">← Le chapitre</a>`}
-        ${suiv ? `<a class="btn" href="${lienAct(ch, suiv.i)}">${U.esc(numAct(ch, suiv.act, suiv.i))} : ${U.esc(suiv.act.titre)} →</a>` : `<a class="btn" href="chapitre.html?c=${ch.id}">Retour au chapitre →</a>`}
+        ${suiv ? `<a class="btn" href="${lienAct(ch, suiv.i)}">${U.esc(numAct(ch, suiv.act, suiv.i))} : ${U.esc(suiv.act.titre)} →</a>` : ch.quiz?.length ? `<a class="btn" href="chapitre.html?c=${ch.id}&quiz">Quiz du chapitre →</a>` : `<a class="btn" href="chapitre.html?c=${ch.id}">Retour au chapitre →</a>`}
       </nav>`;
+  }
+
+  /* ---- le quiz du chapitre : une question à la fois, corrigée tout de suite ---- */
+  function renderQuiz(ch){
+    const k = U.themeColor(ch.theme), Q = ch.quiz, done = store(ACT), vis = visibles(ch);
+    const idx = C.indexOf(ch), suivant = C[idx + 1];
+    const melange = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    let n = 0, pts = 0;
+    document.title = `Quiz : ${ch.num} — TechnoC203`;
+    U.$("#app").innerHTML = `
+      <nav class="fil no-print" style="--k:${k}" aria-label="Où je suis">
+        <a class="fil-chap" href="chapitre.html?c=${ch.id}"><span class="fil-retour">←</span><span><small>${U.esc(ch.num)}</small><b>${U.esc(ch.titre)}</b></span></a>
+        <div class="fil-acts"><span class="fil-pos">Quiz du chapitre</span>
+          <span class="fil-points">${vis.map((v, j) => `<a href="${lienAct(ch, v.i)}" class="${done[`${ch.id}.${v.i}`] ? "faite" : ""}" title="${U.esc(numAct(ch, v.act, v.i))} : ${U.esc(v.act.titre)}">${done[`${ch.id}.${v.i}`] ? "✓" : j + 1}</a>`).join("")}<a class="fp-quiz ici" href="chapitre.html?c=${ch.id}&quiz" aria-label="Quiz du chapitre">?</a></span></div>
+      </nav>
+      <article class="quiz" style="--k:${k}">
+        <header class="qz-tete">
+          <span class="act-etiq">Quiz du chapitre</span>
+          <h1>Est-ce que j'ai compris ?</h1>
+          <p class="qz-intro">${Q.length} questions sur ce que tu as appris dans le chapitre. Tu peux recommencer autant de fois que tu veux : on garde ton meilleur score.</p>
+        </header>
+        <div class="qz-barre" aria-hidden="true"><span id="qzPos"></span><div class="progress"><div id="qzProg"></div></div><span id="qzPts"></span></div>
+        <div id="qz" aria-live="polite"></div>
+      </article>`;
+    const zone = U.$("#qz");
+
+    function question(){
+      const q = Q[n];
+      U.$("#qzPos").textContent = `Question ${n + 1} sur ${Q.length}`;
+      U.$("#qzProg").style.width = (n / Q.length * 100) + "%";
+      U.$("#qzPts").textContent = `${pts} point${pts > 1 ? "s" : ""}`;
+      let corps = "";
+      if (q.type === "qcm") corps = `<div class="options">${melange(q.choix.map((c, i) => ({ c, i }))).map(({ c, i }) =>
+        `<label class="option"><input type="radio" name="qz" value="${i}"> <span>${U.esc(c)}</span></label>`).join("")}</div>`;
+      if (q.type === "vf") corps = `<div class="options">${q.affirmations.map((a, i) =>
+        `<div class="option vf-row"><span>${U.esc(a.texte)}</span><span class="vf-choix"><label><input type="radio" name="vf${i}" value="v"> Vrai</label><label><input type="radio" name="vf${i}" value="f"> Faux</label></span></div>`).join("")}</div>`;
+      if (q.type === "associer"){
+        const d = melange(q.paires.map(p => p.droite));
+        corps = `<div>${q.paires.map(p => `<div class="match-row"><strong>${U.esc(p.gauche)}</strong>
+          <div><select aria-label="Rôle : ${U.esc(p.gauche)}"><option value="">— choisir —</option>${d.map(o => `<option>${U.esc(o)}</option>`).join("")}</select></div></div>`).join("")}</div>`;
+      }
+      zone.innerHTML = `<div class="qz-carte">
+        <p class="qz-enonce">${U.esc(q.enonce)}</p>
+        ${corps}
+        <div class="feedback"></div>
+        <div class="qz-actions"><button class="btn" type="button" id="qzValider">Valider</button></div>
+      </div>`;
+      // écoute seulement : la définition d'un mot du glossaire donnerait souvent la réponse
+      U.ajouterEcoute([U.$(".qz-enonce", zone)]);
+      const fb = U.$(".feedback", zone), bouton = U.$("#qzValider");
+      const dire = (genre, html) => { fb.className = "feedback show " + genre; fb.innerHTML = html; };
+
+      bouton.onclick = () => {
+        if (bouton.dataset.suite){ n++; n < Q.length ? question() : fin(); scrollTo({ top: 0 }); return; }
+        let ok = false;
+        if (q.type === "qcm"){
+          const sel = U.$("input:checked", zone); if (!sel) return dire("info", "Choisis une réponse.");
+          ok = +sel.value === q.bonne;
+          U.$$(".option", zone).forEach(o => { const v = +U.$("input", o).value; if (v === q.bonne) o.classList.add("good"); else if (o.contains(sel)) o.classList.add("bad"); });
+        }
+        if (q.type === "vf"){
+          const lignes = U.$$(".vf-row", zone);
+          if (lignes.some(r => !U.$("input:checked", r))) return dire("info", "Réponds à toutes les affirmations.");
+          let bons = 0;
+          lignes.forEach((r, i) => { const juste = (U.$("input:checked", r).value === "v") === q.affirmations[i].vrai;
+            r.classList.add(juste ? "good" : "bad"); if (juste) bons++;
+            else r.insertAdjacentHTML("beforeend", `<div class="qz-sol" style="flex-basis:100%">→ ${q.affirmations[i].vrai ? "Vrai" : "Faux"}</div>`); });
+          ok = bons === lignes.length;
+        }
+        if (q.type === "associer"){
+          const sels = U.$$("select", zone);
+          if (sels.some(s => !s.value)) return dire("info", "Choisis un rôle pour chaque élément.");
+          let bons = 0;
+          sels.forEach((s, i) => { const juste = s.value === q.paires[i].droite, row = s.closest(".match-row");
+            row.classList.add(juste ? "good" : "bad"); if (juste) bons++;
+            else s.insertAdjacentHTML("afterend", `<div class="qz-sol">→ ${U.esc(q.paires[i].droite)}</div>`); });
+          ok = bons === sels.length;
+        }
+        if (ok) pts++;
+        U.$$("input, select", zone).forEach(x => x.disabled = true);
+        dire(ok ? "ok" : "ko", `<p style="margin:0"><b>${ok ? "Bonne réponse !" : "Pas tout à fait."}</b>${q.explication ? " " + U.esc(q.explication) : ok ? "" : " La bonne réponse est en vert."}</p>`);
+        if (q.explication) U.ajouterEcoute([U.$("p", fb)]);
+        U.$("#qzPts").textContent = `${pts} point${pts > 1 ? "s" : ""}`;
+        bouton.dataset.suite = "1";
+        bouton.textContent = n + 1 < Q.length ? "Question suivante →" : "Voir mon score →";
+        bouton.focus();
+      };
+    }
+
+    function fin(){
+      const s = U.quiz.noter(ch.id, pts, Q.length), T = Q.length;
+      const msg = pts === T ? "Parfait ! Tu as tout compris."
+        : pts >= T * 0.75 ? "Très bien ! Relis les explications de tes erreurs."
+        : pts >= T / 2 ? "C'est un bon début. Relis « Ce que je retiens », puis recommence."
+        : "Relis « Ce que je retiens » du chapitre, puis recommence le quiz.";
+      U.$("#qzPos").textContent = "Terminé";
+      U.$("#qzProg").style.width = "100%";
+      U.$("#qzPts").textContent = "";
+      zone.innerHTML = `<div class="qz-carte qz-fin">
+        <p class="eyebrow">Mon score</p>
+        <p class="qz-score">${pts}<small> / ${T}</small></p>
+        <p class="qz-msg">${msg}</p>
+        <p class="qz-meilleur">Meilleur score : ${s.meilleur}/${s.total}</p>
+        <div class="qz-boutons">
+          <button class="btn ghost" type="button" id="qzRefaire">↻ Recommencer</button>
+          <a class="btn ghost" href="chapitre.html?c=${ch.id}#trace">✏️ Ce que je retiens</a>
+          ${suivant ? `<a class="btn" href="chapitre.html?c=${suivant.id}">${U.esc(suivant.num)} : ${U.esc(suivant.titre)} →</a>` : `<a class="btn" href="chapitre.html?c=${ch.id}">Retour au chapitre →</a>`}
+        </div>
+        <p class="qz-note">Ton meilleur score est noté dans ton cahier : il apparaîtra quand tu rendras ton travail.</p>
+      </div>`;
+      U.$("#qzRefaire").onclick = () => { n = 0; pts = 0; question(); scrollTo({ top: 0 }); };
+    }
+    question();
   }
 
   // activité faite : mémorise et affiche (ou masque) ce qu'il faut recopier
