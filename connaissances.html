@@ -8,12 +8,13 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0A1020">
 <title>Connaissances — TechnoC203</title>
-<link rel="stylesheet" href="assets/css/polices.css?v=20261210111142">
-<link rel="stylesheet" href="assets/css/style.css?v=20261210111142">
-<script src="assets/js/site.js?v=20261210111216"></script>
-<script src="assets/js/data/connaissances.js?v=20261210111216"></script>
-<script src="assets/js/data/chapitres/liste.js?v=20261210111216"></script>
-<script src="assets/js/data/visibilite.js?v=20261210111216"></script>
+<link rel="stylesheet" href="assets/css/polices.css?v=20261210141202">
+<link rel="stylesheet" href="assets/css/style.css?v=20261210141202">
+<script src="assets/js/site.js?v=20261210141202"></script>
+<script src="assets/js/data/connaissances.js?v=20261210141202"></script>
+<script src="assets/js/data/glossaire.js?v=20261210141202"></script>
+<script src="assets/js/data/chapitres/liste.js?v=20261210141202"></script>
+<script src="assets/js/data/visibilite.js?v=20261210141202"></script>
 <style>
   .part{--k:var(--accent); background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px 22px; margin-bottom:14px; position:relative; overflow:hidden; scroll-margin-top:90px}
   .part::before{content:""; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--k); box-shadow:0 0 12px var(--k)}
@@ -109,6 +110,9 @@
         </article>`).join("");
     });
     U.$("#list").innerHTML = html || `<div class="empty">Aucune connaissance ne correspond.</div>`;
+    // aides à la lecture : mots du glossaire (une fois par bloc) et écoute de chaque connaissance
+    U.$$("#list .part").forEach(a => U.gloser([...U.$$(".klist label > span, details li", a)]));
+    U.ajouterEcoute(U.$$("#list .klist label > span"));
     meter();
   }
   U.$("#list").addEventListener("change", e => {

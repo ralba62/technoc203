@@ -8,10 +8,11 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0A1020">
 <title>Sujets DNB — TechnoC203</title>
-<link rel="stylesheet" href="assets/css/polices.css?v=20261210111142">
-<link rel="stylesheet" href="assets/css/style.css?v=20261210111142">
-<script src="assets/js/site.js?v=20261210111216"></script>
-<script src="assets/js/data/dnb.js?v=20261210111216"></script>
+<link rel="stylesheet" href="assets/css/polices.css?v=20261210141202">
+<link rel="stylesheet" href="assets/css/style.css?v=20261210141202">
+<script src="assets/js/site.js?v=20261210141202"></script>
+<script src="assets/js/data/dnb.js?v=20261210141202"></script>
+<script src="assets/js/data/glossaire.js?v=20261210141202"></script>
 <style>
   .sujet-img{margin:22px 0 14px; height:190px; border-radius:12px; overflow:hidden; background:#fff; border:1px solid var(--line); display:flex; justify-content:center; align-items:center}
   .sujet-img img{width:100%; height:100%; object-fit:contain; display:block; padding:6px}
@@ -44,6 +45,7 @@
         </a>`).join("")}
       </div>
       <p class="count" style="margin-top:22px">Les sujets sont adaptés de sujets officiels du brevet. Le sujet papier d'origine est téléchargeable en PDF.</p>`;
+    U.ajouterEcoute([U.$(".page-head .lead", app)]);
   }
 
   /* ---------- Un sujet ---------- */
@@ -92,6 +94,10 @@
       U.$("#done").textContent = `${Object.keys(score).length} / ${s.questions.length} questions`;
     };
     U.$("#reset").onclick = () => renderSujet(full, part);
+
+    // aides à la lecture : documents et énoncés (pas les réponses proposées, pour ne rien souffler)
+    U.gloser([U.$(".page-head .lead", app), ...U.$$(".doc", app), ...U.$$(".question > p", app)]);
+    U.ajouterEcoute([U.$(".page-head .lead", app), ...U.$$(".doc", app), ...U.$$(".question > p", app)]);
 
     U.$$(".question", app).forEach((el, i) => {
       const q = s.questions[i], fb = U.$(".feedback", el), btn = U.$(".check", el);

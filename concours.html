@@ -8,10 +8,11 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0A1020">
 <title>Blaise Robotics — TechnoC203</title>
-<link rel="stylesheet" href="assets/css/polices.css?v=20261210111142">
-<link rel="stylesheet" href="assets/css/style.css?v=20261210111142">
-<script src="assets/js/site.js?v=20261210111216"></script>
-<script src="assets/js/data/concours.js?v=20261210111216"></script>
+<link rel="stylesheet" href="assets/css/polices.css?v=20261210141202">
+<link rel="stylesheet" href="assets/css/style.css?v=20261210141202">
+<script src="assets/js/site.js?v=20261210141202"></script>
+<script src="assets/js/data/concours.js?v=20261210141202"></script>
+<script src="assets/js/data/glossaire.js?v=20261210141202"></script>
 <style>
   /* ---------- bandeau : piste animée ---------- */
   .contest-hero{padding-bottom:128px}
@@ -208,6 +209,10 @@
 
     ${K.equipes.length ? `<section class="section"><h2>Nos équipes</h2><table class="data"><thead><tr><th>Équipe</th><th>Classe</th></tr></thead><tbody>
       ${K.equipes.map(e => `<tr><td><strong>${U.esc(e.nom)}</strong></td><td>${U.esc(e.classe)}</td></tr>`).join("")}</tbody></table></section>` : ""}`;
+
+  // aides à la lecture : mots du glossaire et écoute des textes
+  U.gloser([U.$(".section > .lead"), ...U.$$(".ep-tete p, .ep-liste li, .rule > div, .timeline li > div, #app .grid .card p")]);
+  U.ajouterEcoute([U.$(".section > .lead"), ...U.$$(".ep-tete > div, .rule > div, .timeline li > div")]);
 
   // mouvement réduit demandé : le robot reste immobile sur la piste
   if (matchMedia("(prefers-reduced-motion: reduce)").matches){
