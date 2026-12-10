@@ -93,5 +93,41 @@ CHAPITRES.push({
 
   mots: ["Cyberespace", "Cybersécurité", "Cyberattaque", "Malware", "Ransomware (rançongiciel)", "Hameçonnage (phishing)", "Pharming", "VPN", "Donnée personnelle", "Cookie (témoin de connexion)", "Mot de passe robuste", "Attaque par force brute", "Attaque par dictionnaire", "Effet domino", "Double authentification", "Gestionnaire de mots de passe", "Antivirus", "Pare-feu", "Trace numérique", "RGPD", "HTTPS", "Cyberviolence", "3018"],
 
+  /* quiz de fin de chapitre : même format que dans chap1.js */
+  quiz: [
+    { type:"associer", enonce:"Associe chaque cyberattaque à ce qu'elle fait.",
+      paires:[
+        { gauche:"Phishing (hameçonnage)", droite:"Un faux message pour voler des informations" },
+        { gauche:"Ransomware", droite:"Bloque les fichiers et demande une rançon" },
+        { gauche:"Pharming", droite:"Redirige vers un faux site" },
+        { gauche:"Malware", droite:"Un logiciel malveillant installé sur l'appareil" },
+      ] },
+    { type:"qcm", enonce:"Le cyberespace comporte trois couches. Laquelle contient les données et les contenus ?",
+      choix:["La couche informationnelle", "La couche matérielle", "La couche logique", "La couche numérique"], bonne:0,
+      explication:"Couche matérielle = les équipements ; couche logique = les programmes et protocoles ; couche informationnelle = les données et contenus." },
+    { type:"qcm", enonce:"Quel mot de passe est le plus robuste ?",
+      choix:["J'm1Lt3c!Vacances", "azerty123", "Lea2011", "motdepasse"], bonne:0,
+      explication:"Il est long et mélange minuscules, majuscules, chiffres et symboles. Les autres sont des mots courants ou des informations personnelles." },
+    { type:"vf", enonce:"Vrai ou faux ?",
+      affirmations:[
+        { texte:"Utiliser le même mot de passe partout est pratique et sans risque.", vrai:false },
+        { texte:"L'attaque par dictionnaire teste d'abord les mots de passe courants.", vrai:true },
+        { texte:"La double authentification ajoute une vérification en plus du mot de passe.", vrai:true },
+      ],
+      explication:"Un même mot de passe partout, c'est l'effet domino : un compte piraté, et tous les autres tombent." },
+    { type:"qcm", enonce:"Quel compte faut-il protéger en priorité ?",
+      choix:["La messagerie", "Un jeu en ligne", "Un site de recettes", "Une appli de musique"], bonne:0,
+      explication:"La messagerie permet de réinitialiser les mots de passe de tous les autres comptes." },
+    { type:"qcm", enonce:"Un site te propose un bandeau de cookies. Que dit le RGPD ?",
+      choix:["Le site doit te demander ton accord, et tu peux refuser", "Tu dois obligatoirement tout accepter", "Les cookies sont interdits en France", "Seuls les adultes peuvent refuser"], bonne:0,
+      explication:"Le RGPD oblige le site à demander ton consentement : tu as le droit de refuser les cookies." },
+    { type:"qcm", enonce:"Avant de saisir des données personnelles sur un site, que vérifies-tu ?",
+      choix:["Que l'adresse commence par https, avec le cadenas et la bonne adresse", "Que le site a de jolies couleurs", "Que le site s'affiche rapidement", "Que le site a beaucoup de publicités"], bonne:0,
+      explication:"Le https et le cadenas indiquent une connexion sécurisée ; vérifie aussi l'adresse pour éviter un faux site." },
+    { type:"qcm", enonce:"Tu reçois des messages blessants dans un groupe de classe. Quel est le bon réflexe ?",
+      choix:["Ne pas répondre, garder des preuves, bloquer et en parler à un adulte ou appeler le 3018", "Répondre pour te défendre", "Effacer les messages pour les oublier", "Quitter Internet pendant une semaine"], bonne:0,
+      explication:"Garder des preuves permet d'agir ; le 3018 est le numéro gratuit et anonyme contre le harcèlement en ligne." },
+  ],
+
   entrainement: [],
 });
