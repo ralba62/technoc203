@@ -50,9 +50,11 @@ const NAV = [
   try { t = localStorage.getItem("theme"); } catch(e){}
   if (!t) t = "dark"; // le site est pensé en sombre ; le bouton permet de passer en clair
   document.documentElement.dataset.theme = t;
-  // lecture facilitée : "" (normale) | "lisible" (Atkinson Hyperlegible) | "dys" (OpenDyslexic)
-  let l = ""; try { l = localStorage.getItem("lecture") || ""; } catch(e){}
+  // lecture facilitée : police "" (normale) | "lisible" (Atkinson Hyperlegible) | "verdana" | "arial" ; taille du texte en %
+  let l = "", z = ""; try { l = localStorage.getItem("lecture") || ""; z = localStorage.getItem("taille") || ""; } catch(e){}
+  if (l === "dys"){ l = ""; try { localStorage.removeItem("lecture"); } catch(e){} }   // ancienne police retirée
   if (l) document.documentElement.dataset.lecture = l;
+  if (+z && +z !== 100) document.documentElement.style.setProperty("--taille", +z / 100);
 })();
 
 /* ---------- Outils partagés ---------- */
@@ -144,10 +146,16 @@ function buildChrome(){
       <div class="lecture-box">
         <button class="icon-btn lecture-btn" type="button" aria-label="Lecture facilitée" aria-haspopup="true" aria-expanded="false" title="Lecture facilitée"><span aria-hidden="true">Aa</span></button>
         <div class="lecture-menu" hidden role="menu">
-          <p>Lecture</p>
+          <p>Police</p>
           <button type="button" role="menuitemradio" data-lecture="">Normale</button>
-          <button type="button" role="menuitemradio" data-lecture="lisible">Facilitée : police très lisible</button>
-          <button type="button" role="menuitemradio" data-lecture="dys" class="dys">Facilitée : police pour la dyslexie</button>
+          <button type="button" role="menuitemradio" data-lecture="lisible" class="f-lisible">Très lisible (Atkinson)</button>
+          <button type="button" role="menuitemradio" data-lecture="verdana" class="f-verdana">Verdana</button>
+          <button type="button" role="menuitemradio" data-lecture="arial" class="f-arial">Arial</button>
+          <p>Taille du texte</p>
+          <div class="taille-row"><button type="button" class="taille-btn" data-taille="-10" aria-label="Réduire le texte">A−</button>
+            <span class="taille-val" aria-live="polite">100 %</span>
+            <button type="button" class="taille-btn" data-taille="10" aria-label="Agrandir le texte">A+</button></div>
+          <button type="button" class="taille-reset" data-taille="0">Taille normale</button>
         </div>
       </div>
       <button class="icon-btn theme-btn" aria-label="Changer de thème"></button>
@@ -155,12 +163,22 @@ function buildChrome(){
   document.body.prepend(header);
   (function lecture(){
     const box = header.querySelector(".lecture-box"), btn = box.querySelector(".lecture-btn"), menu = box.querySelector(".lecture-menu");
-    const maj = () => { const v = document.documentElement.dataset.lecture || "";
+    const taille = () => { let z = 100; try { z = +localStorage.getItem("taille") || 100; } catch(e){} return z; };
+    const maj = () => { const v = document.documentElement.dataset.lecture || "", z = taille();
       menu.querySelectorAll("[data-lecture]").forEach(b => b.setAttribute("aria-checked", b.dataset.lecture === v));
-      btn.classList.toggle("actif", !!v); };
+      menu.querySelector(".taille-val").textContent = z + " %";
+      menu.querySelector('[data-taille="-10"]').disabled = z <= 80; menu.querySelector('[data-taille="10"]').disabled = z >= 160;
+      btn.classList.toggle("actif", !!v || z !== 100); };
     const ouvrir = o => { menu.hidden = !o; btn.setAttribute("aria-expanded", o); };
     btn.onclick = e => { e.stopPropagation(); ouvrir(menu.hidden); };
     menu.onclick = e => {
+      const t = e.target.closest("[data-taille]");
+      if (t){   // agrandir / réduire : le menu reste ouvert pour cliquer plusieurs fois
+        const z = +t.dataset.taille ? Math.min(160, Math.max(80, taille() + +t.dataset.taille)) : 100;
+        if (z === 100) document.documentElement.style.removeProperty("--taille"); else document.documentElement.style.setProperty("--taille", z / 100);
+        try { z === 100 ? localStorage.removeItem("taille") : localStorage.setItem("taille", z); } catch(e){}
+        maj(); return;
+      }
       const b = e.target.closest("[data-lecture]"); if (!b) return;
       const v = b.dataset.lecture;
       if (v) document.documentElement.dataset.lecture = v; else delete document.documentElement.dataset.lecture;
@@ -281,6 +299,7 @@ U.progression = {
     "mission-mdp-v1":     "Mission mot de passe",
     "theme":              "thème clair ou sombre",
     "lecture":            "réglage de lecture",
+    "taille":             "taille du texte",
   },
   exporter(){
     const donnees = {};
@@ -466,7 +485,7 @@ document.addEventListener("click", e => {
   b.className = "glose-bulle"; b.setAttribute("role", "dialog");
   b.innerHTML = `<b>${U.esc(m.mot)}</b><p>${U.esc(m.def)}</p>${m.ex ? `<p class="gb-ex">Exemple : ${U.esc(m.ex)}</p>` : ""}
     <div class="gb-pied">${U.parole.ok ? `<button type="button" class="ecoute-bulle">${IC_HP} Écouter</button>` : ""}<a href="glossaire.html?q=${encodeURIComponent(m.mot)}">Glossaire →</a></div>`;
-  document.body.append(b);
+  document.documentElement.append(b);   // hors du <body> agrandi : la bulle reste sous le mot quelle que soit la taille du texte
   const r = g.getBoundingClientRect(), l = Math.max(8, Math.min(r.left + scrollX, scrollX + innerWidth - b.offsetWidth - 8));
   b.style.left = l + "px"; b.style.top = (r.bottom + scrollY + 6) + "px";
   b.querySelector(".ecoute-bulle")?.addEventListener("click", ev => { ev.stopPropagation(); U.parole.lire(`${m.mot}. ${m.def}`, ev.currentTarget); });

@@ -388,12 +388,21 @@ details.rule > div{padding:0 16px 14px; color:var(--muted)}
 .lecture-menu button:hover{background:var(--surface-2)}
 .lecture-menu button[aria-checked=true]{color:var(--accent); background:color-mix(in srgb, var(--accent) 12%, transparent)}
 .lecture-menu button[aria-checked=true]::before{content:"✓ "}
-.lecture-menu button.dys{font-family:"OpenDyslexic", var(--f-body); font-size:14px}
+.lecture-menu .f-lisible{font-family:"Atkinson Hyperlegible", sans-serif}
+.lecture-menu .f-verdana{font-family:Verdana, "Atkinson Hyperlegible", sans-serif}
+.lecture-menu .f-arial{font-family:Arial, Helvetica, sans-serif}
+.lecture-menu p:not(:first-child){margin-top:10px}
+.taille-row{display:flex; align-items:center; gap:8px; padding:2px 4px}
+.lecture-menu .taille-btn{width:auto; flex:1; text-align:center; padding:8px 0; border:1px solid var(--line-2); font-weight:700; font-size:16px}
+.lecture-menu .taille-btn:disabled{opacity:.35; cursor:default}
+.taille-val{min-width:58px; text-align:center; font:600 14px var(--f-mono)}
+.lecture-menu .taille-reset{margin-top:4px; font-size:13.5px; color:var(--muted)}
 html[data-lecture]{--f-display:var(--f-lecture); --f-body:var(--f-lecture); --f-mono:var(--f-lecture)}
 html[data-lecture="lisible"]{--f-lecture:"Atkinson Hyperlegible", system-ui, sans-serif}
-html[data-lecture="dys"]{--f-lecture:"OpenDyslexic", "Atkinson Hyperlegible", system-ui, sans-serif}
+html[data-lecture="verdana"]{--f-lecture:Verdana, "Atkinson Hyperlegible", system-ui, sans-serif}
+html[data-lecture="arial"]{--f-lecture:Arial, Helvetica, "Liberation Sans", system-ui, sans-serif}
+body{zoom:var(--taille, 1)}
 html[data-lecture] body *:not(svg):not(svg *){font-family:var(--f-lecture) !important; text-transform:none !important; letter-spacing:normal !important}
-html[data-lecture] body{zoom:1.1}
 html[data-lecture] p, html[data-lecture] li, html[data-lecture] dd, html[data-lecture] td{line-height:1.75}
 html[data-lecture="dys"] body{word-spacing:.12em}
 
