@@ -196,4 +196,113 @@ window.SUJETS_DNB = [
         explication:"Répéter indéfiniment : si charge en cours = Vrai, alors si batterie chargée = Vrai → LED verte, sinon la LED clignote en orange (allumer orange, attendre 1 s, éteindre, attendre 1 s). Sinon (pas en charge) : si batterie déchargée = Vrai → LED rouge, sinon LED verte." },
     ],
   },
+  {
+    id: "velo-hydrofoil",
+    image: "assets/img/dnb/hydrofoil-velo.png",
+    titre: "Le vélo hydrofoil à assistance électrique",
+    source: "DNB 2026 · Sciences · partie Technologie",
+    pdf: "docs/dnb/dnb-2026-velo-hydrofoil-technologie.pdf",
+    theme: "objets",
+    duree: "30 min",
+    contexte: "Le vélo hydrofoil est un vélo qui se déplace sur l'eau. Ses ailerons immergés (les « foils ») le soulèvent au-dessus de l'eau, et une hélice le propulse. Il est à assistance électrique : un capteur détecte le pédalage et un moteur électrique aide l'utilisateur, pour atteindre environ 20 km/h.",
+    documents: [
+      { titre: "Document 1 — Description du vélo hydrofoil", html: `
+        <p>Sur ce vélo à ailerons immergés (communément appelés hydrofoils), une <b>selle (1)</b> permet à l'utilisateur de s'asseoir. Un <b>guidon (2)</b>, relié au foil avant (6), sert à le diriger. À l'arrêt, le vélo est presque immergé. Ce vélo hydrofoil est à assistance électrique : il possède un <b>capteur de couple (10)</b> qui détecte le pédalage et permet d'enclencher l'assistance du moteur électrique.</p>
+        <p>En phase d'utilisation, le mouvement du <b>pédalier (3)</b> est transmis à une <b>hélice (4)</b>, qui permet de propulser le vélo hydrofoil en avant. Un système de <b>foils (5 et 6)</b> permet de soulever le vélo au-dessus de l'eau. Les ailerons et l'hélice restent alors sous la surface de l'eau pour équilibrer et propulser. En réponse à une demande d'assistance électrique, un <b>moteur électrique (8)</b> agit sur l'hélice (4), ce qui permet d'atteindre une vitesse d'environ 20 km/h.</p>
+        <p>Une <b>batterie (7)</b> stocke et alimente le système en énergie. Cette batterie, amovible, se recharge sur secteur, hors utilisation de l'hydrofoil. Un <b>contrôleur/afficheur (9)</b> permet de moduler (faire varier) la puissance délivrée par la batterie (7) et d'afficher son état de charge.</p>
+        <figure class="fig" style="max-width:640px"><img src="assets/img/dnb/hydrofoil-velo.png" alt="Dessin du vélo hydrofoil avec ses éléments numérotés : selle (1), guidon (2), pédalier (3), hélice (4), foil arrière (5), foils avant (6), emplacement de la batterie amovible (7), moteur électrique (8), contrôleur/afficheur (9), capteur de couple (10)."></figure>` },
+      { titre: "Document 2 — Caractéristiques des matériaux des foils", html: `
+        <table>
+          <tr><th>Caractéristiques</th><th>Aluminium</th><th>Fibre de carbone</th></tr>
+          <tr><td>Prix</td><td>€ (peu coûteux)</td><td>€€€€ (coût élevé)</td></tr>
+          <tr><td>Masse totale des deux foils</td><td>12 kg</td><td>9 kg</td></tr>
+          <tr><td>Facilité d'entretien</td><td>★ (très faible)</td><td>★★ (faible)</td></tr>
+          <tr><td>Rigidité</td><td>★ (très faible)</td><td>★★★ (moyenne)</td></tr>
+          <tr><td>Recyclage</td><td>★★★★ (haute)</td><td>★ (très faible)</td></tr>
+          <tr><td>Résistance à la corrosion</td><td>★★ (faible)</td><td>★★★★ (haute)</td></tr>
+        </table>` },
+      { titre: "Document 3 — État de charge de la batterie", html: `
+        <p>La batterie possède un capteur de charge qui transmet des valeurs entières à la carte électronique. En fonction de l'état de charge, une LED sur l'afficheur indique une couleur spécifique.</p>
+        <table style="max-width:420px">
+          <tr><th>État de charge de la batterie</th><th>Affichage de la LED</th></tr>
+          <tr><td>0 – 10 %</td><td>Éteinte</td></tr>
+          <tr><td>11 – 25 %</td><td>Rouge</td></tr>
+          <tr><td>26 – 50 %</td><td>Orange</td></tr>
+          <tr><td>51 – 75 %</td><td>Jaune</td></tr>
+          <tr><td>76 – 100 %</td><td>Vert</td></tr>
+        </table>` },
+    ],
+    questions: [
+      { type:"saisie", pts:2, docs:[0], enonce:"Question 1 — À l'aide du document 1, complète le tableau en associant chaque fonction technique à sa solution technique (cases A à F).",
+        html:`<table>
+          <tr><th>Fonction technique</th><th>Solution technique</th></tr>
+          <tr><td><span class="mk mk-inline">A</span></td><td>Selle</td></tr>
+          <tr><td>Diriger</td><td><span class="mk mk-inline">B</span></td></tr>
+          <tr><td>Faire tourner l'hélice</td><td><span class="mk mk-inline">C</span></td></tr>
+          <tr><td>Propulser le vélo en avant</td><td>Hélice</td></tr>
+          <tr><td><span class="mk mk-inline">D</span></td><td>Foils avant et arrière</td></tr>
+          <tr><td>Stocker et alimenter le système en énergie</td><td><span class="mk mk-inline">E</span></td></tr>
+          <tr><td>Faire tourner l'hélice pour disposer d'une assistance électrique</td><td>Moteur électrique</td></tr>
+          <tr><td>Moduler la puissance délivrée par la batterie, afficher son état de charge</td><td><span class="mk mk-inline">F</span></td></tr>
+        </table>`,
+        champs:[
+          { repere:"A", label:"Fonction réalisée par la selle", options:["Permettre à l'utilisateur de s'asseoir","Soulever le vélo au-dessus de l'eau","Détecter le pédalage","Propulser le vélo en avant"], reponse:"Permettre à l'utilisateur de s'asseoir" },
+          { repere:"B", label:"Solution qui permet de diriger", options:["Guidon","Pédalier","Batterie","Contrôleur/afficheur","Capteur de couple"], reponse:"Guidon" },
+          { repere:"C", label:"Solution qui fait tourner l'hélice", options:["Guidon","Pédalier","Batterie","Contrôleur/afficheur","Capteur de couple"], reponse:"Pédalier" },
+          { repere:"D", label:"Fonction réalisée par les foils", options:["Permettre à l'utilisateur de s'asseoir","Soulever le vélo au-dessus de l'eau","Détecter le pédalage","Propulser le vélo en avant"], reponse:"Soulever le vélo au-dessus de l'eau" },
+          { repere:"E", label:"Solution qui stocke et alimente en énergie", options:["Guidon","Pédalier","Batterie","Contrôleur/afficheur","Capteur de couple"], reponse:"Batterie" },
+          { repere:"F", label:"Solution qui module la puissance et affiche la charge", options:["Guidon","Pédalier","Batterie","Contrôleur/afficheur","Capteur de couple"], reponse:"Contrôleur/afficheur" },
+        ],
+        explication:"Selle : permettre à l'utilisateur de s'asseoir. Diriger : guidon. Faire tourner l'hélice : pédalier. Foils : soulever le vélo au-dessus de l'eau. Stocker et alimenter : batterie. Moduler la puissance et afficher la charge : contrôleur/afficheur." },
+
+      { type:"saisie", pts:2, docs:[0], enonce:"Question 2 — À l'aide du document 1, complète la chaîne d'information, la chaîne d'énergie (de l'assistance électrique) et l'énergie de sortie pendant la phase d'utilisation (cases A à F).",
+        html:`<figure class="fig"><div class="markers">
+          <img src="assets/img/dnb/hydrofoil-chaines.png" alt="Chaîne d'information : ACQUÉRIR (case A pour la rotation du pédalier, contrôleur pour la consigne), TRAITER (carte électronique), COMMUNIQUER (case B) vers l'état de charge de la batterie. Ordres vers la chaîne d'énergie : ALIMENTER ET STOCKER (case C, prise 230 V), DISTRIBUER (interface de puissance), CONVERTIR (case D), TRANSMETTRE (case E, avec l'énergie mécanique de l'utilisateur), puis déplacement du vélo : énergie (case F).">
+          <span class="mk" style="left:25.4%; top:22.6%">A</span><span class="mk" style="left:65%; top:26.5%">B</span>
+          <span class="mk" style="left:25.7%; top:70.7%">C</span><span class="mk" style="left:56.4%; top:70.7%">D</span><span class="mk" style="left:72.4%; top:70.7%">E</span><span class="mk" style="left:90%; top:79%">F</span>
+        </div></figure>`,
+        champs:[
+          { repere:"A", label:"ACQUÉRIR (rotation du pédalier)", options:["Capteur de couple","Contrôleur/afficheur","Batterie","Moteur électrique","Hélice"], reponse:"Capteur de couple" },
+          { repere:"B", label:"COMMUNIQUER (état de charge)", options:["Capteur de couple","Contrôleur/afficheur","Batterie","Moteur électrique","Hélice"], reponse:"Contrôleur/afficheur" },
+          { repere:"C", label:"ALIMENTER ET STOCKER", options:["Capteur de couple","Contrôleur/afficheur","Batterie","Moteur électrique","Hélice"], reponse:"Batterie" },
+          { repere:"D", label:"CONVERTIR", options:["Capteur de couple","Contrôleur/afficheur","Batterie","Moteur électrique","Hélice"], reponse:"Moteur électrique" },
+          { repere:"E", label:"TRANSMETTRE", options:["Capteur de couple","Contrôleur/afficheur","Batterie","Moteur électrique","Hélice"], reponse:"Hélice" },
+          { repere:"F", label:"Énergie de sortie (déplacement du vélo)", options:["électrique","mécanique","lumineuse","thermique","chimique"], reponse:"mécanique" },
+        ],
+        explication:"Chaîne d'information : ACQUÉRIR (capteur de couple) → TRAITER (carte électronique) → COMMUNIQUER (afficheur). Chaîne d'énergie : ALIMENTER ET STOCKER (batterie) → DISTRIBUER (interface de puissance) → CONVERTIR (moteur électrique) → TRANSMETTRE (hélice). Le vélo se déplace : l'énergie de sortie est mécanique." },
+
+      { type:"multi", pts:0.5, docs:[1], enonce:"Question 3 — Les foils peuvent être fabriqués en aluminium ou en fibre de carbone. À l'aide du document 2, coche les caractéristiques qui sont meilleures pour la fibre de carbone.",
+        choix:["Prix","Masse totale des deux foils","Facilité d'entretien","Rigidité","Recyclage","Résistance à la corrosion"],
+        bonnes:[1, 2, 3, 5],
+        explication:"La fibre de carbone est plus légère, plus facile à entretenir, plus rigide et résiste mieux à la corrosion. Elle est en revanche plus chère et moins recyclable." },
+      { type:"ouvert", pts:1, docs:[1], enonce:"Question 3 (suite) — Présente et explique trois caractéristiques qui permettent de choisir la fibre de carbone pour fabriquer les deux foils du vélo. Justifie ce choix.",
+        correction:"<b>Masse</b> : 9 kg contre 12 kg, le vélo est plus léger et se soulève plus facilement au-dessus de l'eau. <b>Rigidité</b> : moyenne contre très faible, les foils se déforment moins sous l'effort. <b>Résistance à la corrosion</b> : haute contre faible, important car les foils restent dans l'eau (parfois salée). On peut aussi citer la <b>facilité d'entretien</b>. Ces qualités l'emportent sur le prix plus élevé et le recyclage plus difficile : la fibre de carbone est le meilleur choix pour des pièces immergées qui doivent être légères et solides." },
+
+      { type:"saisie", pts:2, docs:[2], enonce:"Question 4 — À l'aide du document 3, complète les cases vides du programme (cases A à D).",
+        html:`<figure class="fig" style="max-width:520px"><div class="markers">
+          <img src="assets/img/dnb/hydrofoil-programme.png" alt="Programme par blocs « AfficherNiveauBatterie » : cinq conditions sur NiveauBatterie. Case A : valeur affichée si le niveau est inférieur ou égal à 10. Case B : borne haute de la condition ROUGE (supérieur à 10 et inférieur ou égal à …). Case C : valeur affichée entre 25 et 50. Case D : borne haute de la condition JAUNE (supérieur à 50 et inférieur ou égal à …). Au-dessus de 75 : VERT.">
+          <span class="mk" style="left:31.4%; top:23.1%">A</span><span class="mk" style="left:85.7%; top:31.5%">B</span>
+          <span class="mk" style="left:31.4%; top:57.8%">C</span><span class="mk" style="left:86%; top:66.5%">D</span>
+        </div></figure>`,
+        champs:[
+          { repere:"A", label:"Valeur affichée (niveau ≤ 10)", accept:["^[ée]teinte?$"], reponse:"ÉTEINTE" },
+          { repere:"B", label:"Borne haute de la condition ROUGE", accept:["^25$"], reponse:"25" },
+          { repere:"C", label:"Valeur affichée (entre 25 et 50)", accept:["^orange$"], reponse:"ORANGE" },
+          { repere:"D", label:"Borne haute de la condition JAUNE", accept:["^75$"], reponse:"75" },
+        ],
+        explication:"Niveau ≤ 10 : LED ÉTEINTE. Entre 10 et 25 : ROUGE. Entre 25 et 50 : ORANGE. Entre 50 et 75 : JAUNE. Au-dessus de 75 : VERT." },
+
+      { type:"saisie", pts:1, enonce:"Question 5 — La capacité de la batterie est de 23,8 A·h. Le chargeur délivre un courant de 6 A sous une tension de 42 V. Calcule le temps de charge théorique de la batterie, en heures.",
+        champs:[
+          { repere:"t", label:"Temps de charge théorique (en h)", accept:["^3[,.]9\\d*h?$", "^4([,.]0+)?h?$"], reponse:"t = 23,8 A·h ÷ 6 A ≈ 3,97 h (environ 4 h)" },
+        ],
+        explication:"Temps de charge = capacité ÷ courant de charge = 23,8 A·h ÷ 6 A ≈ 3,97 h, soit environ 3 h 58 min. La tension (42 V) ne sert pas dans ce calcul." },
+      { type:"qcm", pts:0.5, enonce:"Question 5 (suite) — Le constructeur annonce un temps de charge de 4 heures. Compare avec ton résultat.",
+        choix:["Le temps calculé correspond au temps annoncé (environ 4 h)", "Le temps calculé est beaucoup plus court que le temps annoncé", "Le temps calculé est beaucoup plus long que le temps annoncé"],
+        bonne:0, explication:"3,97 h ≈ 4 h : le temps annoncé par le constructeur est cohérent avec le calcul." },
+
+      { type:"ouvert", pts:1, docs:[0], enonce:"Question 6 — À partir du document 1, indique au moins un type d'utilisateur susceptible d'être intéressé par le vélo hydrofoil, et précise un besoin auquel il pourrait répondre (3 ou 4 lignes).",
+        correction:"Exemples d'utilisateurs : un <b>sportif</b> qui veut s'entraîner autrement, un <b>vacancier</b> ou un <b>touriste</b> en bord de mer ou de lac, un <b>loueur</b> d'activités nautiques. Exemples de besoins : <b>se déplacer sur l'eau</b> rapidement et sans bruit, <b>pratiquer une activité physique de loisir</b> sur l'eau, l'assistance électrique permettant d'en profiter sans être un grand sportif." },
+    ],
+  },
 ];

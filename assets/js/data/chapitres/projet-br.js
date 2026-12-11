@@ -107,7 +107,7 @@ CHAPITRES.push({
       objectif: "Utiliser le suiveur de ligne et une condition « si… alors… sinon ».",
       illustration: { src:"assets/img/cahier/br-suiveur.png", alt:"Principe du suiveur de ligne : une LED éclaire le sol et un phototransistor mesure la lumière renvoyée (forte sur le blanc, faible sur le noir)." },
       docs: [{ label:"Fiche : le suiveur de ligne", url:"docs/br/suiveur-de-ligne.pdf" }],
-      outils: [{ label:"Vittascience — mBot", url:"https://fr.vittascience.com/mBot/" }],
+      outils: [{ label:"Vittascience — mBot", url:"https://fr.vittascience.com/mBot/" }, { label:"DNB Vélo hydrofoil : Q4, programme avec des conditions", url:"dnb.html#velo-hydrofoil/q4" }],
       chezMoi: [
         "Lis la fiche sur le <b>suiveur de ligne</b>.",
         "<b>Défi 5</b> : le robot avance sur une piste blanche et s'arrête quand il voit du noir à gauche ET à droite.",
@@ -131,6 +131,7 @@ CHAPITRES.push({
             { label:"Lancer l'activité interactive", url:"applis/chaines-mbot.html" },
             { label:"DNB Tapis de course : Q3, chaîne d'énergie", url:"dnb.html#tapis-de-course/q3" },
             { label:"DNB Échographe : Q1, flux d'énergie et d'information", url:"dnb.html#echographe/q1" },
+            { label:"DNB Vélo hydrofoil : Q2, chaînes d'information et d'énergie", url:"dnb.html#velo-hydrofoil/q2" },
           ],
           chezMoi: [
             "Lis le <b>cours</b> sur les chaînes d'information et d'énergie.",
@@ -301,5 +302,6 @@ CHAPITRES.push({
   entrainement: [
     { sujet:"tapis-de-course", questions:[{ n:3, label:"compléter la chaîne d'énergie" }, { n:5, label:"compléter le programme" }] },
     { sujet:"echographe", questions:[{ n:1, label:"flux d'énergie et d'information" }, { n:4, label:"compléter le programme de la LED" }] },
+    { sujet:"velo-hydrofoil", questions:[{ n:1, label:"fonctions et solutions techniques" }, { n:2, label:"compléter les chaînes d'information et d'énergie" }, { n:4, label:"compléter le programme de la LED (conditions)" }] },
   ],
 });
