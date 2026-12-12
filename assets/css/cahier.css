@@ -14,7 +14,7 @@
 .ctabs{display:flex; gap:6px; flex-wrap:wrap}
 .ctabs button{--k:var(--accent); display:flex; align-items:center; gap:9px; padding:8px 14px; border-radius:10px; border:1px solid var(--line-2); background:var(--surface-2); color:var(--muted); font:500 14.5px var(--f-body); cursor:pointer; text-align:left}
 .ctabs button b{font-family:var(--f-display); color:var(--ink); font-weight:600}
-.ctabs button .num{display:grid; place-items:center; width:26px; height:26px; border-radius:8px; font:700 13px var(--f-mono); color:#fff; background:var(--k); flex:none}
+.ctabs button .num{display:grid; place-items:center; width:26px; height:26px; border-radius:8px; font:700 13px var(--f-mono); color:var(--sur-couleur, #fff); background:var(--k); flex:none}
 .ctabs button .prog{font:500 11.5px var(--f-mono); color:var(--muted)}
 .ctabs button:hover{border-color:var(--k)}
 .ctabs button[aria-selected=true]{border-color:var(--k); background:color-mix(in srgb, var(--k) 16%, var(--surface)); box-shadow:0 0 0 1px var(--k); color:var(--ink)}
@@ -141,7 +141,7 @@
 .fiche{margin:0 0 22px; break-inside:avoid}
 .fiche img{border:1px solid rgba(0,0,0,.12); border-radius:8px; box-shadow:0 8px 22px -16px rgba(0,0,0,.5); background:#fff}
 .fiche figcaption{display:flex; justify-content:space-between; gap:10px; align-items:center; font-size:14px; color:var(--encre-2); margin-top:8px}
-.fiche-src{display:block; font-size:10.5px; color:var(--encre-2); opacity:.6}
+.fiche-src{display:block; font-size:11.5px; color:var(--encre-2)}
 .fiche figcaption a{font:600 13px var(--f-mono); color:var(--k); text-decoration:none}
 .vide{padding:22px; text-align:center; color:var(--encre-2); border:2px dashed #C9D3E2; border-radius:14px; background:rgba(255,255,255,.7)}
 
@@ -149,7 +149,7 @@
 .couv{display:flex; flex-direction:column; min-height:1100px; padding-top:40px}
 .couv-top{display:flex; justify-content:space-between; align-items:center; gap:10px; font:600 12px var(--f-mono); letter-spacing:.12em; text-transform:uppercase; color:var(--encre-2)}
 .couv-brand{display:flex; align-items:center; gap:10px; font:400 20px "Audiowide", var(--f-display); letter-spacing:0; text-transform:none; color:var(--encre)}
-.couv-brand b{color:#0A84C6; font-weight:400}
+.couv-brand b{color:#0369A1; font-weight:400}
 .couv-brand .chip{width:34px; height:34px; border-radius:9px; display:grid; place-items:center; background:#0B1426; color:#2DD4FF}
 .couv-brand .chip svg{width:22px; height:22px}
 .couv-titre{margin:34px 0 4px; text-align:center}
@@ -331,7 +331,7 @@
 }
 
 /* ---------- Rendre mon travail ---------- */
-.rendre-btn{background:var(--ok); border-color:var(--ok); color:#06210f}
+.rendre-btn{background:var(--ok); border-color:var(--ok); color:var(--sur-couleur)}
 .rendre-dlg{max-width:560px; width:calc(100% - 32px); border:1px solid var(--line-2); border-radius:18px; padding:22px 24px; background:var(--surface); color:var(--ink); box-shadow:0 30px 80px -20px rgba(0,0,0,.6)}
 .rendre-dlg::backdrop{background:rgba(0,0,0,.55)}
 .rendre-dlg h2{margin:0 0 6px; font-size:22px}
@@ -409,8 +409,8 @@
 /* ---------- « J'ai fini l'activité » ---------- */
 .fini-zone{margin:20px 0 0; padding:14px 16px; border-radius:12px; border:2px dashed #16a34a; background:#f0fdf4; color:#1f2a44; font-size:16px}
 .fini-zone p{margin:0 0 8px}
-.fini-btn{display:inline-block; padding:10px 18px; border:0; border-radius:10px; background:#16a34a; color:#fff; font:inherit; font-weight:700; cursor:pointer}
-.fini-btn:hover{background:#15803d}
+.fini-btn{display:inline-block; padding:10px 18px; border:0; border-radius:10px; background:#15803d; color:#fff; font:inherit; font-weight:700; cursor:pointer}
+.fini-btn:hover{background:#166534}
 .fini-zone > .fini-btn:only-child{width:100%; font-size:17px; padding:14px}
 .fini-lien{border:0; background:none; padding:0; color:#1d4ed8; font:inherit; font-weight:600; text-decoration:underline; cursor:pointer}
 .fini-actions{display:flex; flex-wrap:wrap; gap:14px; align-items:center}
@@ -431,4 +431,7 @@
 .quiz-zone.fait{border-style:solid; border-color:#2563eb; background:#eff6ff}
 .qzc-titre{font-weight:700}
 .qzc-score small{color:#64748b}
-.quiz-zone a{margin-left:auto; font-weight:600}
+.quiz-zone a{margin-left:auto; font-weight:600; color:#1d4ed8}
+
+/* source des fiches sur la feuille blanche : gris foncé lisible quel que soit le thème */
+.feuille .source-doc, .feuille .source-doc a{color:#4D5C73}

@@ -8,19 +8,19 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0A1020">
 <title>Chapitres — TechnoC203</title>
-<link rel="stylesheet" href="assets/css/polices.css?v=20261212083030">
-<link rel="stylesheet" href="assets/css/style.css?v=20261212083030">
-<script src="assets/js/site.js?v=20261212083030"></script>
-<script src="assets/js/data/glossaire.js?v=20261212083030"></script>
-<script src="assets/js/data/connaissances.js?v=20261212083030"></script>
-<script src="assets/js/data/chapitres/liste.js?v=20261212083030"></script>
-<script src="assets/js/data/visibilite.js?v=20261212083030"></script>
-<script src="assets/js/verrou.js?v=20261212083030"></script>
-<script src="assets/js/data/corrections.js?v=20261212083030"></script>
-<script src="assets/js/data/corrections-ouvertes.js?v=20261212083030"></script>
-<script src="assets/js/data/etapes.js?v=20261212083030"></script>
-<script src="assets/js/data/distance.js?v=20261212083030"></script>
-<script src="assets/js/data/dnb.js?v=20261212083030"></script>
+<link rel="stylesheet" href="assets/css/polices.css?v=20261212084307">
+<link rel="stylesheet" href="assets/css/style.css?v=20261212084307">
+<script src="assets/js/site.js?v=20261212084307"></script>
+<script src="assets/js/data/glossaire.js?v=20261212084307"></script>
+<script src="assets/js/data/connaissances.js?v=20261212084307"></script>
+<script src="assets/js/data/chapitres/liste.js?v=20261212084307"></script>
+<script src="assets/js/data/visibilite.js?v=20261212084307"></script>
+<script src="assets/js/verrou.js?v=20261212084307"></script>
+<script src="assets/js/data/corrections.js?v=20261212084307"></script>
+<script src="assets/js/data/corrections-ouvertes.js?v=20261212084307"></script>
+<script src="assets/js/data/etapes.js?v=20261212084307"></script>
+<script src="assets/js/data/distance.js?v=20261212084307"></script>
+<script src="assets/js/data/dnb.js?v=20261212084307"></script>
 <style>
   .prob{--k:var(--accent); border:1px solid color-mix(in srgb, var(--k) 40%, transparent); background:color-mix(in srgb, var(--k) 8%, var(--surface)); border-radius:14px; padding:16px 20px; margin:18px 0 6px; font-size:18px; font-family:var(--f-display); font-weight:500}
   .prob small{display:block; font-family:var(--f-mono); font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--k); margin-bottom:4px}
@@ -60,14 +60,14 @@
   .pas{margin:0; padding:0; list-style:none; display:grid; gap:0}
   .pas > li{position:relative; display:grid; grid-template-columns:40px 1fr; column-gap:12px; padding:0 0 16px}
   .pas > li:not(:last-child)::after{content:""; position:absolute; left:17px; top:38px; bottom:2px; width:2px; background:color-mix(in srgb, var(--k) 30%, transparent)}
-  .pas-n{width:36px; height:36px; border-radius:50%; display:grid; place-items:center; font:700 15px var(--f-mono); color:#fff; background:var(--k); border:2px solid var(--k); cursor:pointer; padding:0; position:relative; z-index:1}
+  .pas-n{width:36px; height:36px; border-radius:50%; display:grid; place-items:center; font:700 15px var(--f-mono); color:var(--sur-couleur); background:var(--k); border:2px solid var(--k); cursor:pointer; padding:0; position:relative; z-index:1}
   .pas-n:hover{filter:brightness(1.12)}
-  .pas-n[aria-pressed="true"]{background:var(--ok); border-color:var(--ok); color:#06210f}
+  .pas-n[aria-pressed="true"]{background:var(--ok); border-color:var(--ok); color:var(--sur-couleur)}
   .pas-n[aria-pressed="true"] span{font-size:0}
   .pas-n[aria-pressed="true"] span::before{content:"✓"; font-size:18px}
   .pas > li.cochee .pas-txt{color:var(--muted)}
   .pas-n.fin{cursor:default; background:transparent; color:var(--ok); border-color:var(--ok)}
-  .pas-fin.prete .pas-n.fin{background:var(--ok); color:#06210f}
+  .pas-fin.prete .pas-n.fin{background:var(--ok); color:var(--sur-couleur)}
   .pas-fin.prete .pas-txt{font-weight:600}
   .pas-compte{margin-left:auto; font:600 12.5px var(--f-mono); letter-spacing:0; color:var(--muted)}
   .pas-aide{margin:-4px 0 12px; font-size:13.5px; color:var(--muted)}
@@ -294,10 +294,10 @@
   .zone-distance[open] > summary{margin-bottom:10px; padding-bottom:6px; border-bottom:1px solid color-mix(in srgb, var(--information) 30%, transparent)}
   .zone-distance[open] > summary::after{transform:rotate(90deg)}
   .dist-simu{margin:0 0 10px; display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; font-size:15px}
-  .zone-pouces .zone-lbl{color:#C08A00}
+  .zone-pouces .zone-lbl{color:var(--energie)}
   .pouce-aide{font:500 11.5px var(--f-body); letter-spacing:0; text-transform:none; color:var(--muted)}
   .pouce{margin:6px 0; border:1px dashed color-mix(in srgb, #E0A800 60%, transparent); border-radius:10px; padding:8px 12px; background:color-mix(in srgb, #FFD84D 7%, var(--surface))}
-  .pouce summary{cursor:pointer; font:600 14px var(--f-display); color:#C08A00}
+  .pouce summary{cursor:pointer; font:600 14px var(--f-display); color:var(--energie)}
   .pouce p{margin:6px 0 2px; font-size:15px}
   .bloc-img{display:block; max-width:100%; height:auto; margin:10px 0 4px}
   .question-prof{margin:14px 0 0; font-size:14px; color:var(--muted)}
@@ -338,7 +338,7 @@
   .trace-aide{color:var(--muted); font-size:15px; margin:6px 0 14px}
   .tp-titre{font-size:27px; text-align:center; text-decoration:none; color:#1f2a44; margin-bottom:8px}
   .trace-act{margin-bottom:8px}
-  .trace-verrou{display:flex; align-items:center; gap:8px; margin:0 0 8px; font:500 13.5px/32px var(--f-mono); color:#8a7f5c}
+  .trace-verrou{display:flex; align-items:center; gap:8px; margin:0 0 8px; font:500 13.5px/32px var(--f-mono); color:#5f553a}
   .trace-verrou .ico{width:15px; height:15px}
   .plus-loin{margin:52px 0 -24px; font:600 12.5px var(--f-mono); letter-spacing:.12em; text-transform:uppercase; color:var(--muted); display:flex; align-items:center; gap:12px}
   .plus-loin::after{content:""; flex:1; height:1px; background:var(--line-2)}

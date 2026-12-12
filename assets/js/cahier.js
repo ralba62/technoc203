@@ -466,9 +466,13 @@
   document.addEventListener("click", e => { if (e.target.closest("#pdfChap, #pdfTout, #pdfAct, [data-imprimer]")) imagesPretes(); }, true);
 
   function dessinerOnglets(){
-    tabs.innerHTML = `<button role="tab" type="button" data-p="couverture" style="--k:#0B1426"><span class="num">★</span><b>Couverture</b></button>`
+    /* texte blanc ou foncé selon la couleur du chapitre : on garde le meilleur contraste */
+    const texteSur = h => { if (!/^#[0-9a-f]{6}$/i.test(h || "")) return "#fff";
+      const L = [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16) / 255).map(v => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((s, v, i) => s + v * [.2126, .7152, .0722][i], 0);
+      return 1.05 / (L + .05) >= (L + .05) / .0553 ? "#fff" : "#06101C"; };
+    tabs.innerHTML = `<button role="tab" type="button" data-p="couverture" style="--k:#0B1426; --sur-couleur:#fff"><span class="num">★</span><b>Couverture</b></button>`
       + chapitres.map(c => { const p = progression(c);
-          return `<button role="tab" type="button" data-p="${c.id}" style="--k:${c.couleur}"><span class="num">${c.court}</span><span><b>${U.esc(c.site.titre)}</b><br><span class="prog" data-prog="${c.id}">${p.total ? `${p.fait} / ${p.total} questions` : "à venir"}</span></span></button>`; }).join("");
+          return `<button role="tab" type="button" data-p="${c.id}" style="--k:${c.couleur}; --sur-couleur:${texteSur(c.couleur)}"><span class="num">${c.court}</span><span><b>${U.esc(c.site.titre)}</b><br><span class="prog" data-prog="${c.id}">${p.total ? `${p.fait} / ${p.total} questions` : "à venir"}</span></span></button>`; }).join("");
   }
   function majProgression(){
     chapitres.forEach(c => { const el = U.$(`[data-prog="${c.id}"]`), p = progression(c); if (el && p.total) el.textContent = `${p.fait} / ${p.total} questions`; });

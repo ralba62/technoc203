@@ -55,6 +55,9 @@ const NAV = [
   if (l === "dys"){ l = ""; try { localStorage.removeItem("lecture"); } catch(e){} }   // ancienne police retirée
   if (l) document.documentElement.dataset.lecture = l;
   if (+z && +z !== 100) document.documentElement.style.setProperty("--taille", +z / 100);
+  // contraste renforcé (élèves malvoyants) : "fort" ou rien
+  let k = ""; try { k = localStorage.getItem("contraste") || ""; } catch(e){}
+  if (k === "fort") document.documentElement.dataset.contraste = "fort";
 })();
 
 /* ---------- Outils partagés ---------- */
@@ -141,6 +144,7 @@ function buildChrome(){
       <button class="icon-btn menu-btn" aria-label="Ouvrir le menu" aria-expanded="false">${ICONS.menu}</button>
       <nav class="nav" aria-label="Navigation principale">
         ${NAV.map(n => `<a href="${n.href}"${n.href === here ? ' aria-current="page"' : ""}>${n.label}</a>`).join("")}
+        <a class="nav-recherche" href="recherche.html"${here === "recherche.html" ? ' aria-current="page"' : ""}>Rechercher</a>
       </nav>
       <a class="icon-btn recherche-btn" href="recherche.html" aria-label="Rechercher sur le site" title="Rechercher sur le site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
       <div class="lecture-box">
@@ -156,6 +160,8 @@ function buildChrome(){
             <span class="taille-val" aria-live="polite">100 %</span>
             <button type="button" class="taille-btn" data-taille="10" aria-label="Agrandir le texte">A+</button></div>
           <button type="button" class="taille-reset" data-taille="0">Taille normale</button>
+          <p>Couleurs</p>
+          <button type="button" role="menuitemcheckbox" class="contraste-btn">Contraste renforcé</button>
         </div>
       </div>
       <button class="icon-btn theme-btn" aria-label="Changer de thème"></button>
@@ -168,7 +174,9 @@ function buildChrome(){
       menu.querySelectorAll("[data-lecture]").forEach(b => b.setAttribute("aria-checked", b.dataset.lecture === v));
       menu.querySelector(".taille-val").textContent = z + " %";
       menu.querySelector('[data-taille="-10"]').disabled = z <= 80; menu.querySelector('[data-taille="10"]').disabled = z >= 160;
-      btn.classList.toggle("actif", !!v || z !== 100); };
+      const fort = document.documentElement.dataset.contraste === "fort";
+      menu.querySelector(".contraste-btn").setAttribute("aria-checked", fort);
+      btn.classList.toggle("actif", !!v || z !== 100 || fort); };
     const ouvrir = o => { menu.hidden = !o; btn.setAttribute("aria-expanded", o); };
     btn.onclick = e => { e.stopPropagation(); ouvrir(menu.hidden); };
     menu.onclick = e => {
@@ -177,6 +185,12 @@ function buildChrome(){
         const z = +t.dataset.taille ? Math.min(160, Math.max(80, taille() + +t.dataset.taille)) : 100;
         if (z === 100) document.documentElement.style.removeProperty("--taille"); else document.documentElement.style.setProperty("--taille", z / 100);
         try { z === 100 ? localStorage.removeItem("taille") : localStorage.setItem("taille", z); } catch(e){}
+        maj(); return;
+      }
+      if (e.target.closest(".contraste-btn")){   // contraste renforcé : on / off
+        const fort = document.documentElement.dataset.contraste !== "fort";
+        if (fort) document.documentElement.dataset.contraste = "fort"; else delete document.documentElement.dataset.contraste;
+        try { fort ? localStorage.setItem("contraste", "fort") : localStorage.removeItem("contraste"); } catch(e){}
         maj(); return;
       }
       const b = e.target.closest("[data-lecture]"); if (!b) return;
@@ -315,6 +329,7 @@ U.progression = {
     "theme":              "thème clair ou sombre",
     "lecture":            "réglage de lecture",
     "taille":             "taille du texte",
+    "contraste":          "contraste renforcé",
     "quiz-scores":        "scores des quiz",
   },
   exporter(){

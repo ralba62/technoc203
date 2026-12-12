@@ -8,11 +8,11 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0A1020">
 <title>Blaise Robotics — TechnoC203</title>
-<link rel="stylesheet" href="assets/css/polices.css?v=20261212083030">
-<link rel="stylesheet" href="assets/css/style.css?v=20261212083030">
-<script src="assets/js/site.js?v=20261212083030"></script>
-<script src="assets/js/data/concours.js?v=20261212083030"></script>
-<script src="assets/js/data/glossaire.js?v=20261212083030"></script>
+<link rel="stylesheet" href="assets/css/polices.css?v=20261212084307">
+<link rel="stylesheet" href="assets/css/style.css?v=20261212084307">
+<script src="assets/js/site.js?v=20261212084307"></script>
+<script src="assets/js/data/concours.js?v=20261212084307"></script>
+<script src="assets/js/data/glossaire.js?v=20261212084307"></script>
 <style>
   /* ---------- bandeau : piste animée ---------- */
   .contest-hero{padding-bottom:128px}
@@ -50,7 +50,7 @@
   .marche{flex:1; display:flex; flex-direction:column; align-items:center; gap:8px}
   .coupe .ico{width:40px; height:40px}
   .m1 .coupe .ico{width:56px; height:56px; color:#F5B301} .m2 .coupe .ico{color:#A8B3C2} .m3 .coupe .ico{color:#C9773A}
-  .bloc-m{width:100%; display:grid; place-items:center; border-radius:12px 12px 4px 4px; font:700 22px var(--f-display); color:#fff}
+  .bloc-m{width:100%; display:grid; place-items:center; border-radius:12px 12px 4px 4px; font:700 22px var(--f-display); color:#241500}
   .m1 .bloc-m{height:130px; background:linear-gradient(#F5B301, #C98A00)}
   .m2 .bloc-m{height:96px; background:linear-gradient(#A8B3C2, #7B8796)}
   .m3 .bloc-m{height:70px; background:linear-gradient(#D98D4E, #A4592A)}
@@ -80,13 +80,13 @@
   .amb-affiche .contest-hero h1, .amb-affiche .contest-hero h1 .grad{color:#fff; -webkit-text-fill-color:#fff; background:none}
   .amb-affiche .contest-hero .countdown div{background:rgba(255,255,255,.14); border-color:rgba(255,255,255,.3)}
   .amb-affiche .contest-hero .countdown b{color:#FDE047; text-shadow:none}
-  .amb-affiche .contest-hero .countdown span{color:#DBEAFE}
+  .amb-affiche .contest-hero .countdown span{color:#fff}
   .amb-affiche .contest-hero .btn.ghost{color:#fff; border-color:rgba(255,255,255,.6)}
   .amb-affiche .p-pointille{stroke:#FDE047}
   .amb-affiche .r-corps{fill:#FACC15}
   .amb-affiche .ep{border:0; background:color-mix(in srgb, var(--c) 16%, var(--surface))}
   .amb-affiche .ep-tete{background:var(--c); color:#fff}
-  .amb-affiche .ep-tete p{color:rgba(255,255,255,.88)}
+  .amb-affiche .ep-tete p{color:#fff}
   .amb-affiche .ep-num{background:#fff; color:var(--c)}
   .amb-affiche .stats{background:linear-gradient(90deg, #FDE047, #FB923C); border:0; color:#1F2937}
   .amb-affiche .stats span{color:#7C2D12}
@@ -99,7 +99,7 @@
 <script>
   const K = window.CONCOURS;
   const hasDate = !!K.dateFinale;
-  const COULEURS = ["#3B82F6", "#A855F7", "#F43F5E", "#22C55E"];   // vitesse, défis, SUMO, revue
+  const COULEURS = ["#2563EB", "#9333EA", "#E11D48", "#15803D"];   // assez foncées pour un texte blanc (contraste ≥ 4,5)   // vitesse, défis, SUMO, revue
   // ambiance de la page : réglée dans concours.js (l'adresse ?ambiance=… sert seulement à comparer en local)
   const AMB = (["localhost", "127.0.0.1"].includes(location.hostname) && new URLSearchParams(location.search).get("ambiance")) || K.ambiance || "arene";
   document.body.classList.add("amb-" + AMB);

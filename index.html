@@ -9,14 +9,14 @@
 <meta name="theme-color" content="#0A1020">
 <title>TechnoC203 — Accueil</title>
 <meta name="description" content="Le site de technologie des élèves de 3e : les chapitres avec activités, ressources et connaissances, le glossaire, l'entraînement au DNB, les logiciels et le concours Blaise Robotics.">
-<link rel="stylesheet" href="assets/css/polices.css?v=20261212083030">
-<link rel="stylesheet" href="assets/css/style.css?v=20261212083030">
-<script src="assets/js/site.js?v=20261212083030"></script>
-<script src="assets/js/data/connaissances.js?v=20261212083030"></script>
-<script src="assets/js/data/chapitres/liste.js?v=20261212083030"></script>
-<script src="assets/js/data/visibilite.js?v=20261212083030"></script>
-<script src="assets/js/data/semaine.js?v=20261212083030"></script>
-<script src="assets/js/data/glossaire.js?v=20261212083030"></script>
+<link rel="stylesheet" href="assets/css/polices.css?v=20261212084307">
+<link rel="stylesheet" href="assets/css/style.css?v=20261212084307">
+<script src="assets/js/site.js?v=20261212084307"></script>
+<script src="assets/js/data/connaissances.js?v=20261212084307"></script>
+<script src="assets/js/data/chapitres/liste.js?v=20261212084307"></script>
+<script src="assets/js/data/visibilite.js?v=20261212084307"></script>
+<script src="assets/js/data/semaine.js?v=20261212084307"></script>
+<script src="assets/js/data/glossaire.js?v=20261212084307"></script>
 <style>
   /* accueil : la devise et l'animation, en plus compact ; les rubriques en petites tuiles */
   .hero{grid-template-columns:minmax(0, 1.5fr) minmax(0, 1fr); gap:20px; min-height:0; margin:0 0 30px; padding:18px 22px; border:1px solid var(--line); border-radius:18px; background:var(--surface)}
@@ -33,9 +33,9 @@
   #sections .card h3{font-size:16px; margin:0}
   .parcours{margin:6px 0 34px; padding:20px; border-radius:20px; border:1px solid var(--line-2); background:var(--surface)}
   .pc-etiq{margin:0 0 12px; font:700 13px var(--f-mono); letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
-  .pc-go{display:flex; align-items:center; gap:16px; padding:18px 22px; border-radius:16px; background:var(--accent); color:#06121f; text-decoration:none; box-shadow:0 10px 30px -12px color-mix(in srgb, var(--accent) 80%, transparent)}
+  .pc-go{display:flex; align-items:center; gap:16px; padding:18px 22px; border-radius:16px; background:var(--accent); color:var(--accent-ink); text-decoration:none; box-shadow:0 10px 30px -12px color-mix(in srgb, var(--accent) 80%, transparent)}
   .pc-go:hover{filter:brightness(1.06)}
-  .pc-go .pc-play{flex:none; width:52px; height:52px; border-radius:50%; background:#06121f; color:var(--accent); display:grid; place-items:center; font-size:22px}
+  .pc-go .pc-play{flex:none; width:52px; height:52px; border-radius:50%; background:var(--accent-ink); color:var(--accent); display:grid; place-items:center; font-size:22px}
   .pc-go .pc-verbe{display:block; font:800 22px/1.15 var(--f-display)}
   .pc-go .pc-ou{display:block; margin-top:3px; font:600 15.5px/1.35 var(--f-body)}
   .pc-go.fini{background:var(--ok)}
@@ -43,7 +43,7 @@
   .pc-liste a{display:grid; grid-template-columns:34px 1fr; gap:4px 10px; align-items:center; padding:12px 14px; border-radius:14px; border:1px solid var(--line); background:var(--bg-2, var(--surface)); color:var(--ink); text-decoration:none}
   .pc-liste a:hover{border-color:var(--c)}
   .pc-rond{grid-row:1 / span 2; width:34px; height:34px; border-radius:50%; display:grid; place-items:center; font:700 15px var(--f-mono); border:2px solid var(--c); color:var(--c)}
-  .pc-liste .complet .pc-rond{background:var(--c); color:#06121f}
+  .pc-liste .complet .pc-rond{background:var(--c); color:var(--sur-couleur)}
   .pc-liste .actuel a{border:2px solid var(--c)}
   .pc-nom{font:600 15.5px/1.25 var(--f-display)}
   .pc-nom small{display:block; font:500 12px var(--f-mono); color:var(--muted); margin-top:2px}
