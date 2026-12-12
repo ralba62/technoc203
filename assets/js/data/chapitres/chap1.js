@@ -38,8 +38,8 @@ CHAPITRES.push({
       note:"Les vidéos et documents du chapitre sur ELEA. Connecte-toi d'abord à l'ENT si ELEA le demande." },
     { nom:"Filius", logo:"assets/img/logos/lernsoftware-filius-9805d-96.png", icone:"network", url:"https://lernsoftware-filius.de/Herunterladen",
       note:"Simulateur de réseau gratuit. Sous Windows, prends l'installateur « with JRE » (Java inclus). Sur Mac, il faut d'abord installer Java." },
-    { nom:"Filius II en ligne (bêta)", logo:"assets/img/logos/filius-ii-a083e-96.png", icone:"network", url:"https://filius-ii.net",
-      note:"Version en ligne de Filius, sans installation. Encore en test : si elle ne marche pas, utilise Filius." },
+    { nom:"Simulateur réseau en ligne", icone:"network", url:"https://dejouxyves.forge.apps.education.fr/simulateur-reseau-comme-filius/",
+      note:"Comme Filius, mais dans le navigateur : rien à installer, en français, et ça marche aussi sur tablette. Il ouvre et enregistre les fichiers Filius (.fls). Créé par Yves Dejoux (logiciel libre, forge des communs numériques éducatifs)." },
     { nom:"Réseau virtuel du cours", icone:"signal", url:"applis/reseau-virtuel-routage-complet.html",
       note:"La simulation utilisée en classe pour l'activité 3, directement dans le navigateur." },
   ],
@@ -79,10 +79,10 @@ CHAPITRES.push({
       outils: [
         { label:"Vidéos Filius sur ELEA", url:"https://hdf-62-13-14.elea.apps.education.fr/course/view.php?id=923" },
         { label:"Télécharger Filius", url:"https://lernsoftware-filius.de/Herunterladen" },
-        { label:"Filius II en ligne (bêta)", url:"https://filius-ii.net" },
+        { label:"Simulateur réseau en ligne (Y. Dejoux)", url:"https://dejouxyves.forge.apps.education.fr/simulateur-reseau-comme-filius/" },
       ],
       chezMoi: [
-        "Installe <b>Filius</b> (ou ouvre Filius II en ligne). Pas d'ordinateur à la maison ? Fais cette activité au CDI ou passe directement à l'activité 3.",
+        "Installe <b>Filius</b>, ou ouvre le <b>simulateur réseau en ligne</b> : rien à installer, il marche aussi sur tablette. Ni ordinateur ni tablette à la maison ? Fais cette activité au CDI ou passe directement à l'activité 3.",
         "Suis la <b>fiche de l'activité 2</b> et les <b>vidéos Filius</b>, disponibles dans l'application <b>ELEA</b> de l'ENT, pour créer le réseau simplifié de la salle de technologie.",
         "Configure les <b>adresses IP</b> des ordinateurs et des serveurs, puis les <b>passerelles</b> et le routeur.",
         "Teste la communication : lance une commande <code>ping</code> d'un ordinateur vers un serveur.",

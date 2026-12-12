@@ -32,8 +32,8 @@ window.DISTANCE = {
   "chap1/configurer-un-reseau-avec-filius": {
     duree: "≈ 1 h 30",
     distance: [
-      "Sur ordinateur : installe Filius ou ouvre Filius II en ligne (boutons en haut de la page).",
-      "Sur téléphone ou tablette, Filius ne fonctionne pas : regarde les vidéos Filius sur ELEA, puis passe à l'activité 3, qui marche partout.",
+      "Sur ordinateur ou tablette : installe Filius, ou ouvre le simulateur réseau en ligne, sans rien installer (boutons en haut de la page).",
+      "Sur téléphone, l'écran est trop petit pour construire le réseau : regarde les vidéos Filius sur ELEA, puis passe à l'activité 3.",
       "Fais une capture d'écran de ton réseau et du résultat du <code>ping</code> pour la joindre à ton travail.",
     ],
     pouces: [

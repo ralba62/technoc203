@@ -17,7 +17,7 @@ window.ETAPES = {
     { t: "Réponds aux questions <b>2.a à 2.c</b>. Pour t'aider : l'aide réseau et les deux fiches de connaissances.", l: [2, 3, 4] },
   ],
   "chap1/configurer-un-reseau-avec-filius": [
-    { t: "Installe <b>Filius</b>, ou ouvre Filius II en ligne. Pas d'ordinateur à la maison ? Fais cette activité au CDI, ou passe à l'activité 3.", l: [2, 3] },
+    { t: "Installe <b>Filius</b>, ou ouvre le <b>simulateur réseau en ligne</b> : rien à installer, il marche aussi sur tablette. Ni ordinateur ni tablette ? Fais cette activité au CDI, ou passe à l'activité 3.", l: [2, 3] },
     { t: "Suis la fiche de l'activité 2 et les vidéos Filius pour créer le réseau de la salle de technologie.", l: [0, 1] },
     { t: "Configure les adresses IP des ordinateurs et des serveurs, puis les passerelles et le routeur." },
     { t: "Teste la communication : lance une commande <b>ping</b> d'un ordinateur vers un serveur." },

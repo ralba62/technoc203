@@ -65,11 +65,11 @@ window.LOGICIELS = [
 
   // Réseaux
   { nom:"Filius", logo:"assets/img/logos/lernsoftware-filius-9805d-96.png", cat:"reseau", plateformes:["win","mac","linux"], libre:true, url:"https://lernsoftware-filius.de/Herunterladen",
-    install:["<b>Windows</b> : sur la page de téléchargement, prends l'installateur <b>« with JRE »</b> (Java est inclus), puis installe-le.", "<b>Mac</b> : installe d'abord <b>Java</b> (gratuit, sur adoptium.net), puis télécharge Filius.", "Au premier lancement, choisis la langue <b>français</b>.", "Ça ne marche pas ? Essaie <b>Filius II en ligne</b>, ou fais l'activité au CDI."],
+    install:["<b>Windows</b> : sur la page de téléchargement, prends l'installateur <b>« with JRE »</b> (Java est inclus), puis installe-le.", "<b>Mac</b> : installe d'abord <b>Java</b> (gratuit, sur adoptium.net), puis télécharge Filius.", "Au premier lancement, choisis la langue <b>français</b>.", "Ça ne marche pas ? Essaie le <b>simulateur réseau en ligne</b>, ou fais l'activité au CDI."],
     desc:"Simulateur de réseau : relier des ordinateurs, un commutateur, un routeur et tester les échanges. Windows : installateur « with JRE » (Java inclus). Mac et Linux : Java nécessaire." },
-  { nom:"Filius II (bêta en ligne)", logo:"assets/img/logos/filius-ii-a083e-96.png", cat:"reseau", plateformes:["web"], libre:true, url:"https://filius-ii.net",
-    install:["Rien à installer : ouvre le site dans ton navigateur.", "C'est une version encore en test : si quelque chose ne marche pas, utilise Filius installé.", "Pense à enregistrer ton réseau sur ton ordinateur avant de fermer la page."],
-    desc:"La nouvelle version de Filius, directement dans le navigateur. Encore en test." },
+  { nom:"Simulateur réseau en ligne", cat:"reseau", plateformes:["web"], libre:true, url:"https://dejouxyves.forge.apps.education.fr/simulateur-reseau-comme-filius/",
+    install:["Rien à installer : ouvre le site dans ton navigateur, sur ordinateur ou sur tablette.", "Pour reprendre un réseau Filius, clique sur « Ouvrir » et choisis le fichier <b>.fls</b>.", "Ton réseau est gardé dans le navigateur. Pour le rendre ou changer d'appareil, clique sur « Enregistrer » : tu obtiens un fichier <b>.fls</b>, qui s'ouvre aussi dans Filius."],
+    desc:"Simulateur de réseau comme Filius, directement dans le navigateur et en français. Créé par Yves Dejoux, logiciel libre (licence AGPL-3.0)." },
 
   // Utilitaires
   { nom:"7-Zip", logo:"assets/img/logos/7-zip-bad06.ico", cat:"utilitaire", plateformes:["win"], libre:true, url:"https://www.7-zip.org",
