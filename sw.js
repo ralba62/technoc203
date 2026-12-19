@@ -11,6 +11,7 @@ const ESSENTIEL = [
   "./", "index.html", "chapitre.html", "cahier.html", "glossaire.html", "connaissances.html",
   "dnb.html", "logiciels.html", "concours.html", "recherche.html", "mentions-legales.html",
   "assets/css/style.css", "assets/css/cahier.css", "assets/css/polices.css",
+  "assets/css/reglages.css", "assets/js/reglages.js",
   "assets/js/site.js", "assets/js/cahier.js", "assets/js/verrou.js",
   "assets/js/data/chapitres/liste.js", "assets/js/data/chapitres/chap1.js", "assets/js/data/chapitres/chap2.js",
   "assets/js/data/chapitres/projet-br.js", "assets/js/data/visibilite.js", "assets/js/data/semaine.js",
