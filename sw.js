@@ -19,7 +19,7 @@ const ESSENTIEL = [
   "assets/js/data/dnb.js", "assets/js/data/logiciels.js", "assets/js/data/concours.js", "assets/js/data/corrections.js", "assets/js/data/corrections-ouvertes.js", "assets/js/data/distance.js", "assets/js/data/etapes.js",
   "assets/img/icones/icone-192.png",
   // polices du site
-   "assets/fonts/atkinson-hyperlegible-502071.woff2",   "assets/fonts/atkinson-hyperlegible-dc4fa2.woff2",   "assets/fonts/audiowide-21aea1.woff2",   "assets/fonts/inter-1ab1ad.woff2",   "assets/fonts/jetbrains-mono-1cd702.woff2",   "assets/fonts/patrick-hand-f8005c.woff2",   "assets/fonts/space-grotesk-a57c94.woff2",
+   "assets/fonts/atkinson-hyperlegible-502071.woff2",   "assets/fonts/atkinson-hyperlegible-dc4fa2.woff2",   "assets/fonts/lexend-400.woff2",   "assets/fonts/lexend-700.woff2",   "assets/fonts/audiowide-21aea1.woff2",   "assets/fonts/inter-1ab1ad.woff2",   "assets/fonts/jetbrains-mono-1cd702.woff2",   "assets/fonts/patrick-hand-f8005c.woff2",   "assets/fonts/space-grotesk-a57c94.woff2",
 ];
 
 // l'adresse sans « ?v=… » : une seule copie par fichier, même après une mise à jour du site
