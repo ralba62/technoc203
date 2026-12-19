@@ -1,0 +1,123 @@
+/* ==========================================================
+   RÉGLAGES DE LECTURE — effets sur la page + panneau + règle de lecture
+   (site et applis ; voir assets/js/reglages.js)
+   ========================================================== */
+
+/* ---------- police ---------- */
+html[data-lecture="lexend"]{--f-lecture:"Lexend", Verdana, "Atkinson Hyperlegible", system-ui, sans-serif}
+html[data-lecture="lisible"]{--f-lecture:"Atkinson Hyperlegible", Verdana, system-ui, sans-serif}
+html[data-lecture="verdana"]{--f-lecture:Verdana, "Atkinson Hyperlegible", system-ui, sans-serif}
+html[data-lecture="arial"]{--f-lecture:Arial, Helvetica, "Liberation Sans", system-ui, sans-serif}
+html[data-lecture] body *:not(svg):not(svg *):not(code):not(kbd):not(pre){font-family:var(--f-lecture) !important}
+html.r-appli[data-lecture] body{font-family:var(--f-lecture) !important}
+
+/* ---------- taille du texte (applis ; le site a la même règle dans style.css) ---------- */
+html.r-appli body{zoom:var(--taille, 1)}
+
+/* espaces et texte épais : à l'écran seulement (le cahier imprimé garde sa mise en page) */
+@media screen{
+/* ---------- espace entre les lettres et les mots ---------- */
+html[data-esp="1"] body *:not(svg):not(svg *):not(code):not(kbd):not(pre), html[data-esp="1"] .r-apercu{letter-spacing:.05em !important; word-spacing:.16em !important}
+html[data-esp="2"] body *:not(svg):not(svg *):not(code):not(kbd):not(pre), html[data-esp="2"] .r-apercu{letter-spacing:.12em !important; word-spacing:.3em !important}
+
+/* ---------- espace entre les lignes ---------- */
+html[data-ligne="1"] body, html[data-ligne="1"] .r-apercu{line-height:1.9}
+html[data-ligne="2"] body, html[data-ligne="2"] .r-apercu{line-height:2.3}
+html[data-ligne="1"] body :is(p, li, dd, dt, td, th, label, summary, blockquote, figcaption, .lead){line-height:1.9 !important}
+html[data-ligne="2"] body :is(p, li, dd, dt, td, th, label, summary, blockquote, figcaption, .lead){line-height:2.3 !important}
+
+/* ---------- texte plus épais ---------- */
+html.r-gras body, html.r-gras .r-apercu{font-weight:600}
+html.r-gras body :is(p, li, td, label, span, a, summary, dd){font-weight:600}
+html.r-gras body :is(b, strong, h1, h2, h3, h4, button, .btn){font-weight:800 !important}
+}
+
+/* ---------- fonds pastel (thème clair du site) ---------- */
+/* teintes choisies pour garder un contraste ≥ 4,5 : 1 avec toutes les couleurs du thème clair */
+html[data-theme="light"][data-fond="creme"]{--bg:#F6EED9; --bg-2:#F2E8CF; --surface:#FDF7E6; --surface-2:#FAF2DC; --surface-3:#F5EBD1; --line:#E2D6B4; --bord-champ:#6B7B94}
+html[data-theme="light"][data-fond="bleu"]{--bg:#E4EEF8; --bg-2:#DCE8F5; --surface:#F1F7FC; --surface-2:#EAF2FA; --surface-3:#E3EDF7; --line:#C5D6E8; --bord-champ:#6B7B94}
+html[data-theme="light"][data-fond="vert"]{--bg:#E5F2E2; --bg-2:#DDEDD9; --surface:#F3F9F1; --surface-2:#ECF5E9; --surface-3:#E4F0E0; --line:#C7DDC1; --bord-champ:#6B7B94}
+html[data-theme="light"][data-fond] body{background-image:none}
+/* feuilles du cahier : même papier teinté */
+html[data-fond="creme"]{--papier:#FBF3DC}
+html[data-fond="bleu"]{--papier:#EEF5FB}
+html[data-fond="vert"]{--papier:#F1F8EE}
+
+/* ---------- gros curseur ---------- */
+html.r-curseur, html.r-curseur *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 24 24'%3E%3Cpath d='M4 2l15 11-6.6 1.1 3.9 7.1-2.7 1.4-3.8-7.2L5 20z' fill='%23000' stroke='%23fff' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") 7 4, auto !important}
+html.r-curseur :is(a, button, label, summary, select, [role="tab"], [role="button"], input[type="checkbox"], input[type="radio"]),
+html.r-curseur :is(a, button, label, summary, [role="tab"], [role="button"]) *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 24 24'%3E%3Cpath d='M9 2.6c1 0 1.8.8 1.8 1.8v6.4l1.1-.2c.9-.2 1.8.3 2.1 1.1l.3-.1c.9-.2 1.8.3 2.1 1.2.9-.1 1.8.5 2 1.4l.6 3c.4 2.3-.6 4.5-2.6 5.6l-.6.3H11c-1.2 0-2.3-.6-3-1.6L4.4 16c-.6-.9-.3-2 .6-2.6.8-.5 1.8-.3 2.4.4l.8 1V4.4c0-1 .8-1.8 1.8-1.8z' fill='%23fff' stroke='%23000' stroke-width='1.3' stroke-linejoin='round'/%3E%3C/svg%3E") 10 3, pointer !important}
+html.r-curseur :is(input[type="text"], input[type="search"], input[type="number"], input:not([type]), textarea){cursor:text !important}
+
+/* ---------- repère très visible au clavier ---------- */
+html.r-focus :focus-visible{outline:4px solid #FF6A00 !important; outline-offset:3px !important; box-shadow:0 0 0 8px #fff, 0 0 0 11px #111 !important; border-radius:6px}
+html.r-focus main a{text-decoration:underline; text-underline-offset:3px}
+
+/* ---------- animations calmes ---------- */
+html.r-calme *, html.r-calme *::before, html.r-calme *::after{animation:none !important; transition:none !important; scroll-behavior:auto !important}
+
+/* ---------- règle de lecture ---------- */
+.r-regle{position:fixed; inset:0; z-index:2147483000; pointer-events:none; --y:50vh; --h:42px}
+.r-regle[hidden]{display:none}
+.r-regle .r-bande{position:absolute; left:0; right:0; top:calc(var(--y) - var(--h) / 2); height:var(--h); border-top:3px solid #E07B00; border-bottom:3px solid #E07B00}
+.r-regle.regle .r-bande{background:rgba(255, 225, 0, .2)}
+.r-regle .r-m1, .r-regle .r-m2{position:absolute; left:0; right:0; background:rgba(8, 12, 26, .62); display:none}
+.r-regle.masque .r-m1, .r-regle.masque .r-m2{display:block}
+.r-regle .r-m1{top:0; height:max(0px, calc(var(--y) - var(--h) / 2))}
+.r-regle .r-m2{top:calc(var(--y) + var(--h) / 2); bottom:0}
+
+/* ---------- bouton « Aa » flottant (applis) ---------- */
+.r-flottant{position:fixed; right:14px; bottom:14px; z-index:2147482000; width:52px; height:52px; border-radius:50%; border:2px solid #fff;
+  background:#1D4ED8; color:#fff; font:700 19px/1 Verdana, system-ui, sans-serif; letter-spacing:0 !important; cursor:pointer; box-shadow:0 6px 20px -6px rgba(0,0,0,.55)}
+.r-flottant:hover{background:#1E40AF}
+.r-flottant:focus-visible{outline:4px solid #FF6A00; outline-offset:3px}
+
+/* ---------- panneau ---------- */
+/* le panneau grandit avec la taille du texte (zoom), mais reste toujours dans l'écran */
+dialog.r-panneau{margin:0 0 0 auto; zoom:var(--taille, 1); width:min(31rem, calc(100vw / var(--taille, 1))); height:calc(100dvh / var(--taille, 1)); max-height:none; max-width:none; padding:0; border:0;
+  border-left:4px solid var(--accent, #1D4ED8); background:var(--surface, #fff); color:var(--ink, #0A1222); overflow:auto;
+  font:16px/1.5 var(--f-body, Verdana, system-ui, sans-serif); box-shadow:-16px 0 48px rgba(0,0,0,.35)}
+dialog.r-panneau::backdrop{background:rgba(8, 12, 26, .45)}
+.r-tete{position:sticky; top:0; z-index:2; display:flex; align-items:center; gap:10px; padding:12px 16px; background:var(--surface-2, #F5F8FC); border-bottom:1px solid var(--line-2, #C7D3E3)}
+.r-tete h2{margin:0; flex:1; font-size:20px; font-family:var(--f-display, inherit)}
+.r-corps{padding:4px 16px 28px}
+.r-groupe{border:0; margin:0; padding:14px 0; border-bottom:1px solid var(--line, #DCE4EF); min-width:0}
+.r-groupe legend{padding:0; margin-bottom:8px; font-weight:700; font-size:16px; display:flex; align-items:center; gap:8px; width:100%}
+.r-zval{margin-left:auto; font-weight:700; color:var(--accent, #1D4ED8)}
+.r-panneau button, .r-panneau select{font:inherit; color:inherit}
+.r-fermer, .r-ligne button, .r-voix select{min-height:42px; padding:6px 12px; border:2px solid var(--line-2, #C7D3E3); border-radius:10px; background:var(--surface, #fff); cursor:pointer; font-weight:700}
+.r-fermer:hover, .r-ligne button:hover{border-color:var(--accent, #1D4ED8)}
+.r-ligne{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+.r-ligne button{min-width:52px}
+.r-ligne button:disabled{opacity:.4; cursor:default}
+.r-ligne input[type="range"]{flex:1; min-width:120px; height:32px; accent-color:var(--accent, #1D4ED8)}
+.r-profils{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px}
+.r-profils button{display:flex; flex-direction:column; align-items:center; gap:2px; padding:10px 8px; border:2px solid var(--line-2, #C7D3E3); border-radius:14px; background:var(--surface, #fff); cursor:pointer; text-align:center}
+.r-profils button:hover{border-color:var(--accent, #1D4ED8)}
+.r-profils button[aria-pressed="true"]{border-color:var(--ok, #107736); background:color-mix(in srgb, var(--ok, #107736) 14%, var(--surface, #fff))}
+.r-profils .r-pi{font-size:26px; line-height:1.1}
+.r-profils small{font-size:13px; color:var(--muted, #4D5C73); line-height:1.3}
+.r-apercu{margin:12px 0 0; padding:10px 14px; border:2px dashed var(--line-2, #C7D3E3); border-radius:12px; background:var(--bg, #F3F6FB)}
+.r-seg{display:flex; flex-wrap:wrap; gap:6px}
+.r-seg label{position:relative; cursor:pointer}
+.r-seg input{position:absolute; opacity:0; width:1px; height:1px}
+.r-seg span{display:inline-flex; align-items:center; gap:6px; min-height:42px; padding:4px 12px; border:2px solid var(--line-2, #C7D3E3); border-radius:10px; background:var(--surface, #fff); font-weight:600}
+.r-seg input:checked + span{border-color:var(--accent, #1D4ED8); background:var(--accent, #1D4ED8); color:var(--accent-ink, #fff)}
+.r-seg input:focus-visible + span{outline:3px solid #FF6A00; outline-offset:2px}
+.r-pastille{display:inline-block; width:18px; height:18px; border-radius:5px; border:2px solid var(--line-2, #8A9AB2)}
+.r-tgs{display:grid; gap:6px}
+.r-tg{display:flex; align-items:center; gap:12px; min-height:46px; padding:6px 10px; border-radius:10px; background:var(--surface-2, #F5F8FC); cursor:pointer}
+.r-tg input{position:absolute; opacity:0; width:1px; height:1px}
+.r-tg small{display:block; font-size:13px; color:var(--muted, #4D5C73)}
+.r-sw{flex:none; position:relative; width:46px; height:26px; border-radius:13px; background:var(--line-2, #8A9AB2)}
+.r-sw::after{content:""; position:absolute; left:3px; top:3px; width:20px; height:20px; border-radius:50%; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.r-tg input:checked + .r-sw{background:var(--ok, #107736)}
+.r-tg input:checked + .r-sw::after{transform:translateX(20px)}
+.r-tg input:focus-visible + .r-sw{outline:3px solid #FF6A00; outline-offset:2px}
+.r-voix{margin-top:12px}
+.r-voix label{font-weight:700}
+.r-note{margin:6px 0 0; font-size:14px; color:var(--muted, #4D5C73)}
+.r-raz{margin-top:16px; min-height:44px; padding:6px 16px; border:2px solid var(--ko, #BD213D); border-radius:10px; background:var(--surface, #fff); color:var(--ko, #BD213D) !important; font-weight:700; cursor:pointer}
+@media (max-width:560px){ .r-profils{grid-template-columns:1fr 1fr} .r-corps{padding:4px 12px 24px} }
+
+@media print{ .r-regle, .r-flottant, dialog.r-panneau{display:none !important} }

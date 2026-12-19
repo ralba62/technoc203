@@ -50,14 +50,7 @@ const NAV = [
   try { t = localStorage.getItem("theme"); } catch(e){}
   if (!t) t = "dark"; // le site est pensé en sombre ; le bouton permet de passer en clair
   document.documentElement.dataset.theme = t;
-  // lecture facilitée : police "" (normale) | "lisible" (Atkinson Hyperlegible) | "verdana" | "arial" ; taille du texte en %
-  let l = "", z = ""; try { l = localStorage.getItem("lecture") || ""; z = localStorage.getItem("taille") || ""; } catch(e){}
-  if (l === "dys"){ l = ""; try { localStorage.removeItem("lecture"); } catch(e){} }   // ancienne police retirée
-  if (l) document.documentElement.dataset.lecture = l;
-  if (+z && +z !== 100) document.documentElement.style.setProperty("--taille", +z / 100);
-  // contraste renforcé (élèves malvoyants) : "fort" ou rien
-  let k = ""; try { k = localStorage.getItem("contraste") || ""; } catch(e){}
-  if (k === "fort") document.documentElement.dataset.contraste = "fort";
+  // police, taille, contraste et autres aides : voir assets/js/reglages.js
 })();
 
 /* ---------- Outils partagés ---------- */
@@ -147,61 +140,17 @@ function buildChrome(){
         <a class="nav-recherche" href="recherche.html"${here === "recherche.html" ? ' aria-current="page"' : ""}>Rechercher</a>
       </nav>
       <a class="icon-btn recherche-btn" href="recherche.html" aria-label="Rechercher sur le site" title="Rechercher sur le site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
-      <div class="lecture-box">
-        <button class="icon-btn lecture-btn" type="button" aria-label="Lecture facilitée" aria-haspopup="true" aria-expanded="false" title="Lecture facilitée"><span aria-hidden="true">Aa</span></button>
-        <div class="lecture-menu" hidden role="menu">
-          <p>Police</p>
-          <button type="button" role="menuitemradio" data-lecture="">Normale</button>
-          <button type="button" role="menuitemradio" data-lecture="lisible" class="f-lisible">Très lisible (Atkinson)</button>
-          <button type="button" role="menuitemradio" data-lecture="verdana" class="f-verdana">Verdana</button>
-          <button type="button" role="menuitemradio" data-lecture="arial" class="f-arial">Arial</button>
-          <p>Taille du texte</p>
-          <div class="taille-row"><button type="button" class="taille-btn" data-taille="-10" aria-label="Réduire le texte">A−</button>
-            <span class="taille-val" aria-live="polite">100 %</span>
-            <button type="button" class="taille-btn" data-taille="10" aria-label="Agrandir le texte">A+</button></div>
-          <button type="button" class="taille-reset" data-taille="0">Taille normale</button>
-          <p>Couleurs</p>
-          <button type="button" role="menuitemcheckbox" class="contraste-btn">Contraste renforcé</button>
-        </div>
-      </div>
+      <button class="icon-btn lecture-btn" type="button" aria-label="Réglages de lecture" aria-haspopup="dialog" title="Réglages de lecture : police, taille, couleurs, règle"><span aria-hidden="true">Aa</span></button>
       <button class="icon-btn theme-btn" aria-label="Changer de thème"></button>
     </div>`;
   document.body.prepend(header);
-  (function lecture(){
-    const box = header.querySelector(".lecture-box"), btn = box.querySelector(".lecture-btn"), menu = box.querySelector(".lecture-menu");
-    const taille = () => { let z = 100; try { z = +localStorage.getItem("taille") || 100; } catch(e){} return z; };
-    const maj = () => { const v = document.documentElement.dataset.lecture || "", z = taille();
-      menu.querySelectorAll("[data-lecture]").forEach(b => b.setAttribute("aria-checked", b.dataset.lecture === v));
-      menu.querySelector(".taille-val").textContent = z + " %";
-      menu.querySelector('[data-taille="-10"]').disabled = z <= 80; menu.querySelector('[data-taille="10"]').disabled = z >= 160;
-      const fort = document.documentElement.dataset.contraste === "fort";
-      menu.querySelector(".contraste-btn").setAttribute("aria-checked", fort);
-      btn.classList.toggle("actif", !!v || z !== 100 || fort); };
-    const ouvrir = o => { menu.hidden = !o; btn.setAttribute("aria-expanded", o); };
-    btn.onclick = e => { e.stopPropagation(); ouvrir(menu.hidden); };
-    menu.onclick = e => {
-      const t = e.target.closest("[data-taille]");
-      if (t){   // agrandir / réduire : le menu reste ouvert pour cliquer plusieurs fois
-        const z = +t.dataset.taille ? Math.min(160, Math.max(80, taille() + +t.dataset.taille)) : 100;
-        if (z === 100) document.documentElement.style.removeProperty("--taille"); else document.documentElement.style.setProperty("--taille", z / 100);
-        try { z === 100 ? localStorage.removeItem("taille") : localStorage.setItem("taille", z); } catch(e){}
-        maj(); return;
-      }
-      if (e.target.closest(".contraste-btn")){   // contraste renforcé : on / off
-        const fort = document.documentElement.dataset.contraste !== "fort";
-        if (fort) document.documentElement.dataset.contraste = "fort"; else delete document.documentElement.dataset.contraste;
-        try { fort ? localStorage.setItem("contraste", "fort") : localStorage.removeItem("contraste"); } catch(e){}
-        maj(); return;
-      }
-      const b = e.target.closest("[data-lecture]"); if (!b) return;
-      const v = b.dataset.lecture;
-      if (v) document.documentElement.dataset.lecture = v; else delete document.documentElement.dataset.lecture;
-      try { v ? localStorage.setItem("lecture", v) : localStorage.removeItem("lecture"); } catch(e){}
-      maj(); ouvrir(false);
-    };
-    document.addEventListener("click", e => { if (!box.contains(e.target)) ouvrir(false); });
-    document.addEventListener("keydown", e => { if (e.key === "Escape") ouvrir(false); });
-    maj();
+  (function lecture(){   // le bouton « Aa » ouvre le panneau des réglages de lecture (reglages.js)
+    const btn = header.querySelector(".lecture-btn");
+    btn.onclick = () => window.Reglages && window.Reglages.ouvrir(btn);
+    const maj = () => { const H = document.documentElement;
+      let r = ""; try { r = localStorage.getItem("reglages") || ""; } catch(e){}
+      btn.classList.toggle("actif", !!(H.dataset.lecture || H.dataset.contraste || H.style.getPropertyValue("--taille") || r)); };
+    document.addEventListener("reglages-change", maj); maj();
   })();
 
   const footer = document.createElement("footer");
@@ -242,6 +191,7 @@ function buildChrome(){
   const themeBtn = U.$(".theme-btn", header);
   const paint = () => { themeBtn.innerHTML = document.documentElement.dataset.theme === "dark" ? ICONS.sun : ICONS.moon; };
   paint();
+  document.addEventListener("reglages-change", paint);
   themeBtn.addEventListener("click", () => {
     const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = t;
@@ -330,6 +280,7 @@ U.progression = {
     "lecture":            "réglage de lecture",
     "taille":             "taille du texte",
     "contraste":          "contraste renforcé",
+    "reglages":           "réglages de lecture (espaces, règle, aides)",
     "quiz-scores":        "scores des quiz",
   },
   exporter(){
@@ -443,7 +394,7 @@ U.parole = {
     this.arreter();
     if (meme || !texte) return;          // second clic : on arrête
     const u = new SpeechSynthesisUtterance(texte);
-    u.lang = "fr-FR"; u.rate = 0.92;
+    u.lang = "fr-FR"; u.rate = (window.Reglages && window.Reglages.voix()) || 0.95;
     const v = this.voix(); if (v) u.voice = v;
     u.onend = u.onerror = () => { if (this.btn === btn) this.arreter(); };
     this.btn = btn; btn.classList.add("en-cours");
