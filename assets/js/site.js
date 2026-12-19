@@ -312,7 +312,7 @@ U.progression = {
     return rep >= 3 || Object.values(lire("activites-faites")).some(Boolean);
   },
   rappel(ou){
-    if (!ou || !this.aDuTravail()) return;
+    if (!ou || !this.aDuTravail() || document.documentElement.dataset.elea) return;   // dans ELEA, la progression est déjà enregistrée
     const info = this.info(), J = 864e5, now = Date.now();
     if (!info.depuis){ info.depuis = now; this.noter(info); }
     if (info.plusTard && now < info.plusTard) return;
